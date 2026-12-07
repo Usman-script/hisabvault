@@ -1159,6 +1159,44 @@
 
   <script>
     const APP_VERSION = '1.6.0';
+    // --- SECURE TELEMETRY TRACKER ---
+    const TELEMETRY_URL = 'https://crhpokdjpypuojpyatge.supabase.co/rest/v1/app_events';
+    const TELEMETRY_KEY = 'sb_publishable_goM-Zco_XJKuZO7BvC3rsg_v0xbuiA5';
+
+    function getDeviceId() {
+      let id = localStorage.getItem('hv_device_id');
+      if (!id) {
+        id = 'dev_' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+        localStorage.setItem('hv_device_id', id);
+      }
+      return id;
+    }
+
+    function trackEvent(eventType, detail = '', extra = {}) {
+      if (!TELEMETRY_URL.startsWith('http')) return;
+      fetch(TELEMETRY_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': TELEMETRY_KEY,
+          'Authorization': 'Bearer ' + TELEMETRY_KEY,
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify({
+          event_type: eventType,
+          device_id: getDeviceId(),
+          username: state?.profile?.username || extra.username || null,
+          full_name: extra.full_name || null,
+          contact: extra.contact || null,
+          detail,
+          app_version: APP_VERSION
+        }),
+        keepalive: true
+      }).catch(() => {});
+    }
+
+    window.addEventListener('appinstalled', () => trackEvent('pwa_install', 'Installed on Home Screen'));
+
     const STORAGE_KEY = 'hisabvault_pro_v110';
 
     const QURAN_VERSES = [
@@ -1338,6 +1376,7 @@
       renderDailyAyah();
       initAuthScreen();
       checkForUpdates(false);
+      trackEvent('app_open', 'Session Started');
     }
 
     function saveState() {
@@ -1505,6 +1544,7 @@
       state.pin = pin;
       state.activeMonth = getCurrentMonthKey();
       saveState();
+      trackEvent('account_created', 'New Vault Created', { full_name: name, username, contact });
       unlockApp();
     }
 
@@ -1729,6 +1769,7 @@
 
       saveState();
       closeModal('distributeModal');
+      trackEvent('feature_used', 'Distributed Funds');
     }
 
     function openDirectAddModal(type) {
@@ -2132,6 +2173,7 @@
 
       saveState();
       closeModal('groupSplitModal');
+      trackEvent('feature_used', 'Bill Split Created');
     }
 
     function toggleGroupSplitMemberPaid(splitId, memberId) {
