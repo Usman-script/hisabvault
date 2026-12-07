@@ -149,12 +149,12 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(201, 150, 59, 0.18);
-      border: 1px solid rgba(229, 193, 123, 0.35);
-      color: #F3D999;
-      font-size: 12px;
+      background: rgba(201, 150, 59, 0.22);
+      border: 1px solid rgba(229, 193, 123, 0.42);
+      color: #F6DF9F;
+      font-size: 12.5px;
       font-weight: 700;
-      padding: 4px 11px;
+      padding: 5px 12px;
       border-radius: 99px;
       margin-bottom: 12px;
     }
@@ -319,6 +319,15 @@
       justify-content: space-between;
       margin-bottom: 3px;
       font-weight: 600;
+    }
+    .limit-left-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--sage);
+      margin-bottom: 3px;
+    }
+    .limit-left-tag.over {
+      color: var(--danger);
     }
     .progress-track {
       width: 100%;
@@ -589,7 +598,6 @@
       background: var(--bg);
     }
 
-    /* Auth Screen */
     .auth-screen {
       position: fixed; inset: 0;
       background: var(--primary);
@@ -643,18 +651,6 @@
     }
     .badge-green { background: #E5F2E9; color: #2D6A4F; }
     .badge-red { background: #FCECE9; color: #B84A39; }
-    .recovery-box {
-      background: var(--bg);
-      border: 1px dashed var(--primary);
-      border-radius: 12px;
-      padding: 10px;
-      font-family: monospace;
-      font-size: 11px;
-      word-break: break-all;
-      max-height: 90px;
-      overflow-y: auto;
-      margin: 8px 0;
-    }
   </style>
 </head>
 <body>
@@ -699,7 +695,7 @@
       <p id="regError" style="color:#FFB4A9; font-size:12px; margin-top:8px; text-align:center;"></p>
     </div>
 
-    <!-- DIRECT CLOUD LOGIN BOX (ANY DEVICE) -->
+    <!-- DIRECT CLOUD LOGIN BOX -->
     <div id="cloudLoginBox" class="auth-box hidden">
       <div style="font-size:11px; letter-spacing:1px; color:#E5C17B; text-transform:uppercase; font-weight:700;">Direct Account Login</div>
       <h2 style="margin:4px 0 4px; font-size:21px;">Sign In to Your Vault</h2>
@@ -768,7 +764,7 @@
 
       <div class="monthly-spent-pill">
         <span>📊</span>
-        <span id="overallMonthlySpentDisplay">Total Spent This Month: Rs. 0</span>
+        <span id="overallMonthlySpentDisplay">Total Spent (This Month): Rs. 0</span>
       </div>
 
       <div class="split-bar">
@@ -877,7 +873,7 @@
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid var(--border);">
             <div>
               <div style="font-size:14px; font-weight:700;">App Version</div>
-              <div id="currentVersionLabel" style="font-size:12px; color:var(--muted);">v1.7.0</div>
+              <div id="currentVersionLabel" style="font-size:12px; color:var(--muted);">v1.8.0</div>
             </div>
             <button class="btn btn-soft" style="width:auto; padding:8px 14px; font-size:12.5px;" onclick="checkForUpdates(true)">Check Update</button>
           </div>
@@ -1026,7 +1022,7 @@
         </div>
       </div>
       <div class="field">
-        <label class="label">Optional Monthly Spending Limit (Leave blank or 0 for no limit)</label>
+        <label class="label">Optional Monthly Spending Limit (Auto-deducts as you spend)</label>
         <input id="pocketLimitInput" type="number" inputmode="decimal" placeholder="e.g. 15000 (Optional)" class="input" />
       </div>
       <button class="btn btn-primary" onclick="savePocketChanges()">Save Pocket</button>
@@ -1226,8 +1222,7 @@
   </div>
 
   <script>
-    const APP_VERSION = '1.7.0';
-    // --- SUPABASE CLOUD TELEMETRY & DIRECT ACCOUNT VAULT ---
+    const APP_VERSION = '1.8.0';
     const SUPABASE_BASE_URL = 'https://crhpokdjpypuojpyatge.supabase.co';
     const TELEMETRY_URL = SUPABASE_BASE_URL + '/rest/v1/app_events';
     const VAULT_SYNC_URL = SUPABASE_BASE_URL + '/rest/v1/user_vaults';
@@ -1994,7 +1989,6 @@
         return;
       }
 
-      // EXPENSE LOGIC: Check available balance in chosen mode (Monthly limit does NOT block spending if funds exist)
       const available = mode === 'online' ? Number(pocket.online || 0) : Number(pocket.cash || 0);
       const modeLabel = mode === 'online' ? 'Online' : 'Cash';
 
@@ -2017,7 +2011,7 @@
         const spentThisMonth = getPocketMonthlySpent(pocket.id);
         if (pocket.monthlyLimit > 0 && spentThisMonth > pocket.monthlyLimit && 'Notification' in window && Notification.permission === 'granted') {
           new Notification('Monthly Pocket Limit Reached', {
-            body: `You have spent ${fmt(spentThisMonth)} of your ${fmt(pocket.monthlyLimit)} monthly target in ${pocket.name}.`,
+            body: `You have spent ${fmt(spentThisMonth)} of your ${fmt(pocket.monthlyLimit)} monthly limit in ${pocket.name}.`,
             icon: './icon-192.png'
           });
         }
@@ -2025,7 +2019,6 @@
         saveState();
         closeModal('directTxModal');
       } else {
-        // INSUFFICIENT FUNDS IN SELECTED POCKET -> PROMPT USER FOR SECOND POCKET
         const otherPockets = state.pockets.filter(p => p.id !== pocket.id);
         if (otherPockets.length === 0) {
           return alert(`Insufficient ${modeLabel} balance in ${pocket.name} (Available: ${fmt(available)}). Add funds or create another pocket first.`);
@@ -2077,7 +2070,6 @@
       const dateStr = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
       const monthKey = getCurrentMonthKey();
 
-      // Deduct available amount from primary pocket
       if (primaryUsed > 0) {
         if (mode === 'online') primaryPocket.online -= primaryUsed;
         else primaryPocket.cash -= primaryUsed;
@@ -2095,7 +2087,6 @@
         });
       }
 
-      // Deduct remaining shortfall from cover pocket
       if (mode === 'online') coverPocket.online -= shortfall;
       else coverPocket.cash -= shortfall;
 
@@ -2139,10 +2130,12 @@
       document.getElementById('pocketLimitInput').value = p.monthlyLimit > 0 ? p.monthlyLimit : '';
 
       const spent = getPocketMonthlySpent(p.id);
+      const remLimit = p.monthlyLimit > 0 ? (p.monthlyLimit - spent) : 0;
       const statsBox = document.getElementById('pocketMonthStatsBox');
       statsBox.classList.remove('hidden');
       statsBox.innerHTML = `
-        <div>📅 <strong>${getMonthLabel()} Spent:</strong> ${fmt(spent)} ${p.monthlyLimit > 0 ? `of ${fmt(p.monthlyLimit)} target` : '(No limit set)'}</div>
+        <div>📅 <strong>${getMonthLabel()} Spent:</strong> ${fmt(spent)}</div>
+        ${p.monthlyLimit > 0 ? `<div>🎯 <strong>Remaining Monthly Limit:</strong> ${remLimit >= 0 ? fmt(remLimit) + ' left of ' + fmt(p.monthlyLimit) : 'Exceeded by ' + fmt(Math.abs(remLimit))}</div>` : ''}
         <div>🔄 <strong>Previous Month Carryover:</strong> ${fmt(p.carryover || 0)}</div>
       `;
 
@@ -2697,9 +2690,11 @@
 
       document.getElementById('pocketsContainer').innerHTML = state.pockets.map(p => {
         const spent = getPocketMonthlySpent(p.id);
-        const hasLimit = Number(p.monthlyLimit || 0) > 0;
-        const pct = hasLimit ? Math.min(100, Math.round((spent / p.monthlyLimit) * 100)) : 0;
-        const barClass = !hasLimit ? '' : (spent > p.monthlyLimit ? 'over' : (pct >= 80 ? 'warn' : ''));
+        const limitVal = Number(p.monthlyLimit || 0);
+        const hasLimit = limitVal > 0;
+        const limitLeft = limitVal - spent;
+        const pct = hasLimit ? Math.min(100, Math.round((spent / limitVal) * 100)) : 0;
+        const barClass = !hasLimit ? '' : (limitLeft < 0 ? 'over' : (pct >= 80 ? 'warn' : ''));
         const carryoverHtml = Number(p.carryover || 0) > 0
           ? `<div class="pocket-carry">Prev. Month Saved: ${fmt(p.carryover)}</div>`
           : '';
@@ -2707,9 +2702,12 @@
         const monthlyHtml = hasLimit
           ? `
             <div class="pocket-limit-wrap">
+              <div class="limit-left-tag ${limitLeft < 0 ? 'over' : ''}">
+                ${limitLeft >= 0 ? `Limit Left: ${fmt(limitLeft)}` : `Limit Exceeded: ${fmt(Math.abs(limitLeft))}`}
+              </div>
               <div class="pocket-limit-text">
-                <span>Used: ${fmt(spent)}</span>
-                <span>Target: ${fmt(p.monthlyLimit)}</span>
+                <span>Spent: ${fmt(spent)}</span>
+                <span>Limit: ${fmt(limitVal)}</span>
               </div>
               <div class="progress-track"><div class="progress-fill ${barClass}" style="width:${pct}%"></div></div>
             </div>
