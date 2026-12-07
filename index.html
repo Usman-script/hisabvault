@@ -143,7 +143,20 @@
       font-size: 32px;
       font-weight: 800;
       letter-spacing: -0.8px;
-      margin: 3px 0 8px;
+      margin: 2px 0 6px;
+    }
+    .monthly-spent-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(201, 150, 59, 0.18);
+      border: 1px solid rgba(229, 193, 123, 0.35);
+      color: #F3D999;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 99px;
+      margin-bottom: 12px;
     }
     .split-bar {
       display: flex;
@@ -192,7 +205,6 @@
       padding: 16px;
     }
 
-    /* Daily Ayah Card */
     .ayah-card {
       background: linear-gradient(135deg, #243E36 0%, #192B26 100%);
       color: #fff;
@@ -367,7 +379,6 @@
     .mode-cash { background: #E9F3EC; color: #2D6A4F; }
     .mode-online { background: #E7EFF8; color: #27568B; }
 
-    /* Split Member Checkable Row */
     .split-member-row {
       display: flex;
       justify-content: space-between;
@@ -434,7 +445,7 @@
       display: none;
       align-items: flex-end;
       justify-content: center;
-      z-index: 90;
+      z-index: 95;
     }
     .modal-backdrop.open { display: flex; }
     .modal-sheet {
@@ -510,7 +521,6 @@
       gap: 8px;
     }
 
-    /* Segmented Toggle Pills */
     .seg-group {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -535,7 +545,6 @@
       color: #fff;
     }
 
-    /* Custom Distribute Rows */
     .dist-status {
       background: var(--surface-soft);
       border-radius: 12px;
@@ -546,6 +555,16 @@
       align-items: center;
       font-size: 13px;
       font-weight: 700;
+    }
+    .alert-box {
+      background: #FDF3E7;
+      border: 1px solid #E5C17B;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13px;
+      color: #18201E;
+      margin-bottom: 14px;
+      line-height: 1.5;
     }
     .dist-row {
       display: flex;
@@ -650,31 +669,57 @@
   <div id="authScreen" class="auth-screen">
     <div id="registerBox" class="auth-box hidden">
       <div style="font-size:11px; letter-spacing:1px; color:#E5C17B; text-transform:uppercase; font-weight:700;">HisabVault Account</div>
-      <h2 style="margin:4px 0 4px; font-size:21px;">Create Your Profile</h2>
-      <p style="font-size:12.5px; opacity:0.8; margin-bottom:14px;">Set up your personal vault & recovery identity.</p>
+      <h2 style="margin:4px 0 4px; font-size:21px;">Create Your Account</h2>
+      <p style="font-size:12.5px; opacity:0.8; margin-bottom:14px;">Set up a Username & Password so you can log in directly from any device.</p>
 
       <div class="field">
         <label class="label" style="color:rgba(255,255,255,0.8);">Full Name *</label>
         <input id="regName" type="text" placeholder="e.g. Usman Siddiqui" class="auth-input" />
       </div>
       <div class="field">
-        <label class="label" style="color:rgba(255,255,255,0.8);">Username *</label>
+        <label class="label" style="color:rgba(255,255,255,0.8);">Username (Login ID) *</label>
         <input id="regUsername" type="text" placeholder="e.g. usman_vault" class="auth-input" />
       </div>
       <div class="field">
-        <label class="label" style="color:rgba(255,255,255,0.8);">Recovery Email or Phone</label>
-        <input id="regContact" type="text" placeholder="e.g. usman@email.com or 0300..." class="auth-input" />
+        <label class="label" style="color:rgba(255,255,255,0.8);">Account Password *</label>
+        <input id="regPassword" type="password" placeholder="Min 4 characters" class="auth-input" />
       </div>
       <div class="field">
-        <label class="label" style="color:rgba(255,255,255,0.8);">Create 4-Digit Security PIN *</label>
+        <label class="label" style="color:rgba(255,255,255,0.8);">Quick 4-Digit Device PIN *</label>
         <input id="regPin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" class="auth-input" style="letter-spacing:6px; font-weight:800; text-align:center;" />
       </div>
+      <div class="field">
+        <label class="label" style="color:rgba(255,255,255,0.8);">Email or Phone (Optional)</label>
+        <input id="regContact" type="text" placeholder="e.g. usman@email.com" class="auth-input" />
+      </div>
 
-      <button class="btn btn-gold" onclick="registerAccount()">Create Vault & Continue</button>
-      <button class="btn" style="background:transparent; color:#E5C17B; font-size:12.5px; margin-top:8px;" onclick="showRestoreBox()">Changed / Lost Phone? Restore Vault</button>
+      <button class="btn btn-gold" id="regSubmitBtn" onclick="registerAccount()">Create Account & Continue</button>
+      <button class="btn" style="background:rgba(255,255,255,0.13); color:#fff; font-size:13px; margin-top:8px;" onclick="showCloudLoginBox()">Already Have an Account? Sign In</button>
+      <button class="btn" style="background:transparent; color:#E5C17B; font-size:12px; margin-top:4px;" onclick="showRestoreBox()">Restore via Backup Code / File</button>
       <p id="regError" style="color:#FFB4A9; font-size:12px; margin-top:8px; text-align:center;"></p>
     </div>
 
+    <!-- DIRECT CLOUD LOGIN BOX (ANY DEVICE) -->
+    <div id="cloudLoginBox" class="auth-box hidden">
+      <div style="font-size:11px; letter-spacing:1px; color:#E5C17B; text-transform:uppercase; font-weight:700;">Direct Account Login</div>
+      <h2 style="margin:4px 0 4px; font-size:21px;">Sign In to Your Vault</h2>
+      <p style="font-size:12.5px; opacity:0.8; margin-bottom:14px;">Enter your Username and Password to load your entire vault automatically.</p>
+
+      <div class="field">
+        <label class="label" style="color:rgba(255,255,255,0.8);">Username</label>
+        <input id="loginUserInput" type="text" placeholder="e.g. usman_vault" class="auth-input" />
+      </div>
+      <div class="field">
+        <label class="label" style="color:rgba(255,255,255,0.8);">Account Password</label>
+        <input id="loginPassInput" type="password" placeholder="••••••••" class="auth-input" />
+      </div>
+
+      <button class="btn btn-gold" id="cloudLoginBtn" onclick="loginWithAccount()">Sign In & Sync Vault</button>
+      <button class="btn" style="background:transparent; color:#fff; font-size:12.5px; margin-top:8px;" onclick="initAuthScreen()">← Back</button>
+      <p id="cloudLoginError" style="color:#FFB4A9; font-size:12px; margin-top:8px; text-align:center;"></p>
+    </div>
+
+    <!-- QUICK PIN / BIOMETRIC UNLOCK BOX -->
     <div id="unlockBox" class="auth-box hidden" style="text-align:center;">
       <div id="unlockAvatar" class="avatar-circle avatar-lg" style="margin:0 auto 10px; border-color:#E5C17B;">US</div>
       <div style="font-size:11px; letter-spacing:1px; color:#E5C17B; text-transform:uppercase; font-weight:700;">Welcome Back</div>
@@ -683,20 +728,22 @@
       <input id="pinField" type="password" inputmode="numeric" maxlength="4" placeholder="••••" class="pin-input" />
       <button class="btn btn-gold" onclick="unlockWithPin()">Unlock Vault</button>
       <button id="bioUnlockBtn" class="btn btn-bio" onclick="unlockWithBiometric()">👆 Unlock with Fingerprint / Face ID</button>
-      <p id="pinError" style="color:#FFB4A9; font-size:12.5px; margin-top:10px;"></p>
+      <button class="btn" style="background:transparent; color:rgba(255,255,255,0.75); font-size:12px; margin-top:8px;" onclick="showCloudLoginBox()">Switch / Sign In with Another Account</button>
+      <p id="pinError" style="color:#FFB4A9; font-size:12.5px; margin-top:8px;"></p>
     </div>
 
+    <!-- LEGACY BACKUP RESTORE BOX -->
     <div id="restoreBox" class="auth-box hidden">
-      <h2 style="font-size:20px; margin-bottom:6px;">Restore Your Vault</h2>
-      <p style="font-size:12.5px; opacity:0.8; margin-bottom:12px;">Paste your Vault Recovery Code or upload your backup file to restore all records.</p>
+      <h2 style="font-size:20px; margin-bottom:6px;">Restore Backup File / Code</h2>
+      <p style="font-size:12.5px; opacity:0.8; margin-bottom:12px;">Paste a Recovery Code or upload a .JSON backup file.</p>
       <div class="field">
         <label class="label" style="color:rgba(255,255,255,0.8);">Paste Recovery Code</label>
         <textarea id="restoreCodeInput" rows="3" placeholder="HV-BACKUP-..." class="auth-input" style="font-size:12px;"></textarea>
       </div>
-      <button class="btn btn-gold" onclick="restoreFromCode()">Restore Account Now</button>
+      <button class="btn btn-gold" onclick="restoreFromCode()">Restore Now</button>
       <button class="btn" style="background:rgba(255,255,255,0.14); color:#fff; margin-top:8px;" onclick="document.getElementById('authImportFile').click()">Upload .JSON Backup File</button>
       <input type="file" id="authImportFile" accept=".json" class="hidden" onchange="importBackup(event, true)" />
-      <button class="btn" style="background:transparent; color:#fff; font-size:12px; margin-top:6px;" onclick="initAuthScreen()">← Back to Create Account</button>
+      <button class="btn" style="background:transparent; color:#fff; font-size:12px; margin-top:6px;" onclick="initAuthScreen()">← Back</button>
     </div>
   </div>
 
@@ -718,6 +765,11 @@
       </div>
       <div class="balance-label">Total Net Balance</div>
       <div class="balance-amount" id="totalBalanceDisplay">Rs. 0</div>
+
+      <div class="monthly-spent-pill">
+        <span>📊</span>
+        <span id="overallMonthlySpentDisplay">Total Spent This Month: Rs. 0</span>
+      </div>
 
       <div class="split-bar">
         <div class="split-chip">
@@ -789,7 +841,7 @@
 
       <!-- TAB 4: PROFILE -->
       <section id="tab-settings" class="hidden">
-        <div class="section-title" style="margin-bottom:10px;">Account & Profile Photo</div>
+        <div class="section-title" style="margin-bottom:10px;">Account & Cloud Sync</div>
         <div class="card">
           <div style="display:flex; align-items:center; gap:13px; margin-bottom:12px;">
             <div id="profileAvatarLarge" class="avatar-circle avatar-lg" onclick="document.getElementById('avatarFileInput').click()">US</div>
@@ -797,15 +849,14 @@
               <div id="profileDisplayName" style="font-size:16px; font-weight:800;">User Name</div>
               <div id="profileDisplayMeta" style="font-size:12.5px; color:var(--muted);">@username • email</div>
               <div style="display:flex; gap:6px; margin-top:7px;">
-                <button class="btn btn-soft" style="width:auto; padding:6px 10px; font-size:11.5px; margin:0;" onclick="document.getElementById('avatarFileInput').click()">📷 Upload Photo</button>
+                <button class="btn btn-soft" style="width:auto; padding:6px 10px; font-size:11.5px; margin:0;" onclick="document.getElementById('avatarFileInput').click()">📷 Photo</button>
                 <button class="btn btn-soft" style="width:auto; padding:6px 10px; font-size:11.5px; margin:0;" onclick="openEditProfileModal()">Edit Info</button>
               </div>
               <input type="file" id="avatarFileInput" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)" />
             </div>
           </div>
-          <div style="font-size:12px; font-weight:700; color:var(--primary); margin-top:10px;">Your Instant Recovery Code:</div>
-          <div id="recoveryCodePreview" class="recovery-box"></div>
-          <button class="btn btn-primary" onclick="copyRecoveryCode()">Copy Recovery Code</button>
+          <div id="cloudSyncStatus" style="font-size:12px; color:var(--sage); font-weight:700; margin-bottom:8px;">✓ Direct Username & Password Cloud Login Active</div>
+          <button class="btn btn-primary" onclick="syncVaultToCloud(true)">↻ Sync Vault to Cloud Now</button>
         </div>
 
         <div class="section-title" style="margin:16px 0 10px;">Smart Notifications & Quran Schedule</div>
@@ -815,7 +866,7 @@
             <ul style="margin:6px 0 0 18px; color:var(--muted); font-size:12.5px;">
               <li><strong>6:00 AM Daily:</strong> Quranic Ayah with English Translation</li>
               <li><strong>9:00 PM Daily:</strong> Evening Expense Log Reminder</li>
-              <li><strong>Instant:</strong> Low Pocket Balance & Monthly Limit Alert</li>
+              <li><strong>Instant:</strong> Monthly Limit & Balance Coverage Alerts</li>
             </ul>
           </div>
           <button class="btn btn-soft" onclick="enableNotificationsAndTest()">Enable / Test Daily Notifications</button>
@@ -826,7 +877,7 @@
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid var(--border);">
             <div>
               <div style="font-size:14px; font-weight:700;">App Version</div>
-              <div id="currentVersionLabel" style="font-size:12px; color:var(--muted);">v1.6.0</div>
+              <div id="currentVersionLabel" style="font-size:12px; color:var(--muted);">v1.7.0</div>
             </div>
             <button class="btn btn-soft" style="width:auto; padding:8px 14px; font-size:12.5px;" onclick="checkForUpdates(true)">Check Update</button>
           </div>
@@ -840,11 +891,11 @@
             </select>
           </div>
           <button id="setupBioBtn" class="btn btn-primary" style="margin-bottom:8px;" onclick="setupBiometricUnlock()">👆 Enable Fingerprint / Face Unlock</button>
-          <button class="btn btn-soft" onclick="openModal('changePinModal')">Change Security PIN</button>
-          <button class="btn btn-soft" style="margin-top:8px;" onclick="exportBackup()">Download Backup File (.JSON)</button>
-          <button class="btn btn-soft" style="margin-top:8px;" onclick="document.getElementById('importFile').click()">Restore Backup File</button>
+          <button class="btn btn-soft" onclick="openModal('changePinModal')">Change Quick PIN / Password</button>
+          <button class="btn btn-soft" style="margin-top:8px;" onclick="exportBackup()">Download Offline Backup (.JSON)</button>
+          <button class="btn btn-soft" style="margin-top:8px;" onclick="document.getElementById('importFile').click()">Restore Offline Backup</button>
           <input type="file" id="importFile" accept=".json" class="hidden" onchange="importBackup(event, false)" />
-          <button class="btn btn-danger" onclick="resetAllData()">Reset Vault</button>
+          <button class="btn btn-danger" onclick="resetAllData()">Log Out & Clear Device Data</button>
         </div>
       </section>
     </main>
@@ -933,7 +984,24 @@
     </div>
   </div>
 
-  <!-- MODAL 3: EDIT / CREATE POCKET (WITH OPTIONAL MONTHLY LIMIT & CARRYOVER INFO) -->
+  <!-- MODAL 2B: INSUFFICIENT POCKET BALANCE -> COVER REMAINING FROM ANOTHER POCKET -->
+  <div id="shortfallModal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <span class="modal-title">Insufficient Pocket Balance</span>
+        <button class="close-btn" onclick="closeModal('shortfallModal')">✕</button>
+      </div>
+      <div id="shortfallSummaryBox" class="alert-box"></div>
+      <div class="field">
+        <label class="label">Select Pocket to Cover Remaining Amount</label>
+        <select id="shortfallCoverPocket" class="select"></select>
+      </div>
+      <button class="btn btn-primary" onclick="confirmShortfallSplitPayment()">Confirm Split Payment Across Both Pockets</button>
+      <button class="btn btn-soft" style="margin-top:8px;" onclick="closeModal('shortfallModal')">Cancel</button>
+    </div>
+  </div>
+
+  <!-- MODAL 3: EDIT / CREATE POCKET -->
   <div id="pocketModal" class="modal-backdrop">
     <div class="modal-sheet">
       <div class="modal-head">
@@ -1024,7 +1092,7 @@
     </div>
   </div>
 
-  <!-- MODAL 5A: MULTI-PERSON BILL SPLIT (DEDUCT FROM POCKET + AUTO-CREDIT POCKET WHEN PAID) -->
+  <!-- MODAL 5A: MULTI-PERSON BILL SPLIT -->
   <div id="groupSplitModal" class="modal-backdrop">
     <div class="modal-sheet">
       <div class="modal-head">
@@ -1072,7 +1140,7 @@
     </div>
   </div>
 
-  <!-- MODAL 5B: SINGLE UDHAAR (WITH POCKET LINK) -->
+  <!-- MODAL 5B: SINGLE UDHAAR -->
   <div id="iouModal" class="modal-backdrop">
     <div class="modal-sheet">
       <div class="modal-head">
@@ -1082,8 +1150,8 @@
       <div class="field">
         <label class="label">Type</label>
         <select id="iouTypeSelect" class="select">
-          <option value="owed_to_me">They Owe Me (Mujhay lenay hain)</option>
-          <option value="i_owe">I Owe Them (Mujhay denay hain)</option>
+          <option value="owed_to_me">They Owe Me (To Receive)</option>
+          <option value="i_owe">I Owe Them (To Pay)</option>
         </select>
       </div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
@@ -1131,10 +1199,6 @@
         <input id="editProfName" type="text" class="input" />
       </div>
       <div class="field">
-        <label class="label">Username</label>
-        <input id="editProfUser" type="text" class="input" />
-      </div>
-      <div class="field">
         <label class="label">Recovery Email / Phone</label>
         <input id="editProfContact" type="text" class="input" />
       </div>
@@ -1142,25 +1206,31 @@
     </div>
   </div>
 
-  <!-- MODAL 7: CHANGE PIN -->
+  <!-- MODAL 7: CHANGE PIN / PASSWORD -->
   <div id="changePinModal" class="modal-backdrop">
     <div class="modal-sheet">
       <div class="modal-head">
-        <span class="modal-title">Change 4-Digit PIN</span>
+        <span class="modal-title">Update Security Credentials</span>
         <button class="close-btn" onclick="closeModal('changePinModal')">✕</button>
       </div>
       <div class="field">
-        <label class="label">New 4-Digit PIN</label>
+        <label class="label">New 4-Digit Quick PIN</label>
         <input id="newPinInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••" class="input" />
       </div>
-      <button class="btn btn-primary" onclick="updatePin()">Update PIN</button>
+      <div class="field">
+        <label class="label">New Account Password (Optional)</label>
+        <input id="newAccountPassInput" type="password" placeholder="Leave blank to keep current password" class="input" />
+      </div>
+      <button class="btn btn-primary" onclick="updatePinAndPassword()">Save Security Settings</button>
     </div>
   </div>
 
   <script>
-    const APP_VERSION = '1.6.0';
-    // --- SECURE TELEMETRY TRACKER ---
-    const TELEMETRY_URL = 'https://crhpokdjpypuojpyatge.supabase.co/rest/v1/app_events';
+    const APP_VERSION = '1.7.0';
+    // --- SUPABASE CLOUD TELEMETRY & DIRECT ACCOUNT VAULT ---
+    const SUPABASE_BASE_URL = 'https://crhpokdjpypuojpyatge.supabase.co';
+    const TELEMETRY_URL = SUPABASE_BASE_URL + '/rest/v1/app_events';
+    const VAULT_SYNC_URL = SUPABASE_BASE_URL + '/rest/v1/user_vaults';
     const TELEMETRY_KEY = 'sb_publishable_goM-Zco_XJKuZO7BvC3rsg_v0xbuiA5';
 
     function getDeviceId() {
@@ -1195,9 +1265,43 @@
       }).catch(() => {});
     }
 
+    async function hashPassword(str) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function syncVaultToCloud(manual = false) {
+      if (!state.profile?.username || !state.passHash) return;
+      try {
+        const cleanVault = { ...state, profile: { ...state.profile, avatar: '' } };
+        const res = await fetch(VAULT_SYNC_URL + '?on_conflict=username', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': TELEMETRY_KEY,
+            'Authorization': 'Bearer ' + TELEMETRY_KEY,
+            'Prefer': 'resolution=merge-duplicates,return=minimal'
+          },
+          body: JSON.stringify({
+            username: state.profile.username.toLowerCase(),
+            pass_hash: state.passHash,
+            vault_data: cleanVault,
+            updated_at: new Date().toISOString()
+          })
+        });
+        if (manual) {
+          if (res.ok) alert('Vault synced to cloud! You can log in anytime using your Username & Password.');
+          else alert('Cloud sync pending — check your internet connection.');
+        }
+      } catch (e) {
+        if (manual) alert('Offline mode: Vault will sync automatically when connected.');
+      }
+    }
+
     window.addEventListener('appinstalled', () => trackEvent('pwa_install', 'Installed on Home Screen'));
 
     const STORAGE_KEY = 'hisabvault_pro_v110';
+    let pendingShortfallExpense = null;
 
     const QURAN_VERSES = [
       { ref: "Surah Al-Baqarah 2:286", ar: "لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا", en: "Allah does not burden a soul beyond that it can bear." },
@@ -1215,6 +1319,7 @@
     let state = {
       profile: null,
       pin: null,
+      passHash: null,
       biometricCredId: null,
       currency: 'Rs. ',
       activeMonth: '',
@@ -1272,6 +1377,13 @@
       const curMonth = getCurrentMonthKey();
       return state.transactions
         .filter(t => t.pocketId === pocketId && t.type === 'expense' && !t.isInternalMove && (t.monthKey === curMonth || (!t.monthKey && isTxInCurrentMonth(t.date))))
+        .reduce((sum, t) => sum + Number(t.amount || 0), 0);
+    }
+
+    function getOverallMonthlySpent() {
+      const curMonth = getCurrentMonthKey();
+      return state.transactions
+        .filter(t => t.type === 'expense' && !t.isInternalMove && (t.monthKey === curMonth || (!t.monthKey && isTxInCurrentMonth(t.date))))
         .reduce((sum, t) => sum + Number(t.amount || 0), 0);
     }
 
@@ -1344,12 +1456,6 @@
         if (data.version && data.version !== APP_VERSION) {
           document.getElementById('updateMessage').textContent = data.message || `Update v${data.version} available!`;
           document.getElementById('updateBanner').classList.remove('hidden');
-          if ('Notification' in window && Notification.permission === 'granted') {
-            new Notification(`HisabVault Update v${data.version}`, {
-              body: data.message || 'Tap to update your vault.',
-              icon: './icon-192.png'
-            });
-          }
         } else if (manual) {
           alert(`You are on the latest version (v${APP_VERSION}).`);
         }
@@ -1383,6 +1489,7 @@
       normalizeStateAndMonth();
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       renderAll();
+      syncVaultToCloud(false);
     }
 
     function getInitials(name) {
@@ -1500,11 +1607,14 @@
       }
     }
 
-    function initAuthScreen() {
-      document.getElementById('registerBox').classList.add('hidden');
-      document.getElementById('unlockBox').classList.add('hidden');
-      document.getElementById('restoreBox').classList.add('hidden');
+    function hideAllAuthBoxes() {
+      ['registerBox', 'cloudLoginBox', 'unlockBox', 'restoreBox'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+    }
 
+    function initAuthScreen() {
+      hideAllAuthBoxes();
       if (!state.profile || !state.pin) {
         document.getElementById('registerBox').classList.remove('hidden');
       } else {
@@ -1519,25 +1629,54 @@
       }
     }
 
+    function showCloudLoginBox() {
+      hideAllAuthBoxes();
+      document.getElementById('cloudLoginError').textContent = '';
+      document.getElementById('cloudLoginBox').classList.remove('hidden');
+    }
+
     function showRestoreBox() {
-      document.getElementById('registerBox').classList.add('hidden');
+      hideAllAuthBoxes();
       document.getElementById('restoreBox').classList.remove('hidden');
     }
 
-    function registerAccount() {
+    async function registerAccount() {
       const name = document.getElementById('regName').value.trim();
-      const username = document.getElementById('regUsername').value.trim().replace(/^@/, '');
-      const contact = document.getElementById('regContact').value.trim();
+      const username = document.getElementById('regUsername').value.trim().replace(/^@/, '').toLowerCase();
+      const password = document.getElementById('regPassword').value;
       const pin = document.getElementById('regPin').value.trim();
+      const contact = document.getElementById('regContact').value.trim();
       const err = document.getElementById('regError');
+      err.textContent = '';
 
       if (!name || !username) { err.textContent = 'Please enter your Name and Username.'; return; }
-      if (!/^\d{4}$/.test(pin)) { err.textContent = 'PIN must be exactly 4 digits.'; return; }
+      if (!password || password.length < 4) { err.textContent = 'Account Password must be at least 4 characters.'; return; }
+      if (!/^\d{4}$/.test(pin)) { err.textContent = 'Quick PIN must be exactly 4 digits.'; return; }
 
+      const btn = document.getElementById('regSubmitBtn');
+      btn.textContent = 'Creating Account...';
+      btn.disabled = true;
+
+      try {
+        const checkRes = await fetch(`${VAULT_SYNC_URL}?username=eq.${encodeURIComponent(username)}&select=username`, {
+          headers: { 'apikey': TELEMETRY_KEY, 'Authorization': 'Bearer ' + TELEMETRY_KEY }
+        });
+        if (checkRes.ok) {
+          const existing = await checkRes.json();
+          if (existing.length > 0) {
+            err.textContent = 'This username is already taken. Choose another or Sign In.';
+            btn.textContent = 'Create Account & Continue';
+            btn.disabled = false;
+            return;
+          }
+        }
+      } catch (e) {}
+
+      state.passHash = await hashPassword(password);
       state.profile = {
         name,
         username,
-        contact: contact || 'Offline Account',
+        contact: contact || 'Cloud Account',
         avatar: '',
         createdAt: new Date().toISOString()
       };
@@ -1545,7 +1684,52 @@
       state.activeMonth = getCurrentMonthKey();
       saveState();
       trackEvent('account_created', 'New Vault Created', { full_name: name, username, contact });
+
+      btn.textContent = 'Create Account & Continue';
+      btn.disabled = false;
       unlockApp();
+    }
+
+    async function loginWithAccount() {
+      const username = document.getElementById('loginUserInput').value.trim().replace(/^@/, '').toLowerCase();
+      const password = document.getElementById('loginPassInput').value;
+      const err = document.getElementById('cloudLoginError');
+      err.textContent = '';
+
+      if (!username || !password) {
+        err.textContent = 'Enter both Username and Account Password.';
+        return;
+      }
+
+      const btn = document.getElementById('cloudLoginBtn');
+      btn.textContent = 'Signing In...';
+      btn.disabled = true;
+
+      try {
+        const enteredHash = await hashPassword(password);
+        const res = await fetch(`${VAULT_SYNC_URL}?username=eq.${encodeURIComponent(username)}&select=pass_hash,vault_data`, {
+          headers: { 'apikey': TELEMETRY_KEY, 'Authorization': 'Bearer ' + TELEMETRY_KEY }
+        });
+        if (!res.ok) throw new Error('Network error');
+        const rows = await res.json();
+
+        if (!rows || rows.length === 0) {
+          err.textContent = 'Account not found. Check username or create a new account.';
+        } else if (rows[0].pass_hash !== enteredHash) {
+          err.textContent = 'Incorrect password.';
+        } else {
+          state = rows[0].vault_data;
+          state.passHash = enteredHash;
+          saveState();
+          trackEvent('app_open', 'Signed In via Username/Password');
+          unlockApp();
+        }
+      } catch (e) {
+        err.textContent = 'Unable to connect to cloud server. Check internet connection.';
+      } finally {
+        btn.textContent = 'Sign In & Sync Vault';
+        btn.disabled = false;
+      }
     }
 
     function unlockWithPin() {
@@ -1574,22 +1758,6 @@
       initAuthScreen();
     }
 
-    function generateRecoveryCode() {
-      const copyState = { ...state, profile: { ...state.profile, avatar: '' } };
-      const jsonStr = JSON.stringify(copyState);
-      const b64 = btoa(unescape(encodeURIComponent(jsonStr)));
-      return 'HV-BACKUP-' + b64;
-    }
-
-    function copyRecoveryCode() {
-      const code = generateRecoveryCode();
-      navigator.clipboard.writeText(code).then(() => {
-        alert('Recovery Code copied! Save it safely in your email or WhatsApp Saved Messages.');
-      }).catch(() => {
-        alert('Select and copy the code from the box above.');
-      });
-    }
-
     function restoreFromCode() {
       const raw = document.getElementById('restoreCodeInput').value.trim();
       if (!raw.startsWith('HV-BACKUP-')) return alert('Invalid Recovery Code.');
@@ -1612,31 +1780,36 @@
 
     function openEditProfileModal() {
       document.getElementById('editProfName').value = state.profile.name;
-      document.getElementById('editProfUser').value = state.profile.username;
       document.getElementById('editProfContact').value = state.profile.contact || '';
       openModal('editProfileModal');
     }
 
     function saveProfileEdits() {
       const name = document.getElementById('editProfName').value.trim();
-      const user = document.getElementById('editProfUser').value.trim().replace(/^@/, '');
       const contact = document.getElementById('editProfContact').value.trim();
-      if (!name || !user) return alert('Name and username are required.');
+      if (!name) return alert('Name is required.');
       state.profile.name = name;
-      state.profile.username = user;
       state.profile.contact = contact;
       saveState();
       closeModal('editProfileModal');
     }
 
-    function updatePin() {
+    async function updatePinAndPassword() {
       const val = document.getElementById('newPinInput').value.trim();
-      if (!/^\d{4}$/.test(val)) return alert('Enter a valid 4-digit PIN.');
-      state.pin = val;
+      const newPass = document.getElementById('newAccountPassInput').value;
+      if (val) {
+        if (!/^\d{4}$/.test(val)) return alert('Quick PIN must be 4 digits.');
+        state.pin = val;
+      }
+      if (newPass) {
+        if (newPass.length < 4) return alert('Password must be at least 4 characters.');
+        state.passHash = await hashPassword(newPass);
+      }
       saveState();
       document.getElementById('newPinInput').value = '';
+      document.getElementById('newAccountPassInput').value = '';
       closeModal('changePinModal');
-      alert('PIN updated.');
+      alert('Security credentials updated & synced.');
     }
 
     function switchTab(tab) {
@@ -1796,35 +1969,143 @@
       if (type === 'income') {
         if (mode === 'online') pocket.online += amt;
         else pocket.cash += amt;
-      } else {
-        if (mode === 'online') pocket.online -= amt;
-        else pocket.cash -= amt;
+
+        state.transactions.unshift({
+          id: 'tx_' + Date.now(),
+          type: 'income',
+          mode,
+          pocketId: pocket.id,
+          pocketName: pocket.name,
+          amount: amt,
+          note,
+          date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
+          monthKey: getCurrentMonthKey()
+        });
+        saveState();
+        closeModal('directTxModal');
+        return;
       }
 
-      state.transactions.unshift({
-        id: 'tx_' + Date.now(),
-        type,
-        mode,
-        pocketId: pocket.id,
-        pocketName: pocket.name,
-        amount: amt,
-        note,
-        date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
-        monthKey: getCurrentMonthKey()
-      });
+      // EXPENSE LOGIC: Check available balance in chosen mode (Monthly limit does NOT block spending if funds exist)
+      const available = mode === 'online' ? Number(pocket.online || 0) : Number(pocket.cash || 0);
+      const modeLabel = mode === 'online' ? 'Online' : 'Cash';
 
-      if (type === 'expense') {
+      if (available >= amt) {
+        if (mode === 'online') pocket.online -= amt;
+        else pocket.cash -= amt;
+
+        state.transactions.unshift({
+          id: 'tx_' + Date.now(),
+          type: 'expense',
+          mode,
+          pocketId: pocket.id,
+          pocketName: pocket.name,
+          amount: amt,
+          note,
+          date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
+          monthKey: getCurrentMonthKey()
+        });
+
         const spentThisMonth = getPocketMonthlySpent(pocket.id);
         if (pocket.monthlyLimit > 0 && spentThisMonth > pocket.monthlyLimit && 'Notification' in window && Notification.permission === 'granted') {
-          new Notification('Monthly Pocket Limit Exceeded', {
-            body: `You used ${fmt(spentThisMonth)} of ${fmt(pocket.monthlyLimit)} in ${pocket.name}.`,
+          new Notification('Monthly Pocket Limit Reached', {
+            body: `You have spent ${fmt(spentThisMonth)} of your ${fmt(pocket.monthlyLimit)} monthly target in ${pocket.name}.`,
             icon: './icon-192.png'
           });
         }
+
+        saveState();
+        closeModal('directTxModal');
+      } else {
+        // INSUFFICIENT FUNDS IN SELECTED POCKET -> PROMPT USER FOR SECOND POCKET
+        const otherPockets = state.pockets.filter(p => p.id !== pocket.id);
+        if (otherPockets.length === 0) {
+          return alert(`Insufficient ${modeLabel} balance in ${pocket.name} (Available: ${fmt(available)}). Add funds or create another pocket first.`);
+        }
+
+        const shortfall = amt - Math.max(0, available);
+        pendingShortfallExpense = {
+          primaryPocketId: pocket.id,
+          mode,
+          totalAmt: amt,
+          primaryUsed: Math.max(0, available),
+          shortfall,
+          note
+        };
+
+        document.getElementById('shortfallSummaryBox').innerHTML = `
+          <strong>Insufficient ${modeLabel} Balance in ${pocket.name}</strong><br/>
+          • Total Expense: <strong>${fmt(amt)}</strong><br/>
+          • Available in ${pocket.name}: <strong>${fmt(Math.max(0, available))}</strong><br/>
+          • Remaining Shortfall: <strong style="color:var(--danger);">${fmt(shortfall)}</strong><br/><br/>
+          Select another pocket below to cover the remaining <strong>${fmt(shortfall)}</strong> (${modeLabel}):
+        `;
+
+        document.getElementById('shortfallCoverPocket').innerHTML = otherPockets.map(p => {
+          const bal = mode === 'online' ? p.online : p.cash;
+          return `<option value="${p.id}">${p.name} (Available ${modeLabel}: ${fmt(bal)})</option>`;
+        }).join('');
+
+        closeModal('directTxModal');
+        document.getElementById('shortfallModal').classList.add('open');
+      }
+    }
+
+    function confirmShortfallSplitPayment() {
+      if (!pendingShortfallExpense) return;
+      const { primaryPocketId, mode, primaryUsed, shortfall, note } = pendingShortfallExpense;
+      const coverPocketId = document.getElementById('shortfallCoverPocket').value;
+      const primaryPocket = state.pockets.find(p => p.id === primaryPocketId);
+      const coverPocket = state.pockets.find(p => p.id === coverPocketId);
+      if (!primaryPocket || !coverPocket) return;
+
+      const modeLabel = mode === 'online' ? 'Online' : 'Cash';
+      const coverAvail = mode === 'online' ? Number(coverPocket.online || 0) : Number(coverPocket.cash || 0);
+
+      if (coverAvail < shortfall) {
+        return alert(`${coverPocket.name} only has ${fmt(coverAvail)} in ${modeLabel}, which is less than the remaining ${fmt(shortfall)}.`);
       }
 
+      const dateStr = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+      const monthKey = getCurrentMonthKey();
+
+      // Deduct available amount from primary pocket
+      if (primaryUsed > 0) {
+        if (mode === 'online') primaryPocket.online -= primaryUsed;
+        else primaryPocket.cash -= primaryUsed;
+
+        state.transactions.unshift({
+          id: 'tx_' + Date.now() + '_p1',
+          type: 'expense',
+          mode,
+          pocketId: primaryPocket.id,
+          pocketName: primaryPocket.name,
+          amount: primaryUsed,
+          note: `${note} (Remaining ${fmt(shortfall)} covered from ${coverPocket.name})`,
+          date: dateStr,
+          monthKey
+        });
+      }
+
+      // Deduct remaining shortfall from cover pocket
+      if (mode === 'online') coverPocket.online -= shortfall;
+      else coverPocket.cash -= shortfall;
+
+      state.transactions.unshift({
+        id: 'tx_' + (Date.now() + 1) + '_p2',
+        type: 'expense',
+        mode,
+        pocketId: coverPocket.id,
+        pocketName: coverPocket.name,
+        amount: shortfall,
+        note: `${note} (Covered shortfall for ${primaryPocket.name})`,
+        date: dateStr,
+        monthKey
+      });
+
+      pendingShortfallExpense = null;
       saveState();
-      closeModal('directTxModal');
+      closeModal('shortfallModal');
     }
 
     function openNewPocketModal() {
@@ -1853,7 +2134,7 @@
       const statsBox = document.getElementById('pocketMonthStatsBox');
       statsBox.classList.remove('hidden');
       statsBox.innerHTML = `
-        <div>📅 <strong>${getMonthLabel()} Spent:</strong> ${fmt(spent)} ${p.monthlyLimit > 0 ? `of ${fmt(p.monthlyLimit)} limit` : '(No limit set)'}</div>
+        <div>📅 <strong>${getMonthLabel()} Spent:</strong> ${fmt(spent)} ${p.monthlyLimit > 0 ? `of ${fmt(p.monthlyLimit)} target` : '(No limit set)'}</div>
         <div>🔄 <strong>Previous Month Carryover:</strong> ${fmt(p.carryover || 0)}</div>
       `;
 
@@ -2051,7 +2332,7 @@
         pocketId: fromP.id,
         pocketName: fromP.name,
         amount: amt,
-        note: `Moved to ${toP.name}`,
+        note: `Transferred to ${toP.name}`,
         date: dateStr,
         monthKey,
         isInternalMove: true
@@ -2374,7 +2655,7 @@
     }
 
     function resetAllData() {
-      if (!confirm('Erase all profile data, pockets, and transactions?')) return;
+      if (!confirm('Log out and clear local device data? (You can log back in anytime with your Username & Password)')) return;
       localStorage.removeItem(STORAGE_KEY);
       location.reload();
     }
@@ -2388,7 +2669,6 @@
         document.getElementById('headerGreeting').textContent = `Assalam-o-Alaikum, ${state.profile.name}`;
         document.getElementById('profileDisplayName').textContent = state.profile.name;
         document.getElementById('profileDisplayMeta').textContent = `@${state.profile.username} • ${state.profile.contact}`;
-        document.getElementById('recoveryCodePreview').textContent = generateRecoveryCode();
         const setupBioBtn = document.getElementById('setupBioBtn');
         if (setupBioBtn) {
           setupBioBtn.textContent = state.biometricCredId
@@ -2400,8 +2680,10 @@
       const totalCash = state.pockets.reduce((sum, p) => sum + Number(p.cash || 0), 0);
       const totalOnline = state.pockets.reduce((sum, p) => sum + Number(p.online || 0), 0);
       const total = totalCash + totalOnline;
+      const overallSpent = getOverallMonthlySpent();
 
       document.getElementById('totalBalanceDisplay').textContent = fmt(total);
+      document.getElementById('overallMonthlySpentDisplay').textContent = `Total Spent (${getMonthLabel()}): ${fmt(overallSpent)}`;
       document.getElementById('totalCashDisplay').textContent = fmt(totalCash);
       document.getElementById('totalOnlineDisplay').textContent = fmt(totalOnline);
 
@@ -2419,7 +2701,7 @@
             <div class="pocket-limit-wrap">
               <div class="pocket-limit-text">
                 <span>Used: ${fmt(spent)}</span>
-                <span>Limit: ${fmt(p.monthlyLimit)}</span>
+                <span>Target: ${fmt(p.monthlyLimit)}</span>
               </div>
               <div class="progress-track"><div class="progress-fill ${barClass}" style="width:${pct}%"></div></div>
             </div>
@@ -2494,9 +2776,9 @@
       });
 
       document.getElementById('iouSummaryCard').innerHTML = `
-        <div><div class="tx-meta">You Will Get</div><div class="tx-amt amt-in" style="font-size:17px;">${fmt(toReceive)}</div></div>
+        <div><div class="tx-meta">To Receive</div><div class="tx-amt amt-in" style="font-size:17px;">${fmt(toReceive)}</div></div>
         <div style="width:1px; background:var(--border);"></div>
-        <div><div class="tx-meta">You Have to Pay</div><div class="tx-amt amt-out" style="font-size:17px;">${fmt(toPay)}</div></div>
+        <div><div class="tx-meta">To Pay</div><div class="tx-amt amt-out" style="font-size:17px;">${fmt(toPay)}</div></div>
       `;
 
       document.getElementById('groupSplitList').innerHTML = state.groupSplits.map(s => {
@@ -2507,7 +2789,7 @@
               <span class="check-circle ${m.paid ? 'checked' : ''}">${m.paid ? '✓' : ''}</span>
               <div>
                 <div style="font-size:13.5px; font-weight:700;">${m.name}</div>
-                <div style="font-size:11px; color:var(--muted);">${m.paid ? 'Paid & Added to Pocket ✓' : 'Tap checkbox when paid'}</div>
+                <div style="font-size:11px; color:var(--muted);">${m.paid ? 'Settled & Credited to Pocket ✓' : 'Tap checkbox when paid'}</div>
               </div>
             </div>
             <div style="font-size:14px; font-weight:800; color:${m.paid ? 'var(--sage)' : 'var(--text)'};">${fmt(m.amount)}</div>
@@ -2534,7 +2816,7 @@
           <div class="card" style="display:flex; justify-content:space-between; align-items:center; opacity:${i.settled ? '0.55' : '1'};">
             <div>
               <span class="badge-pill ${i.type === 'owed_to_me' ? 'badge-green' : 'badge-red'}">
-                ${i.type === 'owed_to_me' ? 'Lenay Hain' : 'Denay Hain'}
+                ${i.type === 'owed_to_me' ? 'To Receive' : 'To Pay'}
               </span>
               <div class="tx-title" style="margin-top:6px;">${i.person} — ${fmt(i.amount)}</div>
               <div class="tx-meta">${i.reason}${i.pocketName ? ` • ${i.pocketName}` : ''}</div>
