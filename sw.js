@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hisabvault-dynamic-v2';
+const CACHE_NAME = 'hisabvault-v1.8.0';
 const STATIC_ASSETS = [
   './manifest.json',
   './icon-192.png'
@@ -25,13 +25,11 @@ self.addEventListener('fetch', event => {
 
   const url = new URL(req.url);
 
-  // Never cache Supabase API or version.json
   if (url.hostname.includes('supabase.co') || url.pathname.endsWith('version.json')) {
     event.respondWith(fetch(req, { cache: 'no-store' }));
     return;
   }
 
-  // Network-First for HTML/navigation so updates arrive automatically
   if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname === '/') {
     event.respondWith(
       fetch(req, { cache: 'no-store' })
@@ -45,7 +43,6 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // Stale-while-revalidate for icons/manifest
   event.respondWith(
     caches.match(req).then(cached => {
       const networked = fetch(req).then(res => {
