@@ -1,5 +1,4 @@
 {
-  "version": "1.7.0",
-  "message": "Update v1.7.0: Optional Monthly Limit, Previous Month Carryover & Interactive Bill Split!",
-  "apk_url": ""
+  "version": "1.8.0",
+  "message": "Added remaining monthly limit tracker, total monthly expenses & cloud login!"
 }
