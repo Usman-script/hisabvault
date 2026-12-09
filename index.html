@@ -48,7 +48,6 @@
       vertical-align: -2.5px;
       flex-shrink: 0;
     }
-    svg.ico-lg { width: 22px; height: 22px; vertical-align: -5px; }
 
     .update-banner {
       background: var(--accent);
@@ -676,7 +675,6 @@
     .badge-green { background: #E5F2E9; color: #2D6A4F; }
     .badge-red { background: #FCECE9; color: #B84A39; }
 
-    /* Interactive Onboarding Tour Modal */
     .tour-overlay {
       position: fixed;
       inset: 0;
@@ -768,7 +766,7 @@
     <div id="registerBox" class="auth-box hidden">
       <div style="font-size:11px; letter-spacing:1px; color:#E5C17B; text-transform:uppercase; font-weight:700;">HisabVault Account</div>
       <h2 style="margin:4px 0 4px; font-size:21px;">Create Your Account</h2>
-      <p style="font-size:12.5px; opacity:0.8; margin-bottom:14px;">Set up a Username & Password so you can sign in directly from any device.</p>
+      <p style="font-size:12.5px; opacity:0.8; margin-bottom:14px;">Set up a Username & Password so your vault syncs automatically to the cloud.</p>
 
       <div class="field">
         <label class="label" style="color:rgba(255,255,255,0.8);">Full Name *</label>
@@ -952,7 +950,7 @@
 
       <!-- TAB 4: PROFILE -->
       <section id="tab-settings" class="hidden">
-        <div class="section-title" style="margin-bottom:10px;">Account & Cloud Sync</div>
+        <div class="section-title" style="margin-bottom:10px;">Account & Automatic Cloud Sync</div>
         <div class="card">
           <div style="display:flex; align-items:center; gap:13px; margin-bottom:12px;">
             <div id="profileAvatarLarge" class="avatar-circle avatar-lg" onclick="document.getElementById('avatarFileInput').click()">US</div>
@@ -966,8 +964,7 @@
               <input type="file" id="avatarFileInput" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)" />
             </div>
           </div>
-          <div id="cloudSyncStatus" style="font-size:12px; color:var(--sage); font-weight:700; margin-bottom:8px;">Direct Username & Password Cloud Login Active</div>
-          <button class="btn btn-primary" onclick="syncVaultToCloud(true)">Sync Vault to Cloud Now</button>
+          <div id="cloudSyncStatus" style="font-size:12px; color:var(--sage); font-weight:700;">Automatic Cloud Sync: Active</div>
         </div>
 
         <div class="section-title" style="margin:16px 0 10px;">User Guide & Notifications</div>
@@ -988,7 +985,7 @@
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid var(--border);">
             <div>
               <div style="font-size:14px; font-weight:700;">App Version</div>
-              <div id="currentVersionLabel" style="font-size:12px; color:var(--muted);">v2.0.0</div>
+              <div id="currentVersionLabel" style="font-size:12px; color:var(--muted);">v2.1.0</div>
             </div>
             <button class="btn btn-soft" style="width:auto; padding:8px 14px; font-size:12.5px;" onclick="checkForUpdates(true)">Check Update</button>
           </div>
@@ -1381,16 +1378,11 @@
   </div>
 
   <script>
-    const APP_VERSION = '2.0.0';
+    const APP_VERSION = '2.1.0';
     const SUPABASE_BASE_URL = 'https://crhpokdjpypuojpyatge.supabase.co';
     const TELEMETRY_URL = SUPABASE_BASE_URL + '/rest/v1/app_events';
     const VAULT_SYNC_URL = SUPABASE_BASE_URL + '/rest/v1/user_vaults';
     const TELEMETRY_KEY = 'sb_publishable_goM-Zco_XJKuZO7BvC3rsg_v0xbuiA5';
-
-    const ICONS = {
-      cash: `<svg class="ico" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/></svg>`,
-      bank: `<svg class="ico" viewBox="0 0 24 24"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11m16-11v11M8 14v3m4-3v3m4-3v3"/></svg>`
-    };
 
     let currentTab = 'home';
     let isUnlocked = false;
@@ -1471,8 +1463,8 @@
           event_type: eventType,
           device_id: getDeviceId(),
           username: state?.profile?.username || extra.username || null,
-          full_name: extra.full_name || null,
-          contact: extra.contact || null,
+          full_name: extra.full_name || state?.profile?.name || null,
+          contact: extra.contact || state?.profile?.contact || null,
           detail,
           app_version: APP_VERSION
         }),
@@ -1485,8 +1477,23 @@
       return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
     }
 
-    async function syncVaultToCloud(manual = false) {
-      if (!state.profile?.username || !state.passHash) return;
+    function setSyncStatusText(text, isError = false) {
+      const el = document.getElementById('cloudSyncStatus');
+      if (!el) return;
+      el.textContent = text;
+      el.style.color = isError ? 'var(--danger)' : 'var(--sage)';
+    }
+
+    async function syncVaultToCloud() {
+      if (!state.profile) return;
+      if (!state.profile.username) {
+        state.profile.username = (state.profile.name || 'user').toLowerCase().replace(/[^a-z0-9]/g, '_') + '_' + getDeviceId().slice(-4);
+      }
+      if (!state.passHash) {
+        state.passHash = await hashPassword(state.pin || '0000');
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+
       try {
         const cleanVault = { ...state, profile: { ...state.profile, avatar: '' } };
         const res = await fetch(VAULT_SYNC_URL + '?on_conflict=username', {
@@ -1502,16 +1509,23 @@
             pass_hash: state.passHash,
             vault_data: cleanVault,
             updated_at: new Date().toISOString()
-          })
+          }),
+          keepalive: true
         });
-        if (manual) {
-          if (res.ok) alert('Vault synced to cloud successfully.');
-          else alert('Cloud sync pending — please check your internet connection.');
+        if (res.ok) {
+          const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+          setSyncStatusText(`Automatic Cloud Sync: Up to date (${timeStr})`);
+        } else {
+          setSyncStatusText('Cloud Sync: Retrying automatically...', true);
         }
       } catch (e) {
-        if (manual) alert('Offline mode: Vault will sync automatically when connected.');
+        setSyncStatusText('Offline Mode: Will auto-sync when internet reconnects', true);
       }
     }
+
+    window.addEventListener('online', () => {
+      syncVaultToCloud();
+    });
 
     window.addEventListener('appinstalled', () => trackEvent('pwa_install', 'Installed on Home Screen'));
 
@@ -1710,19 +1724,14 @@
       window.location.href = window.location.pathname + '?v=' + Date.now();
     }
 
-    // --- HARDWARE BACK BUTTON & AUTO-LOCK ON APP CLOSE / BACKGROUND ---
     window.addEventListener('popstate', () => {
       if (!isUnlocked) return;
-
-      // 1. Close any open modal first
       const openModals = document.querySelectorAll('.modal-backdrop.open');
       if (openModals.length > 0) {
         openModals.forEach(m => m.classList.remove('open'));
         history.pushState({ hvTab: currentTab }, '');
         return;
       }
-
-      // 2. If on History, Splits, or Profile -> go back to Home tab instead of closing app
       if (currentTab !== 'home') {
         switchTab('home', false);
         history.pushState({ hvTab: 'home' }, '');
@@ -1731,6 +1740,7 @@
 
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'hidden' && isUnlocked && state.pin) {
+        syncVaultToCloud();
         lockApp(true);
       }
     });
@@ -1746,13 +1756,18 @@
       initAuthScreen();
       checkForUpdates(false);
       trackEvent('app_open', 'Session Started');
+
+      // Automatically sync existing account on startup
+      if (state.profile) {
+        syncVaultToCloud();
+      }
     }
 
     function saveState() {
       normalizeStateAndMonth();
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       renderAll();
-      syncVaultToCloud(false);
+      syncVaultToCloud();
     }
 
     function getInitials(name) {
@@ -1893,7 +1908,6 @@
           ? 'Unlock with Fingerprint / Face ID'
           : 'Biometrics (Enable in Profile)';
 
-        // Auto-prompt fingerprint scanner immediately when unlock screen opens
         if (state.biometricCredId && !skipAutoBio) {
           setTimeout(() => unlockWithBiometric(true), 250);
         }
@@ -2003,7 +2017,6 @@
       }
     }
 
-    // Auto-unlock as soon as 4 digits are entered
     function handlePinInput(el) {
       document.getElementById('pinError').textContent = '';
       if (el.value.length === 4) {
@@ -2037,6 +2050,7 @@
         runSmartNotifications();
       }
       renderAll();
+      syncVaultToCloud();
       startTour(false);
     }
 
@@ -2391,7 +2405,6 @@
       closeModal('shortfallModal');
     }
 
-    // --- EDIT OR DELETE ANY TRANSACTION (REVERSES OLD EFFECT & APPLIES NEW) ---
     function openEditTxModal(txId) {
       const tx = state.transactions.find(t => t.id === txId);
       if (!tx) return;
@@ -2434,10 +2447,8 @@
       const newPocket = state.pockets.find(p => p.id === newPocketId);
       if (!newPocket) return;
 
-      // 1. Reverse old transaction effect on old pocket
       reverseTransactionBalance(tx);
 
-      // 2. Apply new transaction effect on selected pocket
       if (newType === 'expense') {
         if (newMode === 'bank') newPocket.bank -= newAmt;
         else newPocket.cash -= newAmt;
@@ -2446,7 +2457,6 @@
         else newPocket.cash += newAmt;
       }
 
-      // 3. Update transaction record
       tx.type = newType;
       tx.pocketId = newPocket.id;
       tx.pocketName = newPocket.name;
