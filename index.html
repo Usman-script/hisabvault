@@ -18,7 +18,7 @@
       --surface-soft: #EFECE6;
       --primary: #1E352F;
       --accent: #C9963B;
-      --sage: #5A8266;
+      --sage: #4B7458;
       --danger: #B84A39;
       --text: #18201E;
       --muted: #687370;
@@ -36,6 +36,19 @@
       padding-bottom: 92px;
       overflow-x: hidden;
     }
+
+    svg.ico {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      vertical-align: -2.5px;
+      flex-shrink: 0;
+    }
+    svg.ico-lg { width: 22px; height: 22px; vertical-align: -5px; }
 
     .update-banner {
       background: var(--accent);
@@ -125,13 +138,16 @@
     }
     .icon-btn {
       background: rgba(255,255,255,0.12);
-      border: none;
+      border: 1px solid rgba(255,255,255,0.12);
       color: #fff;
       padding: 7px 11px;
       border-radius: 12px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
     .balance-label {
       font-size: 11.5px;
@@ -143,13 +159,13 @@
       font-size: 32px;
       font-weight: 800;
       letter-spacing: -0.8px;
-      margin: 2px 0 6px;
+      margin: 2px 0 8px;
     }
     .monthly-spent-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: rgba(201, 150, 59, 0.22);
+      gap: 7px;
+      background: rgba(201, 150, 59, 0.20);
       border: 1px solid rgba(229, 193, 123, 0.42);
       color: #F6DF9F;
       font-size: 12.5px;
@@ -174,7 +190,7 @@
       align-items: center;
       font-size: 12px;
     }
-    .split-chip span:first-child { opacity: 0.82; }
+    .split-chip span:first-child { opacity: 0.85; display: inline-flex; align-items: center; gap: 5px; }
     .split-chip strong { font-size: 13px; color: #fff; }
     .hero-actions {
       display: grid;
@@ -368,12 +384,16 @@
       align-items: center;
       padding: 11px 0;
       border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      gap: 10px;
     }
+    .tx-row:hover { opacity: 0.85; }
     .tx-row:last-child { border-bottom: none; padding-bottom: 0; }
     .tx-row:first-child { padding-top: 0; }
     .tx-title { font-size: 14px; font-weight: 600; }
     .tx-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .tx-amt { font-size: 14.5px; font-weight: 700; }
+    .tx-amt { font-size: 14.5px; font-weight: 700; text-align: right; white-space: nowrap; }
+    .tx-edit-pill { font-size: 10px; color: var(--muted); font-weight: 600; display: block; margin-top: 2px; }
     .amt-in { color: var(--sage); }
     .amt-out { color: var(--danger); }
     .mode-badge {
@@ -386,7 +406,7 @@
       vertical-align: middle;
     }
     .mode-cash { background: #E9F3EC; color: #2D6A4F; }
-    .mode-online { background: #E7EFF8; color: #27568B; }
+    .mode-bank { background: #E7EFF8; color: #27568B; }
 
     .split-member-row {
       display: flex;
@@ -513,6 +533,10 @@
       font-weight: 700;
       cursor: pointer;
       margin-top: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-gold { background: var(--accent); color: #18201E; }
@@ -520,14 +544,10 @@
     .btn-soft { background: var(--surface-soft); color: var(--text); }
 
     .btn-bio {
-      background: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.14);
       border: 1.5px solid #E5C17B;
       color: #E5C17B;
       margin-top: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
     }
 
     .seg-group {
@@ -548,6 +568,10 @@
       font-weight: 700;
       color: var(--muted);
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
     .seg-btn.active {
       background: var(--primary);
@@ -651,6 +675,65 @@
     }
     .badge-green { background: #E5F2E9; color: #2D6A4F; }
     .badge-red { background: #FCECE9; color: #B84A39; }
+
+    /* Interactive Onboarding Tour Modal */
+    .tour-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 32, 30, 0.72);
+      z-index: 150;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .tour-card {
+      background: var(--surface);
+      width: 100%;
+      max-width: 400px;
+      border-radius: 24px;
+      padding: 24px 22px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+      text-align: left;
+    }
+    .tour-step-badge {
+      display: inline-block;
+      background: var(--surface-soft);
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 99px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 10px;
+    }
+    .tour-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .tour-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 18px;
+    }
+    .tour-dots {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .tour-dot {
+      height: 5px;
+      flex: 1;
+      border-radius: 99px;
+      background: var(--surface-soft);
+    }
+    .tour-dot.active {
+      background: var(--primary);
+    }
   </style>
 </head>
 <body>
@@ -661,12 +744,31 @@
     <button class="update-btn" onclick="applyAppUpdate()">Update Now</button>
   </div>
 
+  <!-- FIRST-TIME USER WALKTHROUGH / DEMO GUIDE -->
+  <div id="tourOverlay" class="tour-overlay hidden">
+    <div class="tour-card">
+      <div class="tour-step-badge" id="tourStepLabel">Step 1 of 4</div>
+      <div class="tour-dots" id="tourDots">
+        <div class="tour-dot active"></div>
+        <div class="tour-dot"></div>
+        <div class="tour-dot"></div>
+        <div class="tour-dot"></div>
+      </div>
+      <div class="tour-title" id="tourTitle">Welcome to HisabVault</div>
+      <div class="tour-desc" id="tourDesc">Your personal money vault organized into dedicated pockets for Cash and Bank balances.</div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-soft" style="flex:1;" onclick="closeTour()">Skip</button>
+        <button class="btn btn-primary" style="flex:2;" id="tourNextBtn" onclick="nextTourStep()">Next</button>
+      </div>
+    </div>
+  </div>
+
   <!-- AUTH SCREEN -->
   <div id="authScreen" class="auth-screen">
     <div id="registerBox" class="auth-box hidden">
       <div style="font-size:11px; letter-spacing:1px; color:#E5C17B; text-transform:uppercase; font-weight:700;">HisabVault Account</div>
       <h2 style="margin:4px 0 4px; font-size:21px;">Create Your Account</h2>
-      <p style="font-size:12.5px; opacity:0.8; margin-bottom:14px;">Set up a Username & Password so you can log in directly from any device.</p>
+      <p style="font-size:12.5px; opacity:0.8; margin-bottom:14px;">Set up a Username & Password so you can sign in directly from any device.</p>
 
       <div class="field">
         <label class="label" style="color:rgba(255,255,255,0.8);">Full Name *</label>
@@ -711,19 +813,22 @@
       </div>
 
       <button class="btn btn-gold" id="cloudLoginBtn" onclick="loginWithAccount()">Sign In & Sync Vault</button>
-      <button class="btn" style="background:transparent; color:#fff; font-size:12.5px; margin-top:8px;" onclick="initAuthScreen()">← Back</button>
+      <button class="btn" style="background:transparent; color:#fff; font-size:12.5px; margin-top:8px;" onclick="initAuthScreen()">Back</button>
       <p id="cloudLoginError" style="color:#FFB4A9; font-size:12px; margin-top:8px; text-align:center;"></p>
     </div>
 
     <!-- QUICK PIN / BIOMETRIC UNLOCK BOX -->
     <div id="unlockBox" class="auth-box hidden" style="text-align:center;">
       <div id="unlockAvatar" class="avatar-circle avatar-lg" style="margin:0 auto 10px; border-color:#E5C17B;">US</div>
-      <div style="font-size:11px; letter-spacing:1px; color:#E5C17B; text-transform:uppercase; font-weight:700;">Welcome Back</div>
+      <div style="font-size:11px; letter-spacing:1px; color:#E5C17B; text-transform:uppercase; font-weight:700;">Security Lock</div>
       <h2 id="unlockUserName" style="margin:4px 0 2px; font-size:21px;">HisabVault</h2>
       <p id="unlockUserHandle" style="font-size:12.5px; opacity:0.75;">@username</p>
-      <input id="pinField" type="password" inputmode="numeric" maxlength="4" placeholder="••••" class="pin-input" />
+      <input id="pinField" type="password" inputmode="numeric" maxlength="4" placeholder="••••" class="pin-input" oninput="handlePinInput(this)" />
       <button class="btn btn-gold" onclick="unlockWithPin()">Unlock Vault</button>
-      <button id="bioUnlockBtn" class="btn btn-bio" onclick="unlockWithBiometric()">👆 Unlock with Fingerprint / Face ID</button>
+      <button id="bioUnlockBtn" class="btn btn-bio" onclick="unlockWithBiometric()">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"/></svg>
+        <span id="bioBtnLabel">Unlock with Biometrics</span>
+      </button>
       <button class="btn" style="background:transparent; color:rgba(255,255,255,0.75); font-size:12px; margin-top:8px;" onclick="showCloudLoginBox()">Switch / Sign In with Another Account</button>
       <p id="pinError" style="color:#FFB4A9; font-size:12.5px; margin-top:8px;"></p>
     </div>
@@ -739,7 +844,7 @@
       <button class="btn btn-gold" onclick="restoreFromCode()">Restore Now</button>
       <button class="btn" style="background:rgba(255,255,255,0.14); color:#fff; margin-top:8px;" onclick="document.getElementById('authImportFile').click()">Upload .JSON Backup File</button>
       <input type="file" id="authImportFile" accept=".json" class="hidden" onchange="importBackup(event, true)" />
-      <button class="btn" style="background:transparent; color:#fff; font-size:12px; margin-top:6px;" onclick="initAuthScreen()">← Back</button>
+      <button class="btn" style="background:transparent; color:#fff; font-size:12px; margin-top:6px;" onclick="initAuthScreen()">Back</button>
     </div>
   </div>
 
@@ -755,7 +860,10 @@
           </div>
         </div>
         <div style="display:flex; gap:7px;">
-          <button class="icon-btn" onclick="openTransferModal()">⇄ Move / Convert</button>
+          <button class="icon-btn" onclick="openTransferModal()">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/></svg>
+            <span>Move / Convert</span>
+          </button>
           <button class="icon-btn" onclick="lockApp()">Lock</button>
         </div>
       </div>
@@ -763,18 +871,24 @@
       <div class="balance-amount" id="totalBalanceDisplay">Rs. 0</div>
 
       <div class="monthly-spent-pill">
-        <span>📊</span>
+        <svg class="ico" viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
         <span id="overallMonthlySpentDisplay">Total Spent (This Month): Rs. 0</span>
       </div>
 
       <div class="split-bar">
         <div class="split-chip">
-          <span>💵 Cash</span>
+          <span>
+            <svg class="ico" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/></svg>
+            Cash
+          </span>
           <strong id="totalCashDisplay">Rs. 0</strong>
         </div>
         <div class="split-chip">
-          <span>🏦 Online / Bank</span>
-          <strong id="totalOnlineDisplay">Rs. 0</strong>
+          <span>
+            <svg class="ico" viewBox="0 0 24 24"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11m16-11v11M8 14v3m4-3v3m4-3v3"/></svg>
+            Bank
+          </span>
+          <strong id="totalBankDisplay">Rs. 0</strong>
         </div>
       </div>
 
@@ -818,6 +932,7 @@
             <option value="ALL">All Pockets</option>
           </select>
         </div>
+        <div style="font-size:11.5px; color:var(--muted); margin:-6px 0 10px;">Tap any transaction below to edit or delete it.</div>
         <div class="card" id="fullLedgerList"></div>
       </section>
 
@@ -845,27 +960,27 @@
               <div id="profileDisplayName" style="font-size:16px; font-weight:800;">User Name</div>
               <div id="profileDisplayMeta" style="font-size:12.5px; color:var(--muted);">@username • email</div>
               <div style="display:flex; gap:6px; margin-top:7px;">
-                <button class="btn btn-soft" style="width:auto; padding:6px 10px; font-size:11.5px; margin:0;" onclick="document.getElementById('avatarFileInput').click()">📷 Photo</button>
+                <button class="btn btn-soft" style="width:auto; padding:6px 10px; font-size:11.5px; margin:0;" onclick="document.getElementById('avatarFileInput').click()">Update Photo</button>
                 <button class="btn btn-soft" style="width:auto; padding:6px 10px; font-size:11.5px; margin:0;" onclick="openEditProfileModal()">Edit Info</button>
               </div>
               <input type="file" id="avatarFileInput" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)" />
             </div>
           </div>
-          <div id="cloudSyncStatus" style="font-size:12px; color:var(--sage); font-weight:700; margin-bottom:8px;">✓ Direct Username & Password Cloud Login Active</div>
-          <button class="btn btn-primary" onclick="syncVaultToCloud(true)">↻ Sync Vault to Cloud Now</button>
+          <div id="cloudSyncStatus" style="font-size:12px; color:var(--sage); font-weight:700; margin-bottom:8px;">Direct Username & Password Cloud Login Active</div>
+          <button class="btn btn-primary" onclick="syncVaultToCloud(true)">Sync Vault to Cloud Now</button>
         </div>
 
-        <div class="section-title" style="margin:16px 0 10px;">Smart Notifications & Quran Schedule</div>
+        <div class="section-title" style="margin:16px 0 10px;">User Guide & Notifications</div>
         <div class="card">
           <div style="font-size:13px; margin-bottom:10px;">
-            <strong>Active Default Alerts:</strong>
+            <strong>Active Daily Alerts:</strong>
             <ul style="margin:6px 0 0 18px; color:var(--muted); font-size:12.5px;">
               <li><strong>6:00 AM Daily:</strong> Quranic Ayah with English Translation</li>
               <li><strong>9:00 PM Daily:</strong> Evening Expense Log Reminder</li>
-              <li><strong>Instant:</strong> Monthly Limit & Balance Coverage Alerts</li>
             </ul>
           </div>
-          <button class="btn btn-soft" onclick="enableNotificationsAndTest()">Enable / Test Daily Notifications</button>
+          <button class="btn btn-soft" onclick="startTour(true)">View Interactive App Guide</button>
+          <button class="btn btn-soft" style="margin-top:8px;" onclick="enableNotificationsAndTest()">Enable / Test Daily Notifications</button>
         </div>
 
         <div class="section-title" style="margin:16px 0 10px;">Vault Controls</div>
@@ -873,7 +988,7 @@
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid var(--border);">
             <div>
               <div style="font-size:14px; font-weight:700;">App Version</div>
-              <div id="currentVersionLabel" style="font-size:12px; color:var(--muted);">v1.8.0</div>
+              <div id="currentVersionLabel" style="font-size:12px; color:var(--muted);">v2.0.0</div>
             </div>
             <button class="btn btn-soft" style="width:auto; padding:8px 14px; font-size:12.5px;" onclick="checkForUpdates(true)">Check Update</button>
           </div>
@@ -886,7 +1001,7 @@
               <option value="£ ">GBP (£)</option>
             </select>
           </div>
-          <button id="setupBioBtn" class="btn btn-primary" style="margin-bottom:8px;" onclick="setupBiometricUnlock()">👆 Enable Fingerprint / Face Unlock</button>
+          <button id="setupBioBtn" class="btn btn-primary" style="margin-bottom:8px;" onclick="setupBiometricUnlock()">Enable Fingerprint / Face Unlock</button>
           <button class="btn btn-soft" onclick="openModal('changePinModal')">Change Quick PIN / Password</button>
           <button class="btn btn-soft" style="margin-top:8px;" onclick="exportBackup()">Download Offline Backup (.JSON)</button>
           <button class="btn btn-soft" style="margin-top:8px;" onclick="document.getElementById('importFile').click()">Restore Offline Backup</button>
@@ -923,8 +1038,8 @@
 
       <label class="label">Payment Mode</label>
       <div class="seg-group">
-        <button type="button" id="distModeCash" class="seg-btn active" onclick="setDistMode('cash')">💵 Cash</button>
-        <button type="button" id="distModeOnline" class="seg-btn" onclick="setDistMode('online')">🏦 Online / Bank</button>
+        <button type="button" id="distModeCash" class="seg-btn active" onclick="setDistMode('cash')">Cash</button>
+        <button type="button" id="distModeBank" class="seg-btn" onclick="setDistMode('bank')">Bank</button>
       </div>
       <input type="hidden" id="distModeInput" value="cash" />
 
@@ -959,8 +1074,8 @@
 
       <label class="label">Payment Mode</label>
       <div class="seg-group">
-        <button type="button" id="directModeCash" class="seg-btn active" onclick="setDirectMode('cash')">💵 Cash</button>
-        <button type="button" id="directModeOnline" class="seg-btn" onclick="setDirectMode('online')">🏦 Online / Bank</button>
+        <button type="button" id="directModeCash" class="seg-btn active" onclick="setDirectMode('cash')">Cash</button>
+        <button type="button" id="directModeBank" class="seg-btn" onclick="setDirectMode('bank')">Bank</button>
       </div>
       <input type="hidden" id="directModeInput" value="cash" />
 
@@ -997,6 +1112,50 @@
     </div>
   </div>
 
+  <!-- MODAL 2C: EDIT / DELETE EXISTING TRANSACTION -->
+  <div id="editTxModal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <span class="modal-title">Edit or Delete Transaction</span>
+        <button class="close-btn" onclick="closeModal('editTxModal')">✕</button>
+      </div>
+      <input type="hidden" id="editTxId" />
+      <div class="alert-box" style="font-size:12px; padding:10px 12px;">
+        Updating or deleting this entry will automatically reverse the old amount and recalculate your pocket balance and monthly spent total.
+      </div>
+      <div class="field">
+        <label class="label">Transaction Type</label>
+        <select id="editTxTypeSelect" class="select">
+          <option value="expense">Expense (−)</option>
+          <option value="income">Income / Deposit (+)</option>
+        </select>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <div class="field">
+          <label class="label">Pocket</label>
+          <select id="editTxPocketSelect" class="select"></select>
+        </div>
+        <div class="field">
+          <label class="label">Mode</label>
+          <select id="editTxModeSelect" class="select">
+            <option value="cash">Cash</option>
+            <option value="bank">Bank</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label class="label">Amount</label>
+        <input id="editTxAmountInput" type="number" inputmode="decimal" class="input" />
+      </div>
+      <div class="field">
+        <label class="label">Note / Description</label>
+        <input id="editTxNoteInput" type="text" class="input" />
+      </div>
+      <button class="btn btn-primary" onclick="saveEditedTransaction()">Save Changes</button>
+      <button class="btn btn-danger" onclick="deleteExistingTransaction()">Delete Transaction & Reverse Balance</button>
+    </div>
+  </div>
+
   <!-- MODAL 3: EDIT / CREATE POCKET -->
   <div id="pocketModal" class="modal-backdrop">
     <div class="modal-sheet">
@@ -1013,12 +1172,12 @@
       </div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
         <div class="field">
-          <label class="label">💵 Cash Balance</label>
+          <label class="label">Cash Balance</label>
           <input id="pocketCashInput" type="number" inputmode="decimal" placeholder="0" class="input" />
         </div>
         <div class="field">
-          <label class="label">🏦 Online Balance</label>
-          <input id="pocketOnlineInput" type="number" inputmode="decimal" placeholder="0" class="input" />
+          <label class="label">Bank Balance</label>
+          <input id="pocketBankInput" type="number" inputmode="decimal" placeholder="0" class="input" />
         </div>
       </div>
       <div class="field">
@@ -1030,7 +1189,7 @@
     </div>
   </div>
 
-  <!-- MODAL 4: MOVE BETWEEN POCKETS OR CONVERT CASH <-> ONLINE -->
+  <!-- MODAL 4: MOVE BETWEEN POCKETS OR CONVERT CASH <-> BANK -->
   <div id="transferModal" class="modal-backdrop">
     <div class="modal-sheet">
       <div class="modal-head">
@@ -1039,8 +1198,8 @@
       </div>
 
       <div class="seg-group">
-        <button type="button" id="trTabConvert" class="seg-btn active" onclick="setTransferTab('convert')">💵⇄🏦 Cash / Online</button>
-        <button type="button" id="trTabPocket" class="seg-btn" onclick="setTransferTab('pocket')">📁 Between Pockets</button>
+        <button type="button" id="trTabConvert" class="seg-btn active" onclick="setTransferTab('convert')">Cash / Bank Convert</button>
+        <button type="button" id="trTabPocket" class="seg-btn" onclick="setTransferTab('pocket')">Between Pockets</button>
       </div>
       <input type="hidden" id="transferTabInput" value="convert" />
 
@@ -1048,8 +1207,8 @@
         <div class="field">
           <label class="label">Conversion Direction</label>
           <select id="convertDirSelect" class="select">
-            <option value="online_to_cash">🏦 Online → 💵 Cash (ATM Withdrawal)</option>
-            <option value="cash_to_online">💵 Cash → 🏦 Online (Bank / JazzCash Deposit)</option>
+            <option value="bank_to_cash">Bank → Cash (ATM Withdrawal)</option>
+            <option value="cash_to_bank">Cash → Bank (Bank / Wallet Deposit)</option>
           </select>
         </div>
         <div class="field">
@@ -1060,15 +1219,15 @@
           <label class="label">Amount</label>
           <input id="convertAmountInput" type="number" inputmode="decimal" placeholder="e.g. 5000" class="input" />
         </div>
-        <button class="btn btn-primary" onclick="executeCashOnlineConvert()">Convert Now</button>
+        <button class="btn btn-primary" onclick="executeCashBankConvert()">Convert Now</button>
       </div>
 
       <div id="pocketMoveSection" class="hidden">
         <div class="field">
           <label class="label">Mode to Move</label>
           <select id="moveModeSelect" class="select">
-            <option value="cash">💵 Cash</option>
-            <option value="online">🏦 Online / Bank</option>
+            <option value="cash">Cash</option>
+            <option value="bank">Bank</option>
           </select>
         </div>
         <div class="field">
@@ -1098,7 +1257,7 @@
 
       <div class="field">
         <label class="label">Bill Title / Reason</label>
-        <input id="gsTitleInput" type="text" placeholder="e.g. Dinner at Kolachi, Trip Fuel" class="input" />
+        <input id="gsTitleInput" type="text" placeholder="e.g. Dinner, Trip Fuel" class="input" />
       </div>
 
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
@@ -1109,8 +1268,8 @@
         <div class="field">
           <label class="label">Paid Via Mode</label>
           <select id="gsModeSelect" class="select">
-            <option value="cash">💵 Cash</option>
-            <option value="online">🏦 Online / Bank</option>
+            <option value="cash">Cash</option>
+            <option value="bank">Bank</option>
           </select>
         </div>
       </div>
@@ -1158,8 +1317,8 @@
         <div class="field">
           <label class="label">Mode</label>
           <select id="iouModeSelect" class="select">
-            <option value="cash">💵 Cash</option>
-            <option value="online">🏦 Online</option>
+            <option value="cash">Cash</option>
+            <option value="bank">Bank</option>
           </select>
         </div>
       </div>
@@ -1222,11 +1381,72 @@
   </div>
 
   <script>
-    const APP_VERSION = '1.8.0';
+    const APP_VERSION = '2.0.0';
     const SUPABASE_BASE_URL = 'https://crhpokdjpypuojpyatge.supabase.co';
     const TELEMETRY_URL = SUPABASE_BASE_URL + '/rest/v1/app_events';
     const VAULT_SYNC_URL = SUPABASE_BASE_URL + '/rest/v1/user_vaults';
     const TELEMETRY_KEY = 'sb_publishable_goM-Zco_XJKuZO7BvC3rsg_v0xbuiA5';
+
+    const ICONS = {
+      cash: `<svg class="ico" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/></svg>`,
+      bank: `<svg class="ico" viewBox="0 0 24 24"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11m16-11v11M8 14v3m4-3v3m4-3v3"/></svg>`
+    };
+
+    let currentTab = 'home';
+    let isUnlocked = false;
+    let tourStepIndex = 0;
+
+    const TOUR_STEPS = [
+      {
+        title: "Welcome to Your Digital Vault",
+        desc: "HisabVault separates your money into custom Pockets (like Daily Spending, Savings, and Bills). Each pocket tracks both Cash and Bank balances independently."
+      },
+      {
+        title: "Distribute & Track Expenses",
+        desc: "Tap '+ Distribute' whenever you receive salary or income to split it across pockets in one go. Use '− Expense' to log spending—if one pocket runs short, the app lets you cover the remainder from another pocket."
+      },
+      {
+        title: "Tap Any Entry to Edit or Fix Mistakes",
+        desc: "Entered the wrong pocket or amount by mistake? Just tap any transaction in Recent Activity or History to edit or delete it—your balances and monthly spent totals adjust automatically."
+      },
+      {
+        title: "Cash / Bank Conversions & Split Bills",
+        desc: "Use 'Move / Convert' at the top right for ATM withdrawals or pocket transfers, and open the 'Splits' tab to track shared bills and udhaar with friends."
+      }
+    ];
+
+    function startTour(force = false) {
+      if (!force && state.tourCompleted) return;
+      tourStepIndex = 0;
+      renderTourStep();
+      document.getElementById('tourOverlay').classList.remove('hidden');
+    }
+
+    function renderTourStep() {
+      const step = TOUR_STEPS[tourStepIndex];
+      document.getElementById('tourStepLabel').textContent = `Quick Guide • ${tourStepIndex + 1} of ${TOUR_STEPS.length}`;
+      document.getElementById('tourTitle').textContent = step.title;
+      document.getElementById('tourDesc').textContent = step.desc;
+      document.getElementById('tourNextBtn').textContent = tourStepIndex === TOUR_STEPS.length - 1 ? 'Get Started' : 'Next';
+      document.querySelectorAll('#tourDots .tour-dot').forEach((dot, idx) => {
+        dot.classList.toggle('active', idx <= tourStepIndex);
+      });
+    }
+
+    function nextTourStep() {
+      if (tourStepIndex < TOUR_STEPS.length - 1) {
+        tourStepIndex++;
+        renderTourStep();
+      } else {
+        closeTour();
+      }
+    }
+
+    function closeTour() {
+      document.getElementById('tourOverlay').classList.add('hidden');
+      state.tourCompleted = true;
+      saveState();
+    }
 
     function getDeviceId() {
       let id = localStorage.getItem('hv_device_id');
@@ -1285,8 +1505,8 @@
           })
         });
         if (manual) {
-          if (res.ok) alert('Vault synced to cloud! You can log in anytime using your Username & Password.');
-          else alert('Cloud sync pending — check your internet connection.');
+          if (res.ok) alert('Vault synced to cloud successfully.');
+          else alert('Cloud sync pending — please check your internet connection.');
         }
       } catch (e) {
         if (manual) alert('Offline mode: Vault will sync automatically when connected.');
@@ -1316,14 +1536,15 @@
       pin: null,
       passHash: null,
       biometricCredId: null,
+      tourCompleted: false,
       currency: 'Rs. ',
       activeMonth: '',
       lastAyahDate: '',
       lastEveningNotifDate: '',
       pockets: [
-        { id: 'p1', name: 'Daily Spending', cash: 0, online: 0, monthlyLimit: 0, carryover: 0 },
-        { id: 'p2', name: 'Savings Vault', cash: 0, online: 0, monthlyLimit: 0, carryover: 0 },
-        { id: 'p3', name: 'Bills & Fixed', cash: 0, online: 0, monthlyLimit: 0, carryover: 0 }
+        { id: 'p1', name: 'Daily Spending', cash: 0, bank: 0, monthlyLimit: 0, carryover: 0 },
+        { id: 'p2', name: 'Savings Vault', cash: 0, bank: 0, monthlyLimit: 0, carryover: 0 },
+        { id: 'p3', name: 'Bills & Fixed', cash: 0, bank: 0, monthlyLimit: 0, carryover: 0 }
       ],
       transactions: [],
       ious: [],
@@ -1348,21 +1569,35 @@
       const curMonth = getCurrentMonthKey();
 
       state.pockets.forEach(p => {
-        if (typeof p.cash !== 'number' || typeof p.online !== 'number') {
+        if (typeof p.online === 'number' && typeof p.bank !== 'number') {
+          p.bank = p.online;
+          delete p.online;
+        }
+        if (typeof p.cash !== 'number' || typeof p.bank !== 'number') {
           const oldBal = Number(p.balance || 0);
           p.cash = oldBal;
-          p.online = 0;
+          p.bank = 0;
         }
         if (typeof p.monthlyLimit !== 'number') p.monthlyLimit = 0;
         if (typeof p.carryover !== 'number') p.carryover = 0;
-        p.balance = Number(p.cash || 0) + Number(p.online || 0);
+        p.balance = Number(p.cash || 0) + Number(p.bank || 0);
+      });
+
+      state.transactions.forEach(t => {
+        if (t.mode === 'online') t.mode = 'bank';
+      });
+      state.ious.forEach(i => {
+        if (i.mode === 'online') i.mode = 'bank';
+      });
+      state.groupSplits.forEach(s => {
+        if (s.mode === 'online') s.mode = 'bank';
       });
 
       if (!state.activeMonth) {
         state.activeMonth = curMonth;
       } else if (state.activeMonth !== curMonth) {
         state.pockets.forEach(p => {
-          p.carryover = Number(p.cash || 0) + Number(p.online || 0);
+          p.carryover = Number(p.cash || 0) + Number(p.bank || 0);
         });
         state.activeMonth = curMonth;
       }
@@ -1436,7 +1671,7 @@
             body: `${v.ar}\n"${v.en}"`,
             icon: './icon-192.png'
           });
-          alert('Daily 6:00 AM Quranic Verse & Smart Alerts enabled!');
+          alert('Daily 6:00 AM Quranic Verse & Smart Alerts enabled.');
         } else {
           alert('Please allow notifications in your phone settings.');
         }
@@ -1474,6 +1709,31 @@
       } catch (e) {}
       window.location.href = window.location.pathname + '?v=' + Date.now();
     }
+
+    // --- HARDWARE BACK BUTTON & AUTO-LOCK ON APP CLOSE / BACKGROUND ---
+    window.addEventListener('popstate', () => {
+      if (!isUnlocked) return;
+
+      // 1. Close any open modal first
+      const openModals = document.querySelectorAll('.modal-backdrop.open');
+      if (openModals.length > 0) {
+        openModals.forEach(m => m.classList.remove('open'));
+        history.pushState({ hvTab: currentTab }, '');
+        return;
+      }
+
+      // 2. If on History, Splits, or Profile -> go back to Home tab instead of closing app
+      if (currentTab !== 'home') {
+        switchTab('home', false);
+        history.pushState({ hvTab: 'home' }, '');
+      }
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden' && isUnlocked && state.pin) {
+        lockApp(true);
+      }
+    });
 
     function loadState() {
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -1548,7 +1808,7 @@
 
     async function setupBiometricUnlock() {
       if (!window.PublicKeyCredential || !navigator.credentials) {
-        return alert('Fingerprint sensor API is not available in this browser. Use your 4-digit PIN.');
+        return alert('Biometric sensor API is not available in this browser. Use your 4-digit PIN.');
       }
       try {
         const challenge = new Uint8Array(32);
@@ -1576,20 +1836,21 @@
         if (cred) {
           state.biometricCredId = bufToBase64(cred.rawId);
           saveState();
-          alert('Fingerprint / Face Unlock registered!');
+          alert('Fingerprint / Face Unlock registered successfully.');
         }
       } catch (err) {
-        alert('Biometric Error: ' + (err.message || 'Make sure fingerprint lock is enabled in Phone Settings.'));
+        alert('Biometric setup cancelled or unavailable.');
       }
     }
 
-    async function unlockWithBiometric() {
+    async function unlockWithBiometric(autoTriggered = false) {
       if (!state.biometricCredId) {
-        return alert('First unlock with your PIN, go to Profile → Vault Controls, and tap "Enable Fingerprint / Face Unlock".');
+        if (!autoTriggered) {
+          alert('First unlock with your PIN, go to Profile → Vault Controls, and tap "Enable Fingerprint / Face Unlock".');
+        }
+        return;
       }
-      if (!window.PublicKeyCredential || !navigator.credentials) {
-        return alert('Fingerprint not supported here. Please enter your 4-digit PIN.');
-      }
+      if (!window.PublicKeyCredential || !navigator.credentials) return;
       try {
         const challenge = new Uint8Array(32);
         crypto.getRandomValues(challenge);
@@ -1606,7 +1867,9 @@
         });
         if (assertion) unlockApp();
       } catch (err) {
-        document.getElementById('pinError').textContent = 'Fingerprint cancelled or failed. Enter your 4-digit PIN.';
+        if (!autoTriggered) {
+          document.getElementById('pinError').textContent = 'Biometric cancelled. Enter your 4-digit PIN.';
+        }
       }
     }
 
@@ -1616,7 +1879,7 @@
       });
     }
 
-    function initAuthScreen() {
+    function initAuthScreen(skipAutoBio = false) {
       hideAllAuthBoxes();
       if (!state.profile || !state.pin) {
         document.getElementById('registerBox').classList.remove('hidden');
@@ -1625,10 +1888,15 @@
         document.getElementById('unlockUserName').textContent = state.profile.name;
         document.getElementById('unlockUserHandle').textContent = '@' + state.profile.username;
         document.getElementById('unlockBox').classList.remove('hidden');
-        const bioBtn = document.getElementById('bioUnlockBtn');
-        bioBtn.textContent = state.biometricCredId
-          ? '👆 Unlock with Fingerprint / Face ID'
-          : '👆 Fingerprint (Setup in Profile First)';
+        const bioLabel = document.getElementById('bioBtnLabel');
+        bioLabel.textContent = state.biometricCredId
+          ? 'Unlock with Fingerprint / Face ID'
+          : 'Biometrics (Enable in Profile)';
+
+        // Auto-prompt fingerprint scanner immediately when unlock screen opens
+        if (state.biometricCredId && !skipAutoBio) {
+          setTimeout(() => unlockWithBiometric(true), 250);
+        }
       }
     }
 
@@ -1735,6 +2003,19 @@
       }
     }
 
+    // Auto-unlock as soon as 4 digits are entered
+    function handlePinInput(el) {
+      document.getElementById('pinError').textContent = '';
+      if (el.value.length === 4) {
+        if (el.value === state.pin) {
+          unlockApp();
+        } else {
+          document.getElementById('pinError').textContent = 'Incorrect PIN. Please try again.';
+          el.value = '';
+        }
+      }
+    }
+
     function unlockWithPin() {
       const val = document.getElementById('pinField').value.trim();
       if (val === state.pin) unlockApp();
@@ -1742,23 +2023,29 @@
     }
 
     function unlockApp() {
+      isUnlocked = true;
       document.getElementById('pinField').value = '';
       document.getElementById('pinError').textContent = '';
       document.getElementById('authScreen').classList.add('hidden');
       document.getElementById('appShell').classList.remove('hidden');
       document.getElementById('currencySelect').value = state.currency || 'Rs. ';
+      history.replaceState({ hvTab: 'home' }, '');
+      history.pushState({ hvTab: 'home' }, '');
       if ('Notification' in window && Notification.permission === 'default') {
         Notification.requestPermission().then(() => runSmartNotifications()).catch(() => {});
       } else {
         runSmartNotifications();
       }
       renderAll();
+      startTour(false);
     }
 
-    function lockApp() {
+    function lockApp(fromBackground = false) {
+      isUnlocked = false;
+      document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
       document.getElementById('appShell').classList.add('hidden');
       document.getElementById('authScreen').classList.remove('hidden');
-      initAuthScreen();
+      initAuthScreen(fromBackground);
     }
 
     function restoreFromCode() {
@@ -1771,7 +2058,7 @@
         if (parsed && parsed.profile && Array.isArray(parsed.pockets)) {
           state = parsed;
           saveState();
-          alert(`Welcome back, ${state.profile.name}! Your vault has been restored.`);
+          alert(`Welcome back, ${state.profile.name}. Your vault has been restored.`);
           unlockApp();
         } else {
           alert('Corrupted recovery code.');
@@ -1815,19 +2102,24 @@
       alert('Security credentials updated & synced.');
     }
 
-    function switchTab(tab) {
+    function switchTab(tab, pushHist = true) {
+      currentTab = tab;
       ['home', 'ledger', 'splits', 'settings'].forEach(t => {
         document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
       });
       document.querySelectorAll('.nav-item').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tab === tab);
       });
+      if (pushHist && tab !== 'home') {
+        history.pushState({ hvTab: tab }, '');
+      }
       renderAll();
     }
 
     function openModal(id) {
       populatePocketSelects();
       document.getElementById(id).classList.add('open');
+      history.pushState({ hvModal: id }, '');
     }
 
     function closeModal(id) {
@@ -1840,9 +2132,9 @@
 
     function populatePocketSelects() {
       const optionsHtml = state.pockets.map(p =>
-        `<option value="${p.id}">${p.name} (Cash: ${fmt(p.cash)} | Online: ${fmt(p.online)})</option>`
+        `<option value="${p.id}">${p.name} (Cash: ${fmt(p.cash)} | Bank: ${fmt(p.bank)})</option>`
       ).join('');
-      ['directTxPocket', 'fromPocketSelect', 'toPocketSelect', 'convertPocketSelect', 'gsPocketSelect', 'iouPocketSelect'].forEach(id => {
+      ['directTxPocket', 'fromPocketSelect', 'toPocketSelect', 'convertPocketSelect', 'gsPocketSelect', 'iouPocketSelect', 'editTxPocketSelect'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.innerHTML = optionsHtml;
       });
@@ -1856,13 +2148,13 @@
     function setDistMode(mode) {
       document.getElementById('distModeInput').value = mode;
       document.getElementById('distModeCash').classList.toggle('active', mode === 'cash');
-      document.getElementById('distModeOnline').classList.toggle('active', mode === 'online');
+      document.getElementById('distModeBank').classList.toggle('active', mode === 'bank');
     }
 
     function setDirectMode(mode) {
       document.getElementById('directModeInput').value = mode;
       document.getElementById('directModeCash').classList.toggle('active', mode === 'cash');
-      document.getElementById('directModeOnline').classList.toggle('active', mode === 'online');
+      document.getElementById('directModeBank').classList.toggle('active', mode === 'bank');
     }
 
     function openDistributeModal() {
@@ -1876,7 +2168,7 @@
         <div class="dist-row">
           <div class="dist-pocket-info">
             <div class="dist-pocket-name">${p.name}</div>
-            <div class="dist-pocket-cur">Cash: ${fmt(p.cash)} • Online: ${fmt(p.online)}</div>
+            <div class="dist-pocket-cur">Cash: ${fmt(p.cash)} • Bank: ${fmt(p.bank)}</div>
           </div>
           <input type="number" inputmode="decimal" placeholder="0" class="dist-input" data-pocket-id="${p.id}" oninput="updateDistributeRemaining()" />
         </div>
@@ -1926,7 +2218,7 @@
       allocations.forEach((item, idx) => {
         const pocket = state.pockets.find(p => p.id === item.pocketId);
         if (pocket) {
-          if (mode === 'online') pocket.online += item.amount;
+          if (mode === 'bank') pocket.bank += item.amount;
           else pocket.cash += item.amount;
 
           state.transactions.unshift({
@@ -1970,7 +2262,7 @@
       if (!pocket) return;
 
       if (type === 'income') {
-        if (mode === 'online') pocket.online += amt;
+        if (mode === 'bank') pocket.bank += amt;
         else pocket.cash += amt;
 
         state.transactions.unshift({
@@ -1989,11 +2281,11 @@
         return;
       }
 
-      const available = mode === 'online' ? Number(pocket.online || 0) : Number(pocket.cash || 0);
-      const modeLabel = mode === 'online' ? 'Online' : 'Cash';
+      const available = mode === 'bank' ? Number(pocket.bank || 0) : Number(pocket.cash || 0);
+      const modeLabel = mode === 'bank' ? 'Bank' : 'Cash';
 
       if (available >= amt) {
-        if (mode === 'online') pocket.online -= amt;
+        if (mode === 'bank') pocket.bank -= amt;
         else pocket.cash -= amt;
 
         state.transactions.unshift({
@@ -2007,14 +2299,6 @@
           date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
           monthKey: getCurrentMonthKey()
         });
-
-        const spentThisMonth = getPocketMonthlySpent(pocket.id);
-        if (pocket.monthlyLimit > 0 && spentThisMonth > pocket.monthlyLimit && 'Notification' in window && Notification.permission === 'granted') {
-          new Notification('Monthly Pocket Limit Reached', {
-            body: `You have spent ${fmt(spentThisMonth)} of your ${fmt(pocket.monthlyLimit)} monthly limit in ${pocket.name}.`,
-            icon: './icon-192.png'
-          });
-        }
 
         saveState();
         closeModal('directTxModal');
@@ -2043,12 +2327,12 @@
         `;
 
         document.getElementById('shortfallCoverPocket').innerHTML = otherPockets.map(p => {
-          const bal = mode === 'online' ? p.online : p.cash;
+          const bal = mode === 'bank' ? p.bank : p.cash;
           return `<option value="${p.id}">${p.name} (Available ${modeLabel}: ${fmt(bal)})</option>`;
         }).join('');
 
         closeModal('directTxModal');
-        document.getElementById('shortfallModal').classList.add('open');
+        openModal('shortfallModal');
       }
     }
 
@@ -2060,8 +2344,8 @@
       const coverPocket = state.pockets.find(p => p.id === coverPocketId);
       if (!primaryPocket || !coverPocket) return;
 
-      const modeLabel = mode === 'online' ? 'Online' : 'Cash';
-      const coverAvail = mode === 'online' ? Number(coverPocket.online || 0) : Number(coverPocket.cash || 0);
+      const modeLabel = mode === 'bank' ? 'Bank' : 'Cash';
+      const coverAvail = mode === 'bank' ? Number(coverPocket.bank || 0) : Number(coverPocket.cash || 0);
 
       if (coverAvail < shortfall) {
         return alert(`${coverPocket.name} only has ${fmt(coverAvail)} in ${modeLabel}, which is less than the remaining ${fmt(shortfall)}.`);
@@ -2071,7 +2355,7 @@
       const monthKey = getCurrentMonthKey();
 
       if (primaryUsed > 0) {
-        if (mode === 'online') primaryPocket.online -= primaryUsed;
+        if (mode === 'bank') primaryPocket.bank -= primaryUsed;
         else primaryPocket.cash -= primaryUsed;
 
         state.transactions.unshift({
@@ -2087,7 +2371,7 @@
         });
       }
 
-      if (mode === 'online') coverPocket.online -= shortfall;
+      if (mode === 'bank') coverPocket.bank -= shortfall;
       else coverPocket.cash -= shortfall;
 
       state.transactions.unshift({
@@ -2107,12 +2391,91 @@
       closeModal('shortfallModal');
     }
 
+    // --- EDIT OR DELETE ANY TRANSACTION (REVERSES OLD EFFECT & APPLIES NEW) ---
+    function openEditTxModal(txId) {
+      const tx = state.transactions.find(t => t.id === txId);
+      if (!tx) return;
+      populatePocketSelects();
+      document.getElementById('editTxId').value = tx.id;
+      document.getElementById('editTxTypeSelect').value = tx.type;
+      document.getElementById('editTxPocketSelect').value = tx.pocketId;
+      document.getElementById('editTxModeSelect').value = tx.mode === 'bank' ? 'bank' : 'cash';
+      document.getElementById('editTxAmountInput').value = tx.amount;
+      document.getElementById('editTxNoteInput').value = tx.note;
+      openModal('editTxModal');
+    }
+
+    function reverseTransactionBalance(tx) {
+      const oldPocket = state.pockets.find(p => p.id === tx.pocketId);
+      if (!oldPocket) return;
+      const amt = Number(tx.amount || 0);
+      const isBank = tx.mode === 'bank';
+      if (tx.type === 'expense') {
+        if (isBank) oldPocket.bank += amt;
+        else oldPocket.cash += amt;
+      } else {
+        if (isBank) oldPocket.bank -= amt;
+        else oldPocket.cash -= amt;
+      }
+    }
+
+    function saveEditedTransaction() {
+      const txId = document.getElementById('editTxId').value;
+      const tx = state.transactions.find(t => t.id === txId);
+      if (!tx) return;
+
+      const newType = document.getElementById('editTxTypeSelect').value;
+      const newPocketId = document.getElementById('editTxPocketSelect').value;
+      const newMode = document.getElementById('editTxModeSelect').value;
+      const newAmt = parseFloat(document.getElementById('editTxAmountInput').value);
+      const newNote = document.getElementById('editTxNoteInput').value.trim() || (newType === 'income' ? 'Deposit' : 'Expense');
+
+      if (!newAmt || newAmt <= 0) return alert('Enter a valid amount.');
+      const newPocket = state.pockets.find(p => p.id === newPocketId);
+      if (!newPocket) return;
+
+      // 1. Reverse old transaction effect on old pocket
+      reverseTransactionBalance(tx);
+
+      // 2. Apply new transaction effect on selected pocket
+      if (newType === 'expense') {
+        if (newMode === 'bank') newPocket.bank -= newAmt;
+        else newPocket.cash -= newAmt;
+      } else {
+        if (newMode === 'bank') newPocket.bank += newAmt;
+        else newPocket.cash += newAmt;
+      }
+
+      // 3. Update transaction record
+      tx.type = newType;
+      tx.pocketId = newPocket.id;
+      tx.pocketName = newPocket.name;
+      tx.mode = newMode;
+      tx.amount = newAmt;
+      tx.note = newNote;
+
+      saveState();
+      closeModal('editTxModal');
+    }
+
+    function deleteExistingTransaction() {
+      const txId = document.getElementById('editTxId').value;
+      const tx = state.transactions.find(t => t.id === txId);
+      if (!tx) return;
+      if (!confirm('Delete this transaction and restore the pocket balance?')) return;
+
+      reverseTransactionBalance(tx);
+      state.transactions = state.transactions.filter(t => t.id !== txId);
+      saveState();
+      closeModal('editTxModal');
+    }
+
     function openNewPocketModal() {
       document.getElementById('pocketModalTitle').textContent = 'Create New Pocket';
       document.getElementById('editPocketId').value = '';
       document.getElementById('pocketNameInput').value = '';
       document.getElementById('pocketCashInput').value = '0';
-      document.getElementById('pocketOnlineInput').value = '0';
+      document.getElementById('pocketBankInput').value = '0';
       document.getElementById('pocketLimitInput').value = '';
       document.getElementById('pocketMonthStatsBox').classList.add('hidden');
       document.getElementById('deletePocketBtn').classList.add('hidden');
@@ -2126,7 +2489,7 @@
       document.getElementById('editPocketId').value = p.id;
       document.getElementById('pocketNameInput').value = p.name;
       document.getElementById('pocketCashInput').value = p.cash;
-      document.getElementById('pocketOnlineInput').value = p.online;
+      document.getElementById('pocketBankInput').value = p.bank;
       document.getElementById('pocketLimitInput').value = p.monthlyLimit > 0 ? p.monthlyLimit : '';
 
       const spent = getPocketMonthlySpent(p.id);
@@ -2134,9 +2497,9 @@
       const statsBox = document.getElementById('pocketMonthStatsBox');
       statsBox.classList.remove('hidden');
       statsBox.innerHTML = `
-        <div>📅 <strong>${getMonthLabel()} Spent:</strong> ${fmt(spent)}</div>
-        ${p.monthlyLimit > 0 ? `<div>🎯 <strong>Remaining Monthly Limit:</strong> ${remLimit >= 0 ? fmt(remLimit) + ' left of ' + fmt(p.monthlyLimit) : 'Exceeded by ' + fmt(Math.abs(remLimit))}</div>` : ''}
-        <div>🔄 <strong>Previous Month Carryover:</strong> ${fmt(p.carryover || 0)}</div>
+        <div><strong>${getMonthLabel()} Spent:</strong> ${fmt(spent)}</div>
+        ${p.monthlyLimit > 0 ? `<div><strong>Remaining Monthly Limit:</strong> ${remLimit >= 0 ? fmt(remLimit) + ' left of ' + fmt(p.monthlyLimit) : 'Exceeded by ' + fmt(Math.abs(remLimit))}</div>` : ''}
+        <div><strong>Previous Month Carryover:</strong> ${fmt(p.carryover || 0)}</div>
       `;
 
       document.getElementById('deletePocketBtn').classList.toggle('hidden', state.pockets.length <= 1);
@@ -2147,7 +2510,7 @@
       const id = document.getElementById('editPocketId').value;
       const name = document.getElementById('pocketNameInput').value.trim();
       const newCash = parseFloat(document.getElementById('pocketCashInput').value) || 0;
-      const newOnline = parseFloat(document.getElementById('pocketOnlineInput').value) || 0;
+      const newBank = parseFloat(document.getElementById('pocketBankInput').value) || 0;
       const newLimit = Math.max(0, parseFloat(document.getElementById('pocketLimitInput').value) || 0);
       if (!name) return alert('Enter a pocket name.');
 
@@ -2158,10 +2521,10 @@
         const p = state.pockets.find(x => x.id === id);
         if (p) {
           const diffCash = newCash - p.cash;
-          const diffOnline = newOnline - p.online;
+          const diffBank = newBank - p.bank;
           p.name = name;
           p.cash = newCash;
-          p.online = newOnline;
+          p.bank = newBank;
           p.monthlyLimit = newLimit;
 
           if (diffCash !== 0) {
@@ -2178,15 +2541,15 @@
               isInternalMove: true
             });
           }
-          if (diffOnline !== 0) {
+          if (diffBank !== 0) {
             state.transactions.unshift({
-              id: 'tx_' + Date.now() + '_o',
-              type: diffOnline > 0 ? 'income' : 'expense',
-              mode: 'online',
+              id: 'tx_' + Date.now() + '_b',
+              type: diffBank > 0 ? 'income' : 'expense',
+              mode: 'bank',
               pocketId: p.id,
               pocketName: p.name,
-              amount: Math.abs(diffOnline),
-              note: 'Manual Online Adjustment',
+              amount: Math.abs(diffBank),
+              note: 'Manual Bank Adjustment',
               date: dateStr,
               monthKey,
               isInternalMove: true
@@ -2195,7 +2558,7 @@
         }
       } else {
         const newId = 'p_' + Date.now();
-        state.pockets.push({ id: newId, name, cash: newCash, online: newOnline, monthlyLimit: newLimit, carryover: 0 });
+        state.pockets.push({ id: newId, name, cash: newCash, bank: newBank, monthlyLimit: newLimit, carryover: 0 });
         if (newCash > 0) {
           state.transactions.unshift({
             id: 'tx_' + Date.now() + '_c',
@@ -2209,15 +2572,15 @@
             monthKey
           });
         }
-        if (newOnline > 0) {
+        if (newBank > 0) {
           state.transactions.unshift({
-            id: 'tx_' + Date.now() + '_o',
+            id: 'tx_' + Date.now() + '_b',
             type: 'income',
-            mode: 'online',
+            mode: 'bank',
             pocketId: newId,
             pocketName: name,
-            amount: newOnline,
-            note: 'Opening Online Balance',
+            amount: newBank,
+            note: 'Opening Bank Balance',
             date: dateStr,
             monthKey
           });
@@ -2251,7 +2614,7 @@
       document.getElementById('pocketMoveSection').classList.toggle('hidden', tab !== 'pocket');
     }
 
-    function executeCashOnlineConvert() {
+    function executeCashBankConvert() {
       const dir = document.getElementById('convertDirSelect').value;
       const pocketId = document.getElementById('convertPocketSelect').value;
       const amt = parseFloat(document.getElementById('convertAmountInput').value);
@@ -2263,9 +2626,9 @@
       const dateStr = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
       const monthKey = getCurrentMonthKey();
 
-      if (dir === 'online_to_cash') {
-        if (pocket.online < amt) return alert(`Not enough Online balance in ${pocket.name} (Available: ${fmt(pocket.online)}).`);
-        pocket.online -= amt;
+      if (dir === 'bank_to_cash') {
+        if (pocket.bank < amt) return alert(`Not enough Bank balance in ${pocket.name} (Available: ${fmt(pocket.bank)}).`);
+        pocket.bank -= amt;
         pocket.cash += amt;
         state.transactions.unshift({
           id: 'tx_' + Date.now(),
@@ -2274,7 +2637,7 @@
           pocketId: pocket.id,
           pocketName: pocket.name,
           amount: amt,
-          note: 'Converted Online → Cash (ATM)',
+          note: 'Converted Bank → Cash (ATM)',
           date: dateStr,
           monthKey,
           isInternalMove: true
@@ -2282,15 +2645,15 @@
       } else {
         if (pocket.cash < amt) return alert(`Not enough Cash balance in ${pocket.name} (Available: ${fmt(pocket.cash)}).`);
         pocket.cash -= amt;
-        pocket.online += amt;
+        pocket.bank += amt;
         state.transactions.unshift({
           id: 'tx_' + Date.now(),
           type: 'income',
-          mode: 'online',
+          mode: 'bank',
           pocketId: pocket.id,
           pocketName: pocket.name,
           amount: amt,
-          note: 'Converted Cash → Online (Deposit)',
+          note: 'Converted Cash → Bank (Deposit)',
           date: dateStr,
           monthKey,
           isInternalMove: true
@@ -2313,10 +2676,10 @@
       const fromP = state.pockets.find(p => p.id === fromId);
       const toP = state.pockets.find(p => p.id === toId);
 
-      if (mode === 'online') {
-        if (fromP.online < amt) return alert(`Not enough Online balance in ${fromP.name}.`);
-        fromP.online -= amt;
-        toP.online += amt;
+      if (mode === 'bank') {
+        if (fromP.bank < amt) return alert(`Not enough Bank balance in ${fromP.name}.`);
+        fromP.bank -= amt;
+        toP.bank += amt;
       } else {
         if (fromP.cash < amt) return alert(`Not enough Cash balance in ${fromP.name}.`);
         fromP.cash -= amt;
@@ -2423,7 +2786,7 @@
       const pocket = state.pockets.find(p => p.id === pocketId);
       if (!pocket) return;
 
-      if (mode === 'online') pocket.online -= totalPaid;
+      if (mode === 'bank') pocket.bank -= totalPaid;
       else pocket.cash -= totalPaid;
 
       const dateStr = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
@@ -2471,7 +2834,7 @@
       if (!member.paid) {
         member.paid = true;
         if (pocket) {
-          if (split.mode === 'online') pocket.online += member.amount;
+          if (split.mode === 'bank') pocket.bank += member.amount;
           else pocket.cash += member.amount;
 
           state.transactions.unshift({
@@ -2490,7 +2853,7 @@
       } else {
         member.paid = false;
         if (pocket) {
-          if (split.mode === 'online') pocket.online -= member.amount;
+          if (split.mode === 'bank') pocket.bank -= member.amount;
           else pocket.cash -= member.amount;
         }
       }
@@ -2520,7 +2883,7 @@
 
       if (adjustNow && pocket) {
         if (type === 'owed_to_me') {
-          if (mode === 'online') pocket.online -= amount;
+          if (mode === 'bank') pocket.bank -= amount;
           else pocket.cash -= amount;
           state.transactions.unshift({
             id: 'tx_' + Date.now(),
@@ -2534,7 +2897,7 @@
             monthKey
           });
         } else {
-          if (mode === 'online') pocket.online += amount;
+          if (mode === 'bank') pocket.bank += amount;
           else pocket.cash += amount;
           state.transactions.unshift({
             id: 'tx_' + Date.now(),
@@ -2582,7 +2945,7 @@
         item.settled = true;
         if (item.adjustPocket && pocket) {
           if (item.type === 'owed_to_me') {
-            if (item.mode === 'online') pocket.online += item.amount;
+            if (item.mode === 'bank') pocket.bank += item.amount;
             else pocket.cash += item.amount;
             state.transactions.unshift({
               id: 'tx_' + Date.now(),
@@ -2597,7 +2960,7 @@
               isInternalMove: true
             });
           } else {
-            if (item.mode === 'online') pocket.online -= item.amount;
+            if (item.mode === 'bank') pocket.bank -= item.amount;
             else pocket.cash -= item.amount;
             state.transactions.unshift({
               id: 'tx_' + Date.now(),
@@ -2616,10 +2979,10 @@
         item.settled = false;
         if (item.adjustPocket && pocket) {
           if (item.type === 'owed_to_me') {
-            if (item.mode === 'online') pocket.online -= item.amount;
+            if (item.mode === 'bank') pocket.bank -= item.amount;
             else pocket.cash -= item.amount;
           } else {
-            if (item.mode === 'online') pocket.online += item.amount;
+            if (item.mode === 'bank') pocket.bank += item.amount;
             else pocket.cash += item.amount;
           }
         }
@@ -2647,7 +3010,7 @@
           if (parsed && Array.isArray(parsed.pockets)) {
             state = parsed;
             saveState();
-            alert('Backup restored successfully!');
+            alert('Backup restored successfully.');
             if (fromAuth) unlockApp();
           }
         } catch (err) { alert('Invalid backup file.'); }
@@ -2673,20 +3036,20 @@
         const setupBioBtn = document.getElementById('setupBioBtn');
         if (setupBioBtn) {
           setupBioBtn.textContent = state.biometricCredId
-            ? '✓ Fingerprint / Face Unlock Active (Tap to Re-register)'
-            : '👆 Enable Fingerprint / Face Unlock';
+            ? 'Fingerprint / Face Unlock Active (Re-register)'
+            : 'Enable Fingerprint / Face Unlock';
         }
       }
 
       const totalCash = state.pockets.reduce((sum, p) => sum + Number(p.cash || 0), 0);
-      const totalOnline = state.pockets.reduce((sum, p) => sum + Number(p.online || 0), 0);
-      const total = totalCash + totalOnline;
+      const totalBank = state.pockets.reduce((sum, p) => sum + Number(p.bank || 0), 0);
+      const total = totalCash + totalBank;
       const overallSpent = getOverallMonthlySpent();
 
       document.getElementById('totalBalanceDisplay').textContent = fmt(total);
       document.getElementById('overallMonthlySpentDisplay').textContent = `Total Spent (${getMonthLabel()}): ${fmt(overallSpent)}`;
       document.getElementById('totalCashDisplay').textContent = fmt(totalCash);
-      document.getElementById('totalOnlineDisplay').textContent = fmt(totalOnline);
+      document.getElementById('totalBankDisplay').textContent = fmt(totalBank);
 
       document.getElementById('pocketsContainer').innerHTML = state.pockets.map(p => {
         const spent = getPocketMonthlySpent(p.id);
@@ -2719,15 +3082,15 @@
             <div>
               <div class="pocket-top">
                 <span class="pocket-name">${p.name}</span>
-                <span class="pocket-edit-hint">Edit ✎</span>
+                <span class="pocket-edit-hint">Edit</span>
               </div>
               <div class="pocket-bal">${fmt(p.balance)}</div>
               ${carryoverHtml}
               ${monthlyHtml}
             </div>
             <div class="pocket-sub">
-              <span>💵 ${fmt(p.cash)}</span>
-              <span>🏦 ${fmt(p.online)}</span>
+              <span>Cash ${fmt(p.cash)}</span>
+              <span>Bank ${fmt(p.bank)}</span>
             </div>
           </div>
         `;
@@ -2745,16 +3108,19 @@
     function renderTxRow(tx) {
       const sign = tx.type === 'income' ? '+' : '−';
       const cls = tx.type === 'income' ? 'amt-in' : 'amt-out';
-      const modeTag = tx.mode === 'online'
-        ? `<span class="mode-badge mode-online">Online</span>`
+      const modeTag = tx.mode === 'bank'
+        ? `<span class="mode-badge mode-bank">Bank</span>`
         : `<span class="mode-badge mode-cash">Cash</span>`;
       return `
-        <div class="tx-row">
+        <div class="tx-row" onclick="openEditTxModal('${tx.id}')">
           <div>
             <div class="tx-title">${tx.note} ${modeTag}</div>
             <div class="tx-meta">${tx.pocketName} • ${tx.date}</div>
           </div>
-          <div class="tx-amt ${cls}">${sign}${fmt(tx.amount)}</div>
+          <div class="tx-amt ${cls}">
+            ${sign}${fmt(tx.amount)}
+            <span class="tx-edit-pill">Edit</span>
+          </div>
         </div>
       `;
     }
@@ -2788,14 +3154,14 @@
       `;
 
       document.getElementById('groupSplitList').innerHTML = state.groupSplits.map(s => {
-        const modeLabel = s.mode === 'online' ? 'Online' : 'Cash';
+        const modeLabel = s.mode === 'bank' ? 'Bank' : 'Cash';
         const rowsHtml = s.participants.map(m => `
           <div class="split-member-row ${m.paid ? 'paid' : ''}" onclick="toggleGroupSplitMemberPaid('${s.id}', '${m.id}')">
             <div style="display:flex; align-items:center; gap:9px;">
               <span class="check-circle ${m.paid ? 'checked' : ''}">${m.paid ? '✓' : ''}</span>
               <div>
                 <div style="font-size:13.5px; font-weight:700;">${m.name}</div>
-                <div style="font-size:11px; color:var(--muted);">${m.paid ? 'Settled & Credited to Pocket ✓' : 'Tap checkbox when paid'}</div>
+                <div style="font-size:11px; color:var(--muted);">${m.paid ? 'Settled & Credited to Pocket' : 'Tap checkbox when paid'}</div>
               </div>
             </div>
             <div style="font-size:14px; font-weight:800; color:${m.paid ? 'var(--sage)' : 'var(--text)'};">${fmt(m.amount)}</div>
@@ -2828,7 +3194,7 @@
               <div class="tx-meta">${i.reason}${i.pocketName ? ` • ${i.pocketName}` : ''}</div>
             </div>
             <button class="btn btn-soft" style="width:auto; padding:8px 12px; font-size:12px;" onclick="toggleSettleIou('${i.id}')">
-              ${i.settled ? 'Settled ✓' : 'Mark Paid'}
+              ${i.settled ? 'Settled' : 'Mark Paid'}
             </button>
           </div>
         `).join('')
