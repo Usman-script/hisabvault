@@ -1516,7 +1516,8 @@
           const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
           setSyncStatusText(`Automatic Cloud Sync: Up to date (${timeStr})`);
         } else {
-          setSyncStatusText('Cloud Sync: Retrying automatically...', true);
+          const errText = await res.text().catch(() => '');
+          setSyncStatusText(`Cloud Sync Error (${res.status}): ${errText.slice(0, 60)}`, true);
         }
       } catch (e) {
         setSyncStatusText('Offline Mode: Will auto-sync when internet reconnects', true);
