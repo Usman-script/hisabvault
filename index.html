@@ -27,6 +27,29 @@
       --shadow: 0 4px 20px rgba(24, 32, 30, 0.05);
     }
 
+    body.dark-theme {
+      --bg: #0F1413;
+      --surface: #18201E;
+      --surface-soft: #222D2A;
+      --primary: #243E37;
+      --accent: #D6A347;
+      --sage: #6FA37F;
+      --danger: #E06D5B;
+      --text: #F2F4F3;
+      --muted: #98A5A1;
+      --border: #2A3633;
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Exclusive Pro+ Gold/Emerald Prestige Theme */
+    body.tier-pro_plus .topbar {
+      background: linear-gradient(145deg, #172B25 0%, #0E1B17 65%, #2A2416 100%);
+      border-bottom: 1px solid rgba(214, 163, 71, 0.35);
+    }
+    body.tier-pro .topbar {
+      background: linear-gradient(145deg, #1E352F 0%, #152622 100%);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
@@ -35,43 +58,28 @@
       line-height: 1.45;
       padding-bottom: 92px;
       overflow-x: hidden;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
     svg.ico {
-      width: 15px;
-      height: 15px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      vertical-align: -2.5px;
-      flex-shrink: 0;
+      width: 15px; height: 15px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+      vertical-align: -2.5px; flex-shrink: 0;
     }
 
     .update-banner {
       background: var(--accent);
       color: #18201E;
       padding: 11px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      position: sticky;
-      top: 0;
-      z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; font-size: 13px; font-weight: 700;
+      position: sticky; top: 0; z-index: 100;
     }
     .update-btn {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 6px 12px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
+      background: #1E352F; color: #fff;
+      border: none; padding: 6px 12px; border-radius: 10px;
+      font-size: 12px; font-weight: 700; cursor: pointer;
     }
 
     .topbar {
@@ -80,313 +88,147 @@
       padding: 18px 20px 22px;
       border-bottom-left-radius: 26px;
       border-bottom-right-radius: 26px;
-      box-shadow: 0 8px 24px rgba(30, 53, 47, 0.16);
+      box-shadow: 0 8px 24px rgba(30, 53, 47, 0.18);
     }
     .topbar-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      display: flex; justify-content: space-between; align-items: center;
       margin-bottom: 14px;
     }
-    .brand-wrap {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-    }
+    .brand-wrap { display: flex; align-items: center; gap: 10px; }
     .avatar-circle {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: var(--accent);
-      color: #18201E;
-      font-weight: 800;
-      font-size: 15px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      flex-shrink: 0;
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--accent); color: #18201E;
+      font-weight: 800; font-size: 15px;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; flex-shrink: 0;
       border: 2px solid rgba(255,255,255,0.28);
       cursor: pointer;
     }
-    .avatar-circle img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    .avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
+    .avatar-lg { width: 62px; height: 62px; font-size: 20px; border: 2px solid var(--accent); }
+    .brand { display: flex; align-items: center; gap: 7px; font-weight: 700; font-size: 16px; }
+    .tier-tag {
+      font-size: 10px; font-weight: 800; padding: 2px 7px;
+      border-radius: 6px; letter-spacing: 0.5px; text-transform: uppercase;
     }
-    .avatar-lg {
-      width: 62px;
-      height: 62px;
-      font-size: 20px;
-      border: 2px solid var(--primary);
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-weight: 700;
-      font-size: 16px;
-    }
-    .brand-dot {
-      width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
-    }
-    .user-greeting {
-      font-size: 12px;
-      opacity: 0.8;
-      margin-bottom: 1px;
-    }
+    .tier-tag.free { background: rgba(255,255,255,0.14); color: #fff; }
+    .tier-tag.pro { background: var(--accent); color: #18201E; }
+    .tier-tag.pro_plus { background: linear-gradient(90deg, #E5C17B, #C9963B); color: #18201E; }
+
+    .user-greeting { font-size: 12px; opacity: 0.82; margin-bottom: 1px; }
     .icon-btn {
       background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.14);
       color: #fff;
-      padding: 7px 11px;
-      border-radius: 12px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
+      padding: 7px 10px;
+      border-radius: 11px;
+      font-size: 11.5px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 4px;
     }
-    .balance-label {
-      font-size: 11.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      opacity: 0.72;
-    }
-    .balance-amount {
-      font-size: 32px;
-      font-weight: 800;
-      letter-spacing: -0.8px;
-      margin: 2px 0 8px;
-    }
+    .balance-label { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.8px; opacity: 0.72; }
+    .balance-amount { font-size: 32px; font-weight: 800; letter-spacing: -0.8px; margin: 2px 0 8px; }
+
     .monthly-spent-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
+      display: inline-flex; align-items: center; gap: 7px;
       background: rgba(201, 150, 59, 0.20);
       border: 1px solid rgba(229, 193, 123, 0.42);
       color: #F6DF9F;
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 5px 12px;
-      border-radius: 99px;
-      margin-bottom: 12px;
+      font-size: 12.5px; font-weight: 700;
+      padding: 5px 12px; border-radius: 99px; margin-bottom: 12px;
+      cursor: pointer;
     }
-    .split-bar {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
+    .split-bar { display: flex; gap: 8px; margin-bottom: 14px; }
     .split-chip {
       flex: 1;
       background: rgba(255,255,255,0.10);
       border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 12px;
-      padding: 8px 11px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
+      border-radius: 12px; padding: 8px 11px;
+      display: flex; justify-content: space-between; align-items: center; font-size: 12px;
     }
     .split-chip span:first-child { opacity: 0.85; display: inline-flex; align-items: center; gap: 5px; }
     .split-chip strong { font-size: 13px; color: #fff; }
-    .hero-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 8px;
-    }
+    .hero-actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
     .hero-btn {
       background: rgba(255,255,255,0.13);
       border: 1px solid rgba(255,255,255,0.14);
-      color: #fff;
-      padding: 10px 6px;
-      border-radius: 13px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: center;
+      color: #fff; padding: 10px 6px; border-radius: 13px;
+      font-size: 12px; font-weight: 600; cursor: pointer; text-align: center;
     }
-    .hero-btn.gold {
-      background: var(--accent);
-      color: #18201E;
-      border: none;
-      font-weight: 700;
-    }
+    .hero-btn.gold { background: var(--accent); color: #18201E; border: none; font-weight: 700; }
 
-    .container {
-      max-width: 540px;
-      margin: 0 auto;
-      padding: 16px;
+    .container { max-width: 540px; margin: 0 auto; padding: 16px; }
+
+    .upgrade-promo-bar {
+      background: linear-gradient(135deg, #273F38 0%, #1C2B26 100%);
+      border: 1px solid rgba(201,150,59,0.45);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 13px 15px;
+      margin-bottom: 15px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      cursor: pointer;
     }
 
     .ayah-card {
       background: linear-gradient(135deg, #243E36 0%, #192B26 100%);
-      color: #fff;
-      border-radius: var(--radius);
-      padding: 15px 16px;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow);
+      color: #fff; border-radius: var(--radius);
+      padding: 15px 16px; margin-bottom: 18px; box-shadow: var(--shadow);
     }
     .ayah-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: #E5C17B;
-      margin-bottom: 8px;
-      font-weight: 700;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.7px;
+      color: #E5C17B; margin-bottom: 8px; font-weight: 700;
     }
     .ayah-arabic {
-      font-size: 18px;
-      text-align: right;
-      line-height: 1.7;
-      margin-bottom: 8px;
-      font-family: "Traditional Arabic", "Amiri", serif;
+      font-size: 18px; text-align: right; line-height: 1.7;
+      margin-bottom: 8px; font-family: "Traditional Arabic", "Amiri", serif;
     }
-    .ayah-en {
-      font-size: 12.5px;
-      opacity: 0.9;
-      line-height: 1.45;
-    }
+    .ayah-en { font-size: 12.5px; opacity: 0.9; line-height: 1.45; }
 
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 11px;
-    }
-    .section-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .link-btn {
-      background: none;
-      border: none;
-      color: var(--primary);
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-    }
+    .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 11px; }
+    .section-title { font-size: 15px; font-weight: 700; color: var(--text); }
+    .link-btn { background: none; border: none; color: var(--accent); font-weight: 700; font-size: 13px; cursor: pointer; }
+    body:not(.dark-theme) .link-btn { color: var(--primary); }
 
-    .pocket-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 11px;
-    }
+    .pocket-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
     .pocket-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 13px;
-      box-shadow: var(--shadow);
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      padding: 13px; box-shadow: var(--shadow);
+      cursor: pointer; display: flex; flex-direction: column; justify-content: space-between;
     }
-    .pocket-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 5px;
-      gap: 4px;
-    }
+    body.tier-pro_plus .pocket-card { border-color: rgba(201,150,59,0.32); }
+    .pocket-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; gap: 4px; }
     .pocket-edit-hint {
-      font-size: 10.5px;
-      font-weight: 600;
-      color: var(--muted);
-      background: var(--surface-soft);
-      padding: 2px 7px;
-      border-radius: 6px;
-      flex-shrink: 0;
+      font-size: 10.5px; font-weight: 600; color: var(--muted);
+      background: var(--surface-soft); padding: 2px 7px; border-radius: 6px; flex-shrink: 0;
     }
-    .pocket-name {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .pocket-bal {
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--primary);
-      margin-bottom: 4px;
-    }
-    .pocket-carry {
-      font-size: 10.5px;
-      color: var(--sage);
-      font-weight: 600;
-      margin-bottom: 5px;
-    }
-    .pocket-limit-wrap {
-      margin: 4px 0 6px;
-    }
-    .pocket-limit-text {
-      font-size: 10.5px;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 3px;
-      font-weight: 600;
-    }
-    .limit-left-tag {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--sage);
-      margin-bottom: 3px;
-    }
-    .limit-left-tag.over {
-      color: var(--danger);
-    }
-    .progress-track {
-      width: 100%;
-      height: 5px;
-      background: var(--surface-soft);
-      border-radius: 99px;
-      overflow: hidden;
-    }
-    .progress-fill {
-      height: 100%;
-      background: var(--sage);
-      border-radius: 99px;
-      transition: width 0.25s ease;
-    }
+    .pocket-name { font-size: 13px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pocket-bal { font-size: 18px; font-weight: 800; color: var(--accent); margin-bottom: 4px; }
+    body:not(.dark-theme) .pocket-bal { color: var(--primary); }
+    .pocket-carry { font-size: 10.5px; color: var(--sage); font-weight: 600; margin-bottom: 5px; }
+    .pocket-limit-wrap { margin: 4px 0 6px; }
+    .pocket-limit-text { font-size: 10.5px; color: var(--muted); display: flex; justify-content: space-between; margin-bottom: 3px; font-weight: 600; }
+    .limit-left-tag { font-size: 11px; font-weight: 700; color: var(--sage); margin-bottom: 3px; }
+    .limit-left-tag.over { color: var(--danger); }
+    .progress-track { width: 100%; height: 5px; background: var(--surface-soft); border-radius: 99px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--sage); border-radius: 99px; }
     .progress-fill.warn { background: var(--accent); }
     .progress-fill.over { background: var(--danger); }
-
-    .pocket-sub {
-      display: flex;
-      justify-content: space-between;
-      font-size: 10.5px;
-      color: var(--muted);
-      padding-top: 6px;
-      border-top: 1px dashed var(--border);
-    }
+    .pocket-sub { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--muted); padding-top: 6px; border-top: 1px dashed var(--border); }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: var(--shadow);
-      margin-bottom: 14px;
+      padding: 16px; box-shadow: var(--shadow); margin-bottom: 14px;
     }
     .tx-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 11px 0;
-      border-bottom: 1px solid var(--border);
-      cursor: pointer;
-      gap: 10px;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 11px 0; border-bottom: 1px solid var(--border);
+      cursor: pointer; gap: 10px;
     }
-    .tx-row:hover { opacity: 0.85; }
     .tx-row:last-child { border-bottom: none; padding-bottom: 0; }
     .tx-row:first-child { padding-top: 0; }
     .tx-title { font-size: 14px; font-weight: 600; }
@@ -395,354 +237,202 @@
     .tx-edit-pill { font-size: 10px; color: var(--muted); font-weight: 600; display: block; margin-top: 2px; }
     .amt-in { color: var(--sage); }
     .amt-out { color: var(--danger); }
-    .mode-badge {
-      display: inline-block;
-      font-size: 10px;
-      font-weight: 700;
-      padding: 1px 6px;
-      border-radius: 5px;
-      margin-left: 5px;
-      vertical-align: middle;
-    }
-    .mode-cash { background: #E9F3EC; color: #2D6A4F; }
-    .mode-bank { background: #E7EFF8; color: #27568B; }
+    .mode-badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 5px; margin-left: 5px; vertical-align: middle; }
+    .mode-cash { background: rgba(75,116,88,0.16); color: var(--sage); }
+    .mode-bank { background: rgba(65,120,185,0.16); color: #5395DC; }
 
     .split-member-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 9px 10px;
-      background: var(--bg);
-      border-radius: 11px;
-      margin-top: 7px;
-      border: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 9px 10px; background: var(--bg);
+      border-radius: 11px; margin-top: 7px; border: 1px solid var(--border);
     }
-    .split-member-row.paid {
-      opacity: 0.6;
-      text-decoration: line-through;
-    }
+    .split-member-row.paid { opacity: 0.6; text-decoration: line-through; }
     .check-circle {
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
-      border: 2px solid var(--primary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      font-weight: 800;
-      cursor: pointer;
-      background: #fff;
-      color: #fff;
-      flex-shrink: 0;
+      width: 22px; height: 22px; border-radius: 6px;
+      border: 2px solid var(--accent);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 800; cursor: pointer;
+      background: var(--surface); color: #fff; flex-shrink: 0;
     }
-    .check-circle.checked {
-      background: var(--sage);
-      border-color: var(--sage);
-    }
+    .check-circle.checked { background: var(--sage); border-color: var(--sage); }
 
     .bottom-nav {
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 8px 6px 14px;
-      z-index: 40;
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: var(--surface); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px 14px; z-index: 40;
     }
     .nav-item {
-      background: none;
-      border: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--muted);
-      cursor: pointer;
+      background: none; border: none;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-size: 11px; font-weight: 600; color: var(--muted); cursor: pointer;
     }
-    .nav-item.active { color: var(--primary); font-weight: 700; }
+    .nav-item.active { color: var(--accent); font-weight: 700; }
+    body:not(.dark-theme) .nav-item.active { color: var(--primary); }
     .nav-pill { padding: 4px 14px; border-radius: 12px; }
     .nav-item.active .nav-pill { background: var(--surface-soft); }
 
     .modal-backdrop {
       position: fixed; inset: 0;
-      background: rgba(24, 32, 30, 0.55);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 95;
+      background: rgba(12, 16, 15, 0.68);
+      display: none; align-items: flex-end; justify-content: center; z-index: 95;
     }
     .modal-backdrop.open { display: flex; }
     .modal-sheet {
-      background: var(--surface);
-      width: 100%;
-      max-width: 540px;
-      border-top-left-radius: 24px;
-      border-top-right-radius: 24px;
-      padding: 20px 18px 28px;
-      max-height: 90vh;
-      overflow-y: auto;
+      background: var(--surface); color: var(--text);
+      width: 100%; max-width: 540px;
+      border-top-left-radius: 24px; border-top-right-radius: 24px;
+      padding: 20px 18px 28px; max-height: 92vh; overflow-y: auto;
     }
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
     .modal-title { font-size: 17px; font-weight: 800; }
     .close-btn {
-      background: var(--surface-soft);
-      border: none;
-      width: 30px; height: 30px;
-      border-radius: 50%;
-      font-weight: 700;
-      cursor: pointer;
+      background: var(--surface-soft); color: var(--text);
+      border: none; width: 30px; height: 30px; border-radius: 50%;
+      font-weight: 700; cursor: pointer;
     }
 
     .field { margin-bottom: 12px; text-align: left; }
-    .label {
-      display: block;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 5px;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
+    .label { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.4px; }
     .input, .select, .textarea {
-      width: 100%;
-      padding: 12px 13px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      font-size: 14.5px;
-      background: var(--bg);
-      color: var(--text);
-      outline: none;
+      width: 100%; padding: 12px 13px;
+      border: 1px solid var(--border); border-radius: 12px;
+      font-size: 14.5px; background: var(--bg); color: var(--text); outline: none;
     }
-    .input:focus, .select:focus, .textarea:focus { border-color: var(--primary); background: #fff; }
+    .input:focus, .select:focus { border-color: var(--accent); }
     .btn {
-      width: 100%;
-      padding: 13px;
-      border: none;
-      border-radius: 13px;
-      font-size: 14.5px;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 4px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
+      width: 100%; padding: 13px; border: none; border-radius: 13px;
+      font-size: 14.5px; font-weight: 700; cursor: pointer; margin-top: 4px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     }
-    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary { background: #1E352F; color: #fff; }
+    body.dark-theme .btn-primary { background: var(--accent); color: #18201E; }
     .btn-gold { background: var(--accent); color: #18201E; }
-    .btn-danger { background: #FCECE9; color: var(--danger); margin-top: 8px; }
+    .btn-danger { background: rgba(184,74,57,0.16); color: var(--danger); margin-top: 8px; }
     .btn-soft { background: var(--surface-soft); color: var(--text); }
-
-    .btn-bio {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1.5px solid #E5C17B;
-      color: #E5C17B;
-      margin-top: 10px;
-    }
+    .btn-bio { background: rgba(255, 255, 255, 0.14); border: 1.5px solid #E5C17B; color: #E5C17B; margin-top: 10px; }
 
     .seg-group {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background: var(--surface-soft);
-      padding: 4px;
-      border-radius: 12px;
-      margin-bottom: 12px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      background: var(--surface-soft); padding: 4px; border-radius: 12px; margin-bottom: 12px;
     }
     .seg-btn {
-      padding: 9px 8px;
-      border: none;
-      border-radius: 9px;
-      background: transparent;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--muted);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+      padding: 9px 8px; border: none; border-radius: 9px;
+      background: transparent; font-size: 13px; font-weight: 700;
+      color: var(--muted); cursor: pointer;
     }
-    .seg-btn.active {
-      background: var(--primary);
-      color: #fff;
+    .seg-btn.active { background: #1E352F; color: #fff; }
+    body.dark-theme .seg-btn.active { background: var(--accent); color: #18201E; }
+
+    .plan-card {
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .plan-card.featured {
+      border-color: var(--accent);
+      background: linear-gradient(145deg, rgba(201,150,59,0.09), rgba(30,53,47,0.06));
+    }
+    .plan-list {
+      margin: 8px 0 12px 16px;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .acct-copy-box {
+      background: var(--surface-soft);
+      border: 1px dashed var(--accent);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 10px 0 14px;
+      font-size: 13px;
     }
 
     .dist-status {
-      background: var(--surface-soft);
-      border-radius: 12px;
-      padding: 10px 13px;
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-      font-weight: 700;
+      background: var(--surface-soft); border-radius: 12px;
+      padding: 10px 13px; margin-bottom: 12px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 13px; font-weight: 700;
     }
     .alert-box {
-      background: #FDF3E7;
-      border: 1px solid #E5C17B;
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 13px;
-      color: #18201E;
-      margin-bottom: 14px;
-      line-height: 1.5;
+      background: rgba(201,150,59,0.14);
+      border: 1px solid var(--accent);
+      border-radius: 12px; padding: 12px; font-size: 13px;
+      margin-bottom: 14px; line-height: 1.5;
     }
     .dist-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 0;
-      border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border);
     }
     .dist-row:last-child { border-bottom: none; }
     .dist-pocket-info { flex: 1; }
     .dist-pocket-name { font-size: 14px; font-weight: 700; }
     .dist-pocket-cur { font-size: 11.5px; color: var(--muted); }
     .dist-input {
-      width: 125px;
-      padding: 9px 11px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 14.5px;
-      font-weight: 700;
-      text-align: right;
-      background: var(--bg);
+      width: 125px; padding: 9px 11px;
+      border: 1px solid var(--border); border-radius: 10px;
+      font-size: 14.5px; font-weight: 700; text-align: right;
+      background: var(--bg); color: var(--text);
     }
 
     .auth-screen {
-      position: fixed; inset: 0;
-      background: var(--primary);
-      color: #fff;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-      z-index: 120;
-      overflow-y: auto;
+      position: fixed; inset: 0; background: #1E352F; color: #fff;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      padding: 20px; z-index: 120; overflow-y: auto;
     }
     .auth-box {
-      width: 100%;
-      max-width: 390px;
+      width: 100%; max-width: 390px;
       background: rgba(255,255,255,0.08);
       border: 1px solid rgba(255,255,255,0.14);
-      border-radius: 24px;
-      padding: 22px 20px;
+      border-radius: 24px; padding: 22px 20px;
     }
     .auth-input {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
+      width: 100%; padding: 12px 14px; border-radius: 12px;
       border: 1px solid rgba(255,255,255,0.18);
-      background: rgba(255,255,255,0.1);
-      color: #fff;
-      font-size: 15px;
-      margin-top: 4px;
-      outline: none;
+      background: rgba(255,255,255,0.1); color: #fff;
+      font-size: 15px; margin-top: 4px; outline: none;
     }
-    .auth-input::placeholder { color: rgba(255,255,255,0.55); }
     .pin-input {
-      width: 100%;
-      padding: 13px;
-      border-radius: 14px;
-      border: none;
-      text-align: center;
-      font-size: 22px;
-      letter-spacing: 8px;
-      font-weight: 800;
-      margin: 12px 0;
+      width: 100%; padding: 13px; border-radius: 14px; border: none;
+      text-align: center; font-size: 22px; letter-spacing: 8px;
+      font-weight: 800; margin: 12px 0;
     }
     .hidden { display: none !important; }
-    .badge-pill {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 99px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-    .badge-green { background: #E5F2E9; color: #2D6A4F; }
-    .badge-red { background: #FCECE9; color: #B84A39; }
+    .badge-pill { display: inline-block; padding: 3px 9px; border-radius: 99px; font-size: 11px; font-weight: 700; }
+    .badge-green { background: rgba(75,116,88,0.18); color: var(--sage); }
+    .badge-red { background: rgba(184,74,57,0.18); color: var(--danger); }
 
     .tour-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(24, 32, 30, 0.72);
-      z-index: 150;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
+      position: fixed; inset: 0; background: rgba(12, 16, 15, 0.78);
+      z-index: 150; display: flex; align-items: center; justify-content: center; padding: 20px;
     }
     .tour-card {
-      background: var(--surface);
-      width: 100%;
-      max-width: 400px;
-      border-radius: 24px;
-      padding: 24px 22px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.28);
-      text-align: left;
+      background: var(--surface); color: var(--text);
+      width: 100%; max-width: 400px; border-radius: 24px;
+      padding: 24px 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.35); text-align: left;
     }
     .tour-step-badge {
-      display: inline-block;
-      background: var(--surface-soft);
-      color: var(--primary);
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 99px;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      margin-bottom: 10px;
+      display: inline-block; background: var(--surface-soft); color: var(--accent);
+      font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 99px;
+      text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 10px;
     }
-    .tour-title {
-      font-size: 19px;
-      font-weight: 800;
-      color: var(--text);
-      margin-bottom: 8px;
-    }
-    .tour-desc {
-      font-size: 13.5px;
-      color: var(--muted);
-      line-height: 1.55;
-      margin-bottom: 18px;
-    }
-    .tour-dots {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 16px;
-    }
-    .tour-dot {
-      height: 5px;
-      flex: 1;
-      border-radius: 99px;
-      background: var(--surface-soft);
-    }
-    .tour-dot.active {
-      background: var(--primary);
-    }
+    .tour-title { font-size: 19px; font-weight: 800; margin-bottom: 8px; }
+    .tour-desc { font-size: 13.5px; color: var(--muted); line-height: 1.55; margin-bottom: 18px; }
+    .tour-dots { display: flex; gap: 6px; margin-bottom: 16px; }
+    .tour-dot { height: 5px; flex: 1; border-radius: 99px; background: var(--surface-soft); }
+    .tour-dot.active { background: var(--accent); }
   </style>
 </head>
 <body>
 
-  <!-- Auto-Update Notification Bar -->
   <div id="updateBanner" class="update-banner hidden">
     <span id="updateMessage">New update available!</span>
     <button class="update-btn" onclick="applyAppUpdate()">Update Now</button>
   </div>
 
-  <!-- FIRST-TIME USER WALKTHROUGH / DEMO GUIDE -->
+  <!-- FIRST-TIME WALKTHROUGH -->
   <div id="tourOverlay" class="tour-overlay hidden">
     <div class="tour-card">
       <div class="tour-step-badge" id="tourStepLabel">Step 1 of 4</div>
@@ -791,16 +481,13 @@
 
       <button class="btn btn-gold" id="regSubmitBtn" onclick="registerAccount()">Create Account & Continue</button>
       <button class="btn" style="background:rgba(255,255,255,0.13); color:#fff; font-size:13px; margin-top:8px;" onclick="showCloudLoginBox()">Already Have an Account? Sign In</button>
-      <button class="btn" style="background:transparent; color:#E5C17B; font-size:12px; margin-top:4px;" onclick="showRestoreBox()">Restore via Backup Code / File</button>
       <p id="regError" style="color:#FFB4A9; font-size:12px; margin-top:8px; text-align:center;"></p>
     </div>
 
-    <!-- DIRECT CLOUD LOGIN BOX -->
     <div id="cloudLoginBox" class="auth-box hidden">
       <div style="font-size:11px; letter-spacing:1px; color:#E5C17B; text-transform:uppercase; font-weight:700;">Direct Account Login</div>
       <h2 style="margin:4px 0 4px; font-size:21px;">Sign In to Your Vault</h2>
-      <p style="font-size:12.5px; opacity:0.8; margin-bottom:14px;">Enter your Username and Password to load your entire vault automatically.</p>
-
+      <p style="font-size:12.5px; opacity:0.8; margin-bottom:14px;">Enter your Username and Password to load your vault & active plan.</p>
       <div class="field">
         <label class="label" style="color:rgba(255,255,255,0.8);">Username</label>
         <input id="loginUserInput" type="text" placeholder="e.g. usman_vault" class="auth-input" />
@@ -809,13 +496,11 @@
         <label class="label" style="color:rgba(255,255,255,0.8);">Account Password</label>
         <input id="loginPassInput" type="password" placeholder="••••••••" class="auth-input" />
       </div>
-
       <button class="btn btn-gold" id="cloudLoginBtn" onclick="loginWithAccount()">Sign In & Sync Vault</button>
       <button class="btn" style="background:transparent; color:#fff; font-size:12.5px; margin-top:8px;" onclick="initAuthScreen()">Back</button>
       <p id="cloudLoginError" style="color:#FFB4A9; font-size:12px; margin-top:8px; text-align:center;"></p>
     </div>
 
-    <!-- QUICK PIN / BIOMETRIC UNLOCK BOX -->
     <div id="unlockBox" class="auth-box hidden" style="text-align:center;">
       <div id="unlockAvatar" class="avatar-circle avatar-lg" style="margin:0 auto 10px; border-color:#E5C17B;">US</div>
       <div style="font-size:11px; letter-spacing:1px; color:#E5C17B; text-transform:uppercase; font-weight:700;">Security Lock</div>
@@ -830,20 +515,6 @@
       <button class="btn" style="background:transparent; color:rgba(255,255,255,0.75); font-size:12px; margin-top:8px;" onclick="showCloudLoginBox()">Switch / Sign In with Another Account</button>
       <p id="pinError" style="color:#FFB4A9; font-size:12.5px; margin-top:8px;"></p>
     </div>
-
-    <!-- LEGACY BACKUP RESTORE BOX -->
-    <div id="restoreBox" class="auth-box hidden">
-      <h2 style="font-size:20px; margin-bottom:6px;">Restore Backup File / Code</h2>
-      <p style="font-size:12.5px; opacity:0.8; margin-bottom:12px;">Paste a Recovery Code or upload a .JSON backup file.</p>
-      <div class="field">
-        <label class="label" style="color:rgba(255,255,255,0.8);">Paste Recovery Code</label>
-        <textarea id="restoreCodeInput" rows="3" placeholder="HV-BACKUP-..." class="auth-input" style="font-size:12px;"></textarea>
-      </div>
-      <button class="btn btn-gold" onclick="restoreFromCode()">Restore Now</button>
-      <button class="btn" style="background:rgba(255,255,255,0.14); color:#fff; margin-top:8px;" onclick="document.getElementById('authImportFile').click()">Upload .JSON Backup File</button>
-      <input type="file" id="authImportFile" accept=".json" class="hidden" onchange="importBackup(event, true)" />
-      <button class="btn" style="background:transparent; color:#fff; font-size:12px; margin-top:6px;" onclick="initAuthScreen()">Back</button>
-    </div>
   </div>
 
   <!-- MAIN APP SHELL -->
@@ -851,24 +522,27 @@
     <header class="topbar">
       <div class="topbar-row">
         <div class="brand-wrap">
-          <div id="headerAvatar" class="avatar-circle" onclick="switchTab('settings')" title="Profile & Photo">US</div>
+          <div id="headerAvatar" class="avatar-circle" onclick="switchTab('settings')">US</div>
           <div>
-            <div class="user-greeting" id="headerGreeting">Assalam-o-Alaikum, User</div>
-            <div class="brand"><span class="brand-dot"></span><span>HisabVault</span></div>
+            <div class="user-greeting" id="headerGreeting">Assalam-o-Alaikum</div>
+            <div class="brand">
+              <span>HisabVault</span>
+              <span id="headerTierBadge" class="tier-tag free">FREE</span>
+            </div>
           </div>
         </div>
-        <div style="display:flex; gap:7px;">
-          <button class="icon-btn" onclick="openTransferModal()">
-            <svg class="ico" viewBox="0 0 24 24"><path d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/></svg>
-            <span>Move / Convert</span>
-          </button>
+        <div style="display:flex; gap:6px;">
+          <button class="icon-btn" onclick="toggleDarkTheme()" title="Toggle Dark/Light Theme" id="themeToggleBtn">Dark</button>
+          <button class="icon-btn" onclick="openTransferModal()">Move</button>
           <button class="icon-btn" onclick="lockApp()">Lock</button>
         </div>
       </div>
+
       <div class="balance-label">Total Net Balance</div>
       <div class="balance-amount" id="totalBalanceDisplay">Rs. 0</div>
 
-      <div class="monthly-spent-pill">
+      <!-- Monthly Spent Pill (Pro / Pro+ Feature) -->
+      <div id="monthlySpentPillBox" class="monthly-spent-pill" onclick="handleMonthlySpentClick()">
         <svg class="ico" viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
         <span id="overallMonthlySpentDisplay">Total Spent (This Month): Rs. 0</span>
       </div>
@@ -900,6 +574,15 @@
     <main class="container">
       <!-- TAB 1: HOME -->
       <section id="tab-home">
+        <!-- Upgrade Banner for Free Users / Pending Status -->
+        <div id="homeUpgradeBanner" class="upgrade-promo-bar" onclick="openSubscribeModal()">
+          <div>
+            <div style="font-size:13px; font-weight:800; color:#F6DF9F;" id="promoBannerTitle">Upgrade to HisabVault Pro / Pro+</div>
+            <div style="font-size:11.5px; opacity:0.85;" id="promoBannerSub">Unlock up to Unlimited Pockets, Bill Splits, Monthly Limits & PDF Reports (50% Launch Off)</div>
+          </div>
+          <span style="background:var(--accent); color:#18201E; padding:6px 11px; border-radius:10px; font-size:11.5px; font-weight:800; white-space:nowrap;">Subscribe</span>
+        </div>
+
         <div class="ayah-card">
           <div class="ayah-top">
             <span>Daily 6:00 AM Reflection</span>
@@ -910,7 +593,7 @@
         </div>
 
         <div class="section-head">
-          <span class="section-title" id="pocketsMonthHeading">Your Pockets (This Month)</span>
+          <span class="section-title" id="pocketsMonthHeading">Your Pockets</span>
           <button class="link-btn" onclick="openNewPocketModal()">+ New Pocket</button>
         </div>
         <div id="pocketsContainer" class="pocket-grid"></div>
@@ -922,7 +605,7 @@
         <div class="card" id="recentTxList"></div>
       </section>
 
-      <!-- TAB 2: LEDGER -->
+      <!-- TAB 2: LEDGER + PRO+ PDF/CSV EXPORT -->
       <section id="tab-ledger" class="hidden">
         <div class="section-head">
           <span class="section-title">Transaction History</span>
@@ -930,7 +613,14 @@
             <option value="ALL">All Pockets</option>
           </select>
         </div>
-        <div style="font-size:11.5px; color:var(--muted); margin:-6px 0 10px;">Tap any transaction below to edit or delete it.</div>
+
+        <!-- Pro+ Export Bar -->
+        <div style="display:flex; gap:8px; margin-bottom:12px;">
+          <button class="btn btn-primary" style="flex:1; padding:10px; font-size:12.5px; margin:0;" onclick="exportMonthlyPdfReport()">Download Monthly PDF (Pro+)</button>
+          <button class="btn btn-soft" style="flex:1; padding:10px; font-size:12.5px; margin:0;" onclick="exportCsvStatement()">Export CSV (Pro+)</button>
+        </div>
+
+        <div style="font-size:11.5px; color:var(--muted); margin-bottom:10px;">Tap any transaction below to edit or delete it.</div>
         <div class="card" id="fullLedgerList"></div>
       </section>
 
@@ -939,7 +629,7 @@
         <div class="section-head">
           <span class="section-title">Split Bills & Udhaar</span>
           <div style="display:flex; gap:8px;">
-            <button class="link-btn" style="background:var(--primary); color:#fff; padding:5px 10px; border-radius:9px; font-size:12px;" onclick="openGroupSplitModal()">+ Split Bill</button>
+            <button class="link-btn" style="background:var(--accent); color:#18201E; padding:5px 10px; border-radius:9px; font-size:12px;" onclick="openGroupSplitModal()">+ Split Bill (Pro)</button>
             <button class="link-btn" onclick="openModal('iouModal')">+ Single Udhaar</button>
           </div>
         </div>
@@ -950,34 +640,38 @@
 
       <!-- TAB 4: PROFILE -->
       <section id="tab-settings" class="hidden">
-        <div class="section-title" style="margin-bottom:10px;">Account & Automatic Cloud Sync</div>
+        <div class="section-title" style="margin-bottom:10px;">Account & Membership</div>
         <div class="card">
           <div style="display:flex; align-items:center; gap:13px; margin-bottom:12px;">
             <div id="profileAvatarLarge" class="avatar-circle avatar-lg" onclick="document.getElementById('avatarFileInput').click()">US</div>
             <div style="flex:1;">
-              <div id="profileDisplayName" style="font-size:16px; font-weight:800;">User Name</div>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <span id="profileDisplayName" style="font-size:16px; font-weight:800;">User Name</span>
+                <span id="profileTierBadge" class="tier-tag free">FREE</span>
+              </div>
               <div id="profileDisplayMeta" style="font-size:12.5px; color:var(--muted);">@username • email</div>
               <div style="display:flex; gap:6px; margin-top:7px;">
-                <button class="btn btn-soft" style="width:auto; padding:6px 10px; font-size:11.5px; margin:0;" onclick="document.getElementById('avatarFileInput').click()">Update Photo</button>
+                <button class="btn btn-soft" style="width:auto; padding:6px 10px; font-size:11.5px; margin:0;" onclick="document.getElementById('avatarFileInput').click()">Photo</button>
                 <button class="btn btn-soft" style="width:auto; padding:6px 10px; font-size:11.5px; margin:0;" onclick="openEditProfileModal()">Edit Info</button>
               </div>
               <input type="file" id="avatarFileInput" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)" />
             </div>
           </div>
-          <div id="cloudSyncStatus" style="font-size:12px; color:var(--sage); font-weight:700;">Automatic Cloud Sync: Active</div>
+          <div id="cloudSyncStatus" style="font-size:12px; color:var(--sage); font-weight:700; margin-bottom:10px;">Automatic Cloud Sync: Active</div>
+          <button class="btn btn-gold" id="profileSubBtn" onclick="openSubscribeModal()">Upgrade / Manage Subscription</button>
         </div>
 
-        <div class="section-title" style="margin:16px 0 10px;">User Guide & Notifications</div>
+        <div class="section-title" style="margin:16px 0 10px;">Appearance & Notifications</div>
         <div class="card">
-          <div style="font-size:13px; margin-bottom:10px;">
-            <strong>Active Daily Alerts:</strong>
-            <ul style="margin:6px 0 0 18px; color:var(--muted); font-size:12.5px;">
-              <li><strong>6:00 AM Daily:</strong> Quranic Ayah with English Translation</li>
-              <li><strong>9:00 PM Daily:</strong> Evening Expense Log Reminder</li>
-            </ul>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid var(--border);">
+            <div>
+              <div style="font-size:14px; font-weight:700;">Dark Mode Theme</div>
+              <div style="font-size:12px; color:var(--muted);">Switch between Dark & Light interface</div>
+            </div>
+            <button class="btn btn-soft" style="width:auto; padding:8px 14px; font-size:12.5px; margin:0;" onclick="toggleDarkTheme()" id="profileThemeBtn">Enable Dark Mode</button>
           </div>
           <button class="btn btn-soft" onclick="startTour(true)">View Interactive App Guide</button>
-          <button class="btn btn-soft" style="margin-top:8px;" onclick="enableNotificationsAndTest()">Enable / Test Daily Notifications</button>
+          <button class="btn btn-soft" style="margin-top:8px;" onclick="enableNotificationsAndTest()">Enable / Test Mobile Notifications</button>
         </div>
 
         <div class="section-title" style="margin:16px 0 10px;">Vault Controls</div>
@@ -985,9 +679,9 @@
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid var(--border);">
             <div>
               <div style="font-size:14px; font-weight:700;">App Version</div>
-              <div id="currentVersionLabel" style="font-size:12px; color:var(--muted);">v2.1.0</div>
+              <div id="currentVersionLabel" style="font-size:12px; color:var(--muted);">v3.0.0</div>
             </div>
-            <button class="btn btn-soft" style="width:auto; padding:8px 14px; font-size:12.5px;" onclick="checkForUpdates(true)">Check Update</button>
+            <button class="btn btn-soft" style="width:auto; padding:8px 14px; font-size:12.5px; margin:0;" onclick="checkForUpdates(true)">Check Update</button>
           </div>
           <div class="field">
             <label class="label">Currency Symbol</label>
@@ -998,69 +692,138 @@
               <option value="£ ">GBP (£)</option>
             </select>
           </div>
-          <button id="setupBioBtn" class="btn btn-primary" style="margin-bottom:8px;" onclick="setupBiometricUnlock()">Enable Fingerprint / Face Unlock</button>
+          <button id="setupBioBtn" class="btn btn-primary" style="margin-bottom:8px;" onclick="setupBiometricUnlock()">Enable Fingerprint / Face Unlock (Pro)</button>
           <button class="btn btn-soft" onclick="openModal('changePinModal')">Change Quick PIN / Password</button>
           <button class="btn btn-soft" style="margin-top:8px;" onclick="exportBackup()">Download Offline Backup (.JSON)</button>
-          <button class="btn btn-soft" style="margin-top:8px;" onclick="document.getElementById('importFile').click()">Restore Offline Backup</button>
-          <input type="file" id="importFile" accept=".json" class="hidden" onchange="importBackup(event, false)" />
           <button class="btn btn-danger" onclick="resetAllData()">Log Out & Clear Device Data</button>
         </div>
       </section>
     </main>
 
-    <!-- Bottom Tab Bar -->
     <nav class="bottom-nav">
-      <button class="nav-item active" data-tab="home" onclick="switchTab('home')">
-        <span class="nav-pill">Vault</span>
-      </button>
-      <button class="nav-item" data-tab="ledger" onclick="switchTab('ledger')">
-        <span class="nav-pill">History</span>
-      </button>
-      <button class="nav-item" data-tab="splits" onclick="switchTab('splits')">
-        <span class="nav-pill">Splits</span>
-      </button>
-      <button class="nav-item" data-tab="settings" onclick="switchTab('settings')">
-        <span class="nav-pill">Profile</span>
-      </button>
+      <button class="nav-item active" data-tab="home" onclick="switchTab('home')"><span class="nav-pill">Vault</span></button>
+      <button class="nav-item" data-tab="ledger" onclick="switchTab('ledger')"><span class="nav-pill">History</span></button>
+      <button class="nav-item" data-tab="splits" onclick="switchTab('splits')"><span class="nav-pill">Splits</span></button>
+      <button class="nav-item" data-tab="settings" onclick="switchTab('settings')"><span class="nav-pill">Profile</span></button>
     </nav>
   </div>
 
-  <!-- MODAL 1: CUSTOM DISTRIBUTE LUMP SUM ACROSS POCKETS -->
+  <!-- MODAL: SUBSCRIPTION PLANS & IN-APP CHECKOUT -->
+  <div id="subscribeModal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <span class="modal-title" id="subModalTitle">Upgrade Your Vault</span>
+        <button class="close-btn" onclick="closeModal('subscribeModal')">✕</button>
+      </div>
+
+      <!-- STEP A: CHOOSE PLAN -->
+      <div id="subPlanStep">
+        <div id="subPendingNotice" class="alert-box hidden"></div>
+
+        <div class="plan-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:16px;">HisabVault Pro</strong>
+            <div>
+              <span style="text-decoration:line-through; color:var(--muted); font-size:12px;">Rs. 599</span>
+              <strong style="font-size:17px; color:var(--accent); margin-left:4px;">Rs. 299</strong>
+              <span style="font-size:10.5px; color:var(--muted);">/ One-Time</span>
+            </div>
+          </div>
+          <ul class="plan-list">
+            <li>Up to <strong>6 Custom Pockets</strong> (Free has 3)</li>
+            <li><strong>Group Split Bills</strong> & Multi-Person Tracking</li>
+            <li><strong>Monthly Spending Limits</strong> & Monthly Spent Tracker</li>
+            <li><strong>Shortfall Auto-Cover</strong> across pockets</li>
+            <li><strong>Biometric Fingerprint / Face Unlock</strong></li>
+          </ul>
+          <button class="btn btn-primary" onclick="selectPlanForCheckout('pro', 299)">Subscribe to Pro — Rs. 299</button>
+        </div>
+
+        <div class="plan-card featured">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <strong style="font-size:16px;">HisabVault Pro+</strong>
+              <span class="badge-pill badge-green" style="margin-left:5px;">50% OFF</span>
+            </div>
+            <div>
+              <span style="text-decoration:line-through; color:var(--muted); font-size:12px;">Rs. 999</span>
+              <strong style="font-size:17px; color:var(--accent); margin-left:4px;">Rs. 499</strong>
+              <span style="font-size:10.5px; color:var(--muted);">/ One-Time</span>
+            </div>
+          </div>
+          <ul class="plan-list">
+            <li><strong>Unlimited Pockets</strong> & Full Pro Features</li>
+            <li><strong>1-Click Monthly PDF Statements</strong></li>
+            <li><strong>CSV / Excel Ledger Export</strong></li>
+            <li><strong>Exclusive Gold & Emerald Prestige Theme</strong></li>
+            <li>Priority Cloud Sync & Lifetime Updates</li>
+          </ul>
+          <button class="btn btn-gold" onclick="selectPlanForCheckout('pro_plus', 499)">Subscribe to Pro+ — Rs. 499</button>
+        </div>
+      </div>
+
+      <!-- STEP B: PAYMENT METHOD & DETAILS -->
+      <div id="subCheckoutStep" class="hidden">
+        <div class="dist-status">
+          <span>Selected Plan:</span>
+          <span id="checkoutPlanLabel" style="color:var(--accent);">Pro+ (Rs. 499)</span>
+        </div>
+
+        <label class="label">Select Payment Method</label>
+        <div class="seg-group">
+          <button type="button" id="payMethodWallet" class="seg-btn active" onclick="setCheckoutMethod('Online Wallet')">Online Wallet</button>
+          <button type="button" id="payMethodCard" class="seg-btn" onclick="setCheckoutMethod('Credit / Debit Card')">Card / Bank Transfer</button>
+        </div>
+        <input type="hidden" id="checkoutMethodInput" value="Online Wallet" />
+
+        <div id="paymentAccountDisplay" class="acct-copy-box"></div>
+
+        <div class="field">
+          <label class="label">Transaction ID (TID) / Reference Number *</label>
+          <input id="checkoutTidInput" type="text" placeholder="e.g. 09845123890" class="input" />
+        </div>
+        <div class="field">
+          <label class="label">Sender Account Name / Last 4 Digits *</label>
+          <input id="checkoutSenderInput" type="text" placeholder="e.g. Ali Raza / 0300-XXXXXXX" class="input" />
+        </div>
+
+        <button class="btn btn-gold" id="submitSubBtn" onclick="submitSubscriptionPayment()">Complete Subscription</button>
+        <button class="btn btn-soft" style="margin-top:8px;" onclick="backToPlanSelection()">Back to Plans</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 1: DISTRIBUTE -->
   <div id="distributeModal" class="modal-backdrop">
     <div class="modal-sheet">
       <div class="modal-head">
         <span class="modal-title">Distribute Total Amount</span>
         <button class="close-btn" onclick="closeModal('distributeModal')">✕</button>
       </div>
-
       <label class="label">Payment Mode</label>
       <div class="seg-group">
         <button type="button" id="distModeCash" class="seg-btn active" onclick="setDistMode('cash')">Cash</button>
         <button type="button" id="distModeBank" class="seg-btn" onclick="setDistMode('bank')">Bank</button>
       </div>
       <input type="hidden" id="distModeInput" value="cash" />
-
       <div class="field">
         <label class="label">Total Amount Received</label>
         <input id="distTotalInput" type="number" inputmode="decimal" placeholder="e.g. 50000" class="input" oninput="updateDistributeRemaining()" />
       </div>
       <div class="field">
         <label class="label">Source Note</label>
-        <input id="distNoteInput" type="text" placeholder="e.g. Salary, Freelance, Pocket Money" class="input" />
+        <input id="distNoteInput" type="text" placeholder="e.g. Salary, Freelance" class="input" />
       </div>
-
       <div class="dist-status">
         <span>Remaining to Assign:</span>
-        <span id="distRemainingText" style="color:var(--primary);">Rs. 0</span>
+        <span id="distRemainingText" style="color:var(--accent);">Rs. 0</span>
       </div>
-
       <div id="distPocketsList" style="margin-bottom:14px;"></div>
-
       <button class="btn btn-primary" onclick="executeCustomDistribute()">Confirm & Add to Pockets</button>
     </div>
   </div>
 
-  <!-- MODAL 2: SINGLE POCKET ADD / EXPENSE -->
+  <!-- MODAL 2: SINGLE ADD / EXPENSE -->
   <div id="directTxModal" class="modal-backdrop">
     <div class="modal-sheet">
       <div class="modal-head">
@@ -1068,14 +831,12 @@
         <button class="close-btn" onclick="closeModal('directTxModal')">✕</button>
       </div>
       <input type="hidden" id="directTxType" value="income" />
-
       <label class="label">Payment Mode</label>
       <div class="seg-group">
         <button type="button" id="directModeCash" class="seg-btn active" onclick="setDirectMode('cash')">Cash</button>
         <button type="button" id="directModeBank" class="seg-btn" onclick="setDirectMode('bank')">Bank</button>
       </div>
       <input type="hidden" id="directModeInput" value="cash" />
-
       <div class="field">
         <label class="label">Select Pocket</label>
         <select id="directTxPocket" class="select"></select>
@@ -1092,7 +853,7 @@
     </div>
   </div>
 
-  <!-- MODAL 2B: INSUFFICIENT POCKET BALANCE -> COVER REMAINING FROM ANOTHER POCKET -->
+  <!-- MODAL 2B: SHORTFALL COVER -->
   <div id="shortfallModal" class="modal-backdrop">
     <div class="modal-sheet">
       <div class="modal-head">
@@ -1104,12 +865,12 @@
         <label class="label">Select Pocket to Cover Remaining Amount</label>
         <select id="shortfallCoverPocket" class="select"></select>
       </div>
-      <button class="btn btn-primary" onclick="confirmShortfallSplitPayment()">Confirm Split Payment Across Both Pockets</button>
+      <button class="btn btn-primary" onclick="confirmShortfallSplitPayment()">Confirm Split Payment</button>
       <button class="btn btn-soft" style="margin-top:8px;" onclick="closeModal('shortfallModal')">Cancel</button>
     </div>
   </div>
 
-  <!-- MODAL 2C: EDIT / DELETE EXISTING TRANSACTION -->
+  <!-- MODAL 2C: EDIT / DELETE TRANSACTION -->
   <div id="editTxModal" class="modal-backdrop">
     <div class="modal-sheet">
       <div class="modal-head">
@@ -1117,9 +878,6 @@
         <button class="close-btn" onclick="closeModal('editTxModal')">✕</button>
       </div>
       <input type="hidden" id="editTxId" />
-      <div class="alert-box" style="font-size:12px; padding:10px 12px;">
-        Updating or deleting this entry will automatically reverse the old amount and recalculate your pocket balance and monthly spent total.
-      </div>
       <div class="field">
         <label class="label">Transaction Type</label>
         <select id="editTxTypeSelect" class="select">
@@ -1162,10 +920,9 @@
       </div>
       <input type="hidden" id="editPocketId" />
       <div id="pocketMonthStatsBox" class="dist-status hidden" style="flex-direction:column; align-items:flex-start; gap:4px; font-weight:600; font-size:12.5px;"></div>
-
       <div class="field">
         <label class="label">Pocket Name</label>
-        <input id="pocketNameInput" type="text" placeholder="e.g. Daily Spending, Savings, Bike" class="input" />
+        <input id="pocketNameInput" type="text" placeholder="e.g. Daily Spending, Savings" class="input" />
       </div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
         <div class="field">
@@ -1177,35 +934,32 @@
           <input id="pocketBankInput" type="number" inputmode="decimal" placeholder="0" class="input" />
         </div>
       </div>
-      <div class="field">
-        <label class="label">Optional Monthly Spending Limit (Auto-deducts as you spend)</label>
-        <input id="pocketLimitInput" type="number" inputmode="decimal" placeholder="e.g. 15000 (Optional)" class="input" />
+      <div class="field" id="pocketLimitFieldWrap">
+        <label class="label">Monthly Spending Limit (Pro Feature)</label>
+        <input id="pocketLimitInput" type="number" inputmode="decimal" placeholder="e.g. 15000" class="input" />
       </div>
       <button class="btn btn-primary" onclick="savePocketChanges()">Save Pocket</button>
       <button id="deletePocketBtn" class="btn btn-danger" onclick="deletePocket()">Delete This Pocket</button>
     </div>
   </div>
 
-  <!-- MODAL 4: MOVE BETWEEN POCKETS OR CONVERT CASH <-> BANK -->
+  <!-- MODAL 4: MOVE / CONVERT -->
   <div id="transferModal" class="modal-backdrop">
     <div class="modal-sheet">
       <div class="modal-head">
         <span class="modal-title">Move or Convert Money</span>
         <button class="close-btn" onclick="closeModal('transferModal')">✕</button>
       </div>
-
       <div class="seg-group">
         <button type="button" id="trTabConvert" class="seg-btn active" onclick="setTransferTab('convert')">Cash / Bank Convert</button>
         <button type="button" id="trTabPocket" class="seg-btn" onclick="setTransferTab('pocket')">Between Pockets</button>
       </div>
-      <input type="hidden" id="transferTabInput" value="convert" />
-
       <div id="convertSection">
         <div class="field">
           <label class="label">Conversion Direction</label>
           <select id="convertDirSelect" class="select">
             <option value="bank_to_cash">Bank → Cash (ATM Withdrawal)</option>
-            <option value="cash_to_bank">Cash → Bank (Bank / Wallet Deposit)</option>
+            <option value="cash_to_bank">Cash → Bank (Bank Deposit)</option>
           </select>
         </div>
         <div class="field">
@@ -1218,7 +972,6 @@
         </div>
         <button class="btn btn-primary" onclick="executeCashBankConvert()">Convert Now</button>
       </div>
-
       <div id="pocketMoveSection" class="hidden">
         <div class="field">
           <label class="label">Mode to Move</label>
@@ -1244,19 +997,17 @@
     </div>
   </div>
 
-  <!-- MODAL 5A: MULTI-PERSON BILL SPLIT -->
+  <!-- MODAL 5A: GROUP SPLIT -->
   <div id="groupSplitModal" class="modal-backdrop">
     <div class="modal-sheet">
       <div class="modal-head">
-        <span class="modal-title">Split a Bill (1 or Multiple People)</span>
+        <span class="modal-title">Split a Bill</span>
         <button class="close-btn" onclick="closeModal('groupSplitModal')">✕</button>
       </div>
-
       <div class="field">
         <label class="label">Bill Title / Reason</label>
         <input id="gsTitleInput" type="text" placeholder="e.g. Dinner, Trip Fuel" class="input" />
       </div>
-
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
         <div class="field">
           <label class="label">Paid From Pocket</label>
@@ -1270,24 +1021,19 @@
           </select>
         </div>
       </div>
-
       <div class="field">
         <label class="label">Total Bill Paid by You</label>
         <input id="gsTotalInput" type="number" inputmode="decimal" placeholder="e.g. 4000" class="input" oninput="updateGroupSplitRemaining()" />
       </div>
-
       <div class="dist-status">
-        <span>Your Own Share (Auto-calculated):</span>
-        <span id="gsMyShareText" style="color:var(--primary);">Rs. 0</span>
+        <span>Your Own Share:</span>
+        <span id="gsMyShareText" style="color:var(--accent);">Rs. 0</span>
       </div>
-
       <div class="section-head" style="margin-bottom:6px;">
         <span class="label" style="margin:0;">People Who Owe You</span>
         <button type="button" class="link-btn" style="font-size:12px;" onclick="addGroupSplitPersonRow()">+ Add Person</button>
       </div>
-
       <div id="gsPeopleContainer" style="margin-bottom:12px;"></div>
-
       <button class="btn btn-primary" onclick="saveGroupSplit()">Save Split & Deduct from Pocket</button>
     </div>
   </div>
@@ -1333,78 +1079,64 @@
       </div>
       <div class="field" style="display:flex; align-items:center; gap:8px;">
         <input id="iouAdjustNowCheck" type="checkbox" checked style="width:18px; height:18px;" />
-        <label for="iouAdjustNowCheck" style="font-size:12.5px; font-weight:600; color:var(--text);">Adjust pocket balance now & auto-update when settled</label>
+        <label for="iouAdjustNowCheck" style="font-size:12.5px; font-weight:600;">Adjust pocket balance now & auto-update when settled</label>
       </div>
       <button class="btn btn-primary" onclick="saveIou()">Save Record</button>
     </div>
   </div>
 
-  <!-- MODAL 6: EDIT PROFILE -->
+  <!-- MODAL 6 & 7: EDIT PROFILE & CHANGE PIN -->
   <div id="editProfileModal" class="modal-backdrop">
     <div class="modal-sheet">
       <div class="modal-head">
         <span class="modal-title">Edit Profile Details</span>
         <button class="close-btn" onclick="closeModal('editProfileModal')">✕</button>
       </div>
-      <div class="field">
-        <label class="label">Full Name</label>
-        <input id="editProfName" type="text" class="input" />
-      </div>
-      <div class="field">
-        <label class="label">Recovery Email / Phone</label>
-        <input id="editProfContact" type="text" class="input" />
-      </div>
+      <div class="field"><label class="label">Full Name</label><input id="editProfName" type="text" class="input" /></div>
+      <div class="field"><label class="label">Email / Phone</label><input id="editProfContact" type="text" class="input" /></div>
       <button class="btn btn-primary" onclick="saveProfileEdits()">Save Profile</button>
     </div>
   </div>
 
-  <!-- MODAL 7: CHANGE PIN / PASSWORD -->
   <div id="changePinModal" class="modal-backdrop">
     <div class="modal-sheet">
       <div class="modal-head">
         <span class="modal-title">Update Security Credentials</span>
         <button class="close-btn" onclick="closeModal('changePinModal')">✕</button>
       </div>
-      <div class="field">
-        <label class="label">New 4-Digit Quick PIN</label>
-        <input id="newPinInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••" class="input" />
-      </div>
-      <div class="field">
-        <label class="label">New Account Password (Optional)</label>
-        <input id="newAccountPassInput" type="password" placeholder="Leave blank to keep current password" class="input" />
-      </div>
+      <div class="field"><label class="label">New 4-Digit Quick PIN</label><input id="newPinInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••" class="input" /></div>
+      <div class="field"><label class="label">New Account Password</label><input id="newAccountPassInput" type="password" placeholder="Leave blank to keep current" class="input" /></div>
       <button class="btn btn-primary" onclick="updatePinAndPassword()">Save Security Settings</button>
     </div>
   </div>
 
   <script>
-    const APP_VERSION = '2.1.0';
+    const APP_VERSION = '3.0.0';
     const SUPABASE_BASE_URL = 'https://crhpokdjpypuojpyatge.supabase.co';
     const TELEMETRY_URL = SUPABASE_BASE_URL + '/rest/v1/app_events';
     const VAULT_SYNC_URL = SUPABASE_BASE_URL + '/rest/v1/user_vaults';
     const TELEMETRY_KEY = 'sb_publishable_goM-Zco_XJKuZO7BvC3rsg_v0xbuiA5';
 
+    // REPLACE THESE WITH YOUR ACTUAL SADAPAY / NAYAPAY / BANK ACCOUNT DETAILS:
+    const YOUR_PAYMENT_ACCOUNTS = {
+      walletTitle: ' Hafiz Usman Siddiqui',
+      walletProvider: 'EasyPaisa',
+      walletNumber: '03331259133',
+      bankName: 'Meezan Bank',
+      bankIban: 'PK37MEZN0001840113763973'
+    };
+
     let currentTab = 'home';
     let isUnlocked = false;
     let tourStepIndex = 0;
+    let selectedCheckoutPlan = 'pro_plus';
+    let selectedCheckoutPrice = 499;
 
     const TOUR_STEPS = [
-      {
-        title: "Welcome to Your Digital Vault",
-        desc: "HisabVault separates your money into custom Pockets (like Daily Spending, Savings, and Bills). Each pocket tracks both Cash and Bank balances independently."
-      },
-      {
-        title: "Distribute & Track Expenses",
-        desc: "Tap '+ Distribute' whenever you receive salary or income to split it across pockets in one go. Use '− Expense' to log spending—if one pocket runs short, the app lets you cover the remainder from another pocket."
-      },
-      {
-        title: "Tap Any Entry to Edit or Fix Mistakes",
-        desc: "Entered the wrong pocket or amount by mistake? Just tap any transaction in Recent Activity or History to edit or delete it—your balances and monthly spent totals adjust automatically."
-      },
-      {
-        title: "Cash / Bank Conversions & Split Bills",
-        desc: "Use 'Move / Convert' at the top right for ATM withdrawals or pocket transfers, and open the 'Splits' tab to track shared bills and udhaar with friends."
-      }
+      { title: "Welcome to HisabVault", desc: "Organize your money into dedicated Pockets. Each pocket tracks Cash and Bank balances separately." },
+      { title: "Distribute & Track Expenses", desc: "Use '+ Distribute' when receiving income to split across pockets, and '− Expense' to log daily spending." },
+      { title: "Tap Any Entry to Edit", desc: "Entered a wrong amount or pocket? Tap any transaction to edit or delete it—balances recalculate automatically." },
+      { title: "Dark Mode & Pro Upgrades", desc: "Toggle Dark Mode anytime from the top bar, or tap Subscribe to unlock Unlimited Pockets, Split Bills & PDF Statements." }
     ];
 
     function startTour(force = false) {
@@ -1413,31 +1145,157 @@
       renderTourStep();
       document.getElementById('tourOverlay').classList.remove('hidden');
     }
-
     function renderTourStep() {
       const step = TOUR_STEPS[tourStepIndex];
       document.getElementById('tourStepLabel').textContent = `Quick Guide • ${tourStepIndex + 1} of ${TOUR_STEPS.length}`;
       document.getElementById('tourTitle').textContent = step.title;
       document.getElementById('tourDesc').textContent = step.desc;
       document.getElementById('tourNextBtn').textContent = tourStepIndex === TOUR_STEPS.length - 1 ? 'Get Started' : 'Next';
-      document.querySelectorAll('#tourDots .tour-dot').forEach((dot, idx) => {
-        dot.classList.toggle('active', idx <= tourStepIndex);
-      });
+      document.querySelectorAll('#tourDots .tour-dot').forEach((dot, idx) => dot.classList.toggle('active', idx <= tourStepIndex));
     }
-
     function nextTourStep() {
-      if (tourStepIndex < TOUR_STEPS.length - 1) {
-        tourStepIndex++;
-        renderTourStep();
-      } else {
-        closeTour();
-      }
+      if (tourStepIndex < TOUR_STEPS.length - 1) { tourStepIndex++; renderTourStep(); }
+      else closeTour();
     }
-
     function closeTour() {
       document.getElementById('tourOverlay').classList.add('hidden');
       state.tourCompleted = true;
       saveState();
+    }
+
+    function getPlan() {
+      return state.planTier || 'free';
+    }
+    function isPro() {
+      const p = getPlan();
+      return p === 'pro' || p === 'pro_plus';
+    }
+    function isProPlus() {
+      return getPlan() === 'pro_plus';
+    }
+
+    function applyThemeAndTierClasses() {
+      document.body.classList.toggle('dark-theme', !!state.darkMode);
+      document.body.classList.remove('tier-free', 'tier-pro', 'tier-pro_plus');
+      document.body.classList.add('tier-' + getPlan());
+
+      const tBtn = document.getElementById('themeToggleBtn');
+      const pBtn = document.getElementById('profileThemeBtn');
+      if (tBtn) tBtn.textContent = state.darkMode ? 'Light' : 'Dark';
+      if (pBtn) pBtn.textContent = state.darkMode ? 'Switch to Light Mode' : 'Enable Dark Mode';
+    }
+
+    function toggleDarkTheme() {
+      state.darkMode = !state.darkMode;
+      applyThemeAndTierClasses();
+      saveState();
+    }
+
+    // --- SUBSCRIPTION CHECKOUT & CLOUD PLAN FETCH ---
+    function openSubscribeModal() {
+      document.getElementById('subPlanStep').classList.remove('hidden');
+      document.getElementById('subCheckoutStep').classList.add('hidden');
+      document.getElementById('subModalTitle').textContent = 'Upgrade Your Vault';
+
+      const pendingBox = document.getElementById('subPendingNotice');
+      if (state.subStatus === 'pending') {
+        pendingBox.classList.remove('hidden');
+        pendingBox.innerHTML = `<strong>Verification in Progress:</strong> Your subscription request is under review. Your account will automatically upgrade within <strong>24 hours</strong> once verified.`;
+      } else {
+        pendingBox.classList.add('hidden');
+      }
+      openModal('subscribeModal');
+    }
+
+    function selectPlanForCheckout(plan, price) {
+      selectedCheckoutPlan = plan;
+      selectedCheckoutPrice = price;
+      document.getElementById('subPlanStep').classList.add('hidden');
+      document.getElementById('subCheckoutStep').classList.remove('hidden');
+      document.getElementById('subModalTitle').textContent = 'Complete Payment';
+      document.getElementById('checkoutPlanLabel').textContent = `${plan === 'pro_plus' ? 'HisabVault Pro+' : 'HisabVault Pro'} (Rs. ${price})`;
+      setCheckoutMethod('Online Wallet');
+    }
+
+    function backToPlanSelection() {
+      document.getElementById('subCheckoutStep').classList.add('hidden');
+      document.getElementById('subPlanStep').classList.remove('hidden');
+      document.getElementById('subModalTitle').textContent = 'Upgrade Your Vault';
+    }
+
+    function setCheckoutMethod(method) {
+      document.getElementById('checkoutMethodInput').value = method;
+      document.getElementById('payMethodWallet').classList.toggle('active', method === 'Online Wallet');
+      document.getElementById('payMethodCard').classList.toggle('active', method === 'Credit / Debit Card');
+
+      const box = document.getElementById('paymentAccountDisplay');
+      if (method === 'Online Wallet') {
+        box.innerHTML = `
+          <div style="font-size:11px; color:var(--muted); text-transform:uppercase; font-weight:700;">Transfer Rs. ${selectedCheckoutPrice} to Wallet</div>
+          <div style="font-weight:800; font-size:14.5px; margin-top:3px;">${YOUR_PAYMENT_ACCOUNTS.walletProvider}</div>
+          <div>Account Title: <strong>${YOUR_PAYMENT_ACCOUNTS.walletTitle}</strong></div>
+          <div>Account Number: <strong>${YOUR_PAYMENT_ACCOUNTS.walletNumber}</strong></div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div style="font-size:11px; color:var(--muted); text-transform:uppercase; font-weight:700;">Card / IBAN Bank Transfer (Rs. ${selectedCheckoutPrice})</div>
+          <div style="font-weight:800; font-size:14.5px; margin-top:3px;">${YOUR_PAYMENT_ACCOUNTS.bankName}</div>
+          <div>Account Title: <strong>${YOUR_PAYMENT_ACCOUNTS.walletTitle}</strong></div>
+          <div style="word-break:break-all;">IBAN: <strong>${YOUR_PAYMENT_ACCOUNTS.bankIban}</strong></div>
+        `;
+      }
+    }
+
+    async function submitSubscriptionPayment() {
+      const tid = document.getElementById('checkoutTidInput').value.trim();
+      const senderInfo = document.getElementById('checkoutSenderInput').value.trim();
+      const method = document.getElementById('checkoutMethodInput').value;
+
+      if (!tid || !senderInfo) return alert('Please enter your Transaction ID (TID) and Account Name/Number.');
+
+      const btn = document.getElementById('submitSubBtn');
+      btn.textContent = 'Submitting...';
+      btn.disabled = true;
+
+      const reqPayload = {
+        requestedPlan: selectedCheckoutPlan,
+        amount: selectedCheckoutPrice,
+        method,
+        tid,
+        senderInfo,
+        submittedAt: new Date().toISOString()
+      };
+
+      try {
+        const res = await fetch(`${VAULT_SYNC_URL}?username=eq.${encodeURIComponent(state.profile.username.toLowerCase())}`, {
+          method: 'PATCH',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': TELEMETRY_KEY,
+            'Authorization': 'Bearer ' + TELEMETRY_KEY,
+            'Prefer': 'return=minimal'
+          },
+          body: JSON.stringify({
+            sub_status: 'pending',
+            sub_request: reqPayload
+          })
+        });
+
+        if (res.ok) {
+          state.subStatus = 'pending';
+          saveState();
+          trackEvent('subscription_request', `Requested ${selectedCheckoutPlan.toUpperCase()} (Rs. ${selectedCheckoutPrice}) • TID: ${tid}`);
+          closeModal('subscribeModal');
+          alert('Thank you! Your payment details have been submitted. Your account will be upgraded within 24 hours.');
+        } else {
+          alert('Could not submit request. Please check your internet connection.');
+        }
+      } catch (e) {
+        alert('Offline: Please connect to internet to complete subscription.');
+      } finally {
+        btn.textContent = 'Complete Subscription';
+        btn.disabled = false;
+      }
     }
 
     function getDeviceId() {
@@ -1450,7 +1308,6 @@
     }
 
     function trackEvent(eventType, detail = '', extra = {}) {
-      if (!TELEMETRY_URL.startsWith('http')) return;
       fetch(TELEMETRY_URL, {
         method: 'POST',
         headers: {
@@ -1477,13 +1334,6 @@
       return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
     }
 
-    function setSyncStatusText(text, isError = false) {
-      const el = document.getElementById('cloudSyncStatus');
-      if (!el) return;
-      el.textContent = text;
-      el.style.color = isError ? 'var(--danger)' : 'var(--sage)';
-    }
-
     async function syncVaultToCloud() {
       if (!state.profile) return;
       if (!state.profile.username) {
@@ -1494,7 +1344,25 @@
       }
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 
+      const uname = state.profile.username.toLowerCase();
       try {
+        // 1. Check live plan_tier & sub_status approved from Dev Console
+        const planRes = await fetch(`${VAULT_SYNC_URL}?username=eq.${encodeURIComponent(uname)}&select=plan_tier,sub_status`, {
+          headers: { 'apikey': TELEMETRY_KEY, 'Authorization': 'Bearer ' + TELEMETRY_KEY }
+        });
+        if (planRes.ok) {
+          const rows = await planRes.json();
+          if (rows && rows.length > 0) {
+            const prevPlan = state.planTier || 'free';
+            state.planTier = rows[0].plan_tier || 'free';
+            state.subStatus = rows[0].sub_status || 'none';
+            if (prevPlan !== state.planTier && state.planTier !== 'free') {
+              sendSystemNotification('HisabVault Upgraded!', `Your account is now active on ${state.planTier === 'pro_plus' ? 'PRO+' : 'PRO'}!`);
+            }
+          }
+        }
+
+        // 2. Sync vault_data without overwriting plan_tier
         const cleanVault = { ...state, profile: { ...state.profile, avatar: '' } };
         const res = await fetch(VAULT_SYNC_URL + '?on_conflict=username', {
           method: 'POST',
@@ -1505,7 +1373,7 @@
             'Prefer': 'resolution=merge-duplicates,return=minimal'
           },
           body: JSON.stringify({
-            username: state.profile.username.toLowerCase(),
+            username: uname,
             pass_hash: state.passHash,
             vault_data: cleanVault,
             updated_at: new Date().toISOString()
@@ -1513,21 +1381,18 @@
           keepalive: true
         });
         if (res.ok) {
-          const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-          setSyncStatusText(`Automatic Cloud Sync: Up to date (${timeStr})`);
-        } else {
-          const errText = await res.text().catch(() => '');
-          setSyncStatusText(`Cloud Sync Error (${res.status}): ${errText.slice(0, 60)}`, true);
+          const el = document.getElementById('cloudSyncStatus');
+          if (el) {
+            const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            el.textContent = `Automatic Cloud Sync: Up to date (${timeStr})`;
+            el.style.color = 'var(--sage)';
+          }
+          renderAll();
         }
-      } catch (e) {
-        setSyncStatusText('Offline Mode: Will auto-sync when internet reconnects', true);
-      }
+      } catch (e) {}
     }
 
-    window.addEventListener('online', () => {
-      syncVaultToCloud();
-    });
-
+    window.addEventListener('online', () => syncVaultToCloud());
     window.addEventListener('appinstalled', () => trackEvent('pwa_install', 'Installed on Home Screen'));
 
     const STORAGE_KEY = 'hisabvault_pro_v110';
@@ -1538,12 +1403,7 @@
       { ref: "Surah Ash-Sharh 94:6", ar: "إِنَّ مَعَ الْعُسْرِ يُسْرًا", en: "Indeed, with hardship comes ease." },
       { ref: "Surah At-Talaq 65:3", ar: "وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ", en: "And whoever relies upon Allah – then He is sufficient for him." },
       { ref: "Surah Ibrahim 14:7", ar: "لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ", en: "If you are grateful, I will surely increase you [in favor]." },
-      { ref: "Surah Al-Baqarah 2:152", ar: "فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ", en: "So remember Me; I will remember you. And be grateful to Me and do not deny Me." },
-      { ref: "Surah Al-Isra 17:29", ar: "وَلَا تَجْعَلْ يَدَكَ مَغْلُولَةً إِلَىٰ عُنُقِكَ وَلَا تَبْسُطْهَا كُلَّ الْبَسْطِ", en: "And do not make your hand chained to your neck or extend it completely and thereby become blamed and insolvent." },
-      { ref: "Surah Al-Furqan 25:67", ar: "وَالَّذِينَ إِذَا أَنفَقُوا لَمْ يُسْرِفُوا وَلَمْ يَقْتُرُوا وَكَانَ بَيْنَ ذَٰلِكَ قَوَامًا", en: "And those who, when they spend, do so not excessively or sparingly but are ever, between that, justly balanced." },
-      { ref: "Surah Al-Imran 3:139", ar: "وَلَا تَهِنُوا وَلَا تَحْزَنُوا وَأَنتُمُ الْأَعْلَوْنَ إِن كُنتُم مُّؤْمِنِينَ", en: "So do not weaken and do not grieve, and you will be superior if you are [true] believers." },
-      { ref: "Surah Al-Baqarah 2:261", ar: "مَّثَلُ الَّذِينَ يُنفِقُونَ أَمْوَالَهُمْ فِي سَبِيلِ اللَّهِ كَمَثَلِ حَبَّةٍ أَنبَتَتْ سَبْعَ سَنَابِلَ", en: "The example of those who spend their wealth in the way of Allah is like a seed which grows seven spikes." },
-      { ref: "Surah Ar-Ra'd 13:28", ar: "أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ", en: "Unquestionably, by the remembrance of Allah hearts are assured." }
+      { ref: "Surah Al-Furqan 25:67", ar: "وَالَّذِينَ إِذَا أَنفَقُوا لَمْ يُسْرِفُوا وَلَمْ يَقْتُرُوا وَكَانَ بَيْنَ ذَٰلِكَ قَوَامًا", en: "And those who, when they spend, do so not excessively or sparingly but are ever, between that, justly balanced." }
     ];
 
     let state = {
@@ -1551,6 +1411,9 @@
       pin: null,
       passHash: null,
       biometricCredId: null,
+      planTier: 'free',
+      subStatus: 'none',
+      darkMode: false,
       tourCompleted: false,
       currency: 'Rs. ',
       activeMonth: '',
@@ -1582,38 +1445,20 @@
       if (!Array.isArray(state.groupSplits)) state.groupSplits = [];
 
       const curMonth = getCurrentMonthKey();
-
       state.pockets.forEach(p => {
-        if (typeof p.online === 'number' && typeof p.bank !== 'number') {
-          p.bank = p.online;
-          delete p.online;
-        }
-        if (typeof p.cash !== 'number' || typeof p.bank !== 'number') {
-          const oldBal = Number(p.balance || 0);
-          p.cash = oldBal;
-          p.bank = 0;
-        }
+        if (typeof p.online === 'number' && typeof p.bank !== 'number') { p.bank = p.online; delete p.online; }
+        if (typeof p.cash !== 'number' || typeof p.bank !== 'number') { p.cash = Number(p.balance || 0); p.bank = 0; }
         if (typeof p.monthlyLimit !== 'number') p.monthlyLimit = 0;
         if (typeof p.carryover !== 'number') p.carryover = 0;
         p.balance = Number(p.cash || 0) + Number(p.bank || 0);
       });
+      state.transactions.forEach(t => { if (t.mode === 'online') t.mode = 'bank'; });
+      state.ious.forEach(i => { if (i.mode === 'online') i.mode = 'bank'; });
+      state.groupSplits.forEach(s => { if (s.mode === 'online') s.mode = 'bank'; });
 
-      state.transactions.forEach(t => {
-        if (t.mode === 'online') t.mode = 'bank';
-      });
-      state.ious.forEach(i => {
-        if (i.mode === 'online') i.mode = 'bank';
-      });
-      state.groupSplits.forEach(s => {
-        if (s.mode === 'online') s.mode = 'bank';
-      });
-
-      if (!state.activeMonth) {
-        state.activeMonth = curMonth;
-      } else if (state.activeMonth !== curMonth) {
-        state.pockets.forEach(p => {
-          p.carryover = Number(p.cash || 0) + Number(p.bank || 0);
-        });
+      if (!state.activeMonth) state.activeMonth = curMonth;
+      else if (state.activeMonth !== curMonth) {
+        state.pockets.forEach(p => { p.carryover = Number(p.cash || 0) + Number(p.bank || 0); });
         state.activeMonth = curMonth;
       }
     }
@@ -1621,21 +1466,15 @@
     function getPocketMonthlySpent(pocketId) {
       const curMonth = getCurrentMonthKey();
       return state.transactions
-        .filter(t => t.pocketId === pocketId && t.type === 'expense' && !t.isInternalMove && (t.monthKey === curMonth || (!t.monthKey && isTxInCurrentMonth(t.date))))
+        .filter(t => t.pocketId === pocketId && t.type === 'expense' && !t.isInternalMove && (t.monthKey === curMonth || !t.monthKey))
         .reduce((sum, t) => sum + Number(t.amount || 0), 0);
     }
 
     function getOverallMonthlySpent() {
       const curMonth = getCurrentMonthKey();
       return state.transactions
-        .filter(t => t.type === 'expense' && !t.isInternalMove && (t.monthKey === curMonth || (!t.monthKey && isTxInCurrentMonth(t.date))))
+        .filter(t => t.type === 'expense' && !t.isInternalMove && (t.monthKey === curMonth || !t.monthKey))
         .reduce((sum, t) => sum + Number(t.amount || 0), 0);
-    }
-
-    function isTxInCurrentMonth(dateStr) {
-      if (!dateStr) return true;
-      const curMonthShort = new Date().toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
-      return dateStr.includes(curMonthShort);
     }
 
     function getTodaysVerse() {
@@ -1651,6 +1490,26 @@
       document.getElementById('ayahEnglish').textContent = `"${v.en}"`;
     }
 
+    // Mobile-compatible ServiceWorker notification trigger
+    async function sendSystemNotification(title, body) {
+      if (!('Notification' in window) || Notification.permission !== 'granted') return;
+      try {
+        if ('serviceWorker' in navigator) {
+          const reg = await navigator.serviceWorker.ready;
+          if (reg && reg.showNotification) {
+            await reg.showNotification(title, {
+              body,
+              icon: './icon-192.png',
+              badge: './icon-192.png',
+              vibrate: [200, 100, 200]
+            });
+            return;
+          }
+        }
+        new Notification(title, { body, icon: './icon-192.png' });
+      } catch (e) {}
+    }
+
     function runSmartNotifications() {
       if (!('Notification' in window) || Notification.permission !== 'granted') return;
       const now = new Date();
@@ -1659,36 +1518,27 @@
 
       if (hour >= 6 && state.lastAyahDate !== todayKey) {
         const v = getTodaysVerse();
-        new Notification(`Daily Quran Reflection (${v.ref})`, {
-          body: `${v.ar}\n"${v.en}"`,
-          icon: './icon-192.png'
-        });
+        sendSystemNotification(`Daily Quran Reflection (${v.ref})`, `${v.ar}\n"${v.en}"`);
         state.lastAyahDate = todayKey;
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       }
 
       if (hour >= 21 && state.lastEveningNotifDate !== todayKey) {
-        new Notification('HisabVault Evening Check-In', {
-          body: 'Did you log today’s expenses? Tap to keep your pockets accurate.',
-          icon: './icon-192.png'
-        });
+        sendSystemNotification('HisabVault Evening Check-In', 'Did you log today’s expenses? Tap to keep your pockets accurate.');
         state.lastEveningNotifDate = todayKey;
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       }
     }
 
     function enableNotificationsAndTest() {
-      if (!('Notification' in window)) return alert('Notifications are not supported on this device.');
+      if (!('Notification' in window)) return alert('Notifications are not supported on this browser.');
       Notification.requestPermission().then(perm => {
         if (perm === 'granted') {
           const v = getTodaysVerse();
-          new Notification(`6:00 AM Quran Verse (${v.ref})`, {
-            body: `${v.ar}\n"${v.en}"`,
-            icon: './icon-192.png'
-          });
-          alert('Daily 6:00 AM Quranic Verse & Smart Alerts enabled.');
+          sendSystemNotification(`HisabVault Alerts Active (${v.ref})`, `"${v.en}"`);
+          alert('Mobile notifications enabled & test alert sent!');
         } else {
-          alert('Please allow notifications in your phone settings.');
+          alert('Please allow notifications for HisabVault in your phone Settings → Apps → Chrome/HisabVault.');
         }
       });
     }
@@ -1704,24 +1554,14 @@
         } else if (manual) {
           alert(`You are on the latest version (v${APP_VERSION}).`);
         }
-      } catch (e) {
-        if (manual) alert('Connect to internet to check updates.');
-      }
+      } catch (e) {}
     }
 
     async function applyAppUpdate() {
-      const btn = document.querySelector('.update-btn');
-      if (btn) { btn.textContent = 'Updating...'; btn.disabled = true; }
-      try {
-        if ('caches' in window) {
-          const keys = await caches.keys();
-          await Promise.all(keys.map(k => caches.delete(k)));
-        }
-        if ('serviceWorker' in navigator) {
-          const regs = await navigator.serviceWorker.getRegistrations();
-          await Promise.all(regs.map(r => r.update()));
-        }
-      } catch (e) {}
+      if ('caches' in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map(k => caches.delete(k)));
+      }
       window.location.href = window.location.pathname + '?v=' + Date.now();
     }
 
@@ -1748,24 +1588,20 @@
 
     function loadState() {
       const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        try { state = JSON.parse(saved); } catch (e) {}
-      }
+      if (saved) { try { state = JSON.parse(saved); } catch (e) {} }
       normalizeStateAndMonth();
+      applyThemeAndTierClasses();
       document.getElementById('currentVersionLabel').textContent = `v${APP_VERSION}`;
       renderDailyAyah();
       initAuthScreen();
       checkForUpdates(false);
       trackEvent('app_open', 'Session Started');
-
-      // Automatically sync existing account on startup
-      if (state.profile) {
-        syncVaultToCloud();
-      }
+      if (state.profile) syncVaultToCloud();
     }
 
     function saveState() {
       normalizeStateAndMonth();
+      applyThemeAndTierClasses();
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       renderAll();
       syncVaultToCloud();
@@ -1795,14 +1631,10 @@
         const img = new Image();
         img.onload = () => {
           const canvas = document.createElement('canvas');
-          const size = 160;
-          canvas.width = size;
-          canvas.height = size;
+          canvas.width = 160; canvas.height = 160;
           const ctx = canvas.getContext('2d');
           const minSide = Math.min(img.width, img.height);
-          const sx = (img.width - minSide) / 2;
-          const sy = (img.height - minSide) / 2;
-          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+          ctx.drawImage(img, (img.width - minSide) / 2, (img.height - minSide) / 2, minSide, minSide, 0, 0, 160, 160);
           state.profile.avatar = canvas.toDataURL('image/jpeg', 0.8);
           saveState();
         };
@@ -1811,10 +1643,7 @@
       reader.readAsDataURL(file);
     }
 
-    function bufToBase64(buf) {
-      return btoa(String.fromCharCode(...new Uint8Array(buf)));
-    }
-
+    function bufToBase64(buf) { return btoa(String.fromCharCode(...new Uint8Array(buf))); }
     function base64ToBuf(b64) {
       const bin = atob(b64);
       const arr = new Uint8Array(bin.length);
@@ -1823,76 +1652,40 @@
     }
 
     async function setupBiometricUnlock() {
-      if (!window.PublicKeyCredential || !navigator.credentials) {
-        return alert('Biometric sensor API is not available in this browser. Use your 4-digit PIN.');
-      }
+      if (!isPro()) return openSubscribeModal();
+      if (!window.PublicKeyCredential || !navigator.credentials) return alert('Biometrics unavailable in this browser.');
       try {
-        const challenge = new Uint8Array(32);
-        crypto.getRandomValues(challenge);
-        const userId = new TextEncoder().encode(state.profile?.username || 'hisabvault_user');
-
+        const challenge = new Uint8Array(32); crypto.getRandomValues(challenge);
         const cred = await navigator.credentials.create({
           publicKey: {
             challenge,
             rp: { name: 'HisabVault' },
-            user: {
-              id: userId,
-              name: state.profile?.username || 'user',
-              displayName: state.profile?.name || 'HisabVault User'
-            },
+            user: { id: new TextEncoder().encode(state.profile?.username || 'user'), name: state.profile?.username || 'user', displayName: state.profile?.name || 'User' },
             pubKeyCredParams: [{ alg: -7, type: 'public-key' }, { alg: -257, type: 'public-key' }],
-            authenticatorSelection: {
-              authenticatorAttachment: 'platform',
-              userVerification: 'required'
-            },
+            authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required' },
             timeout: 60000
           }
         });
-
-        if (cred) {
-          state.biometricCredId = bufToBase64(cred.rawId);
-          saveState();
-          alert('Fingerprint / Face Unlock registered successfully.');
-        }
-      } catch (err) {
-        alert('Biometric setup cancelled or unavailable.');
-      }
+        if (cred) { state.biometricCredId = bufToBase64(cred.rawId); saveState(); alert('Fingerprint / Face Unlock enabled.'); }
+      } catch (err) { alert('Biometric setup cancelled.'); }
     }
 
     async function unlockWithBiometric(autoTriggered = false) {
       if (!state.biometricCredId) {
-        if (!autoTriggered) {
-          alert('First unlock with your PIN, go to Profile → Vault Controls, and tap "Enable Fingerprint / Face Unlock".');
-        }
+        if (!autoTriggered) alert('Enable Fingerprint / Face Unlock from Profile first.');
         return;
       }
-      if (!window.PublicKeyCredential || !navigator.credentials) return;
       try {
-        const challenge = new Uint8Array(32);
-        crypto.getRandomValues(challenge);
+        const challenge = new Uint8Array(32); crypto.getRandomValues(challenge);
         const assertion = await navigator.credentials.get({
-          publicKey: {
-            challenge,
-            allowCredentials: [{
-              id: base64ToBuf(state.biometricCredId),
-              type: 'public-key'
-            }],
-            userVerification: 'required',
-            timeout: 60000
-          }
+          publicKey: { challenge, allowCredentials: [{ id: base64ToBuf(state.biometricCredId), type: 'public-key' }], userVerification: 'required', timeout: 60000 }
         });
         if (assertion) unlockApp();
-      } catch (err) {
-        if (!autoTriggered) {
-          document.getElementById('pinError').textContent = 'Biometric cancelled. Enter your 4-digit PIN.';
-        }
-      }
+      } catch (err) {}
     }
 
     function hideAllAuthBoxes() {
-      ['registerBox', 'cloudLoginBox', 'unlockBox', 'restoreBox'].forEach(id => {
-        document.getElementById(id).classList.add('hidden');
-      });
+      ['registerBox', 'cloudLoginBox', 'unlockBox'].forEach(id => document.getElementById(id).classList.add('hidden'));
     }
 
     function initAuthScreen(skipAutoBio = false) {
@@ -1904,14 +1697,8 @@
         document.getElementById('unlockUserName').textContent = state.profile.name;
         document.getElementById('unlockUserHandle').textContent = '@' + state.profile.username;
         document.getElementById('unlockBox').classList.remove('hidden');
-        const bioLabel = document.getElementById('bioBtnLabel');
-        bioLabel.textContent = state.biometricCredId
-          ? 'Unlock with Fingerprint / Face ID'
-          : 'Biometrics (Enable in Profile)';
-
-        if (state.biometricCredId && !skipAutoBio) {
-          setTimeout(() => unlockWithBiometric(true), 250);
-        }
+        document.getElementById('bioBtnLabel').textContent = state.biometricCredId ? 'Unlock with Fingerprint / Face ID' : 'Biometrics (Enable in Profile)';
+        if (state.biometricCredId && !skipAutoBio) setTimeout(() => unlockWithBiometric(true), 250);
       }
     }
 
@@ -1919,11 +1706,6 @@
       hideAllAuthBoxes();
       document.getElementById('cloudLoginError').textContent = '';
       document.getElementById('cloudLoginBox').classList.remove('hidden');
-    }
-
-    function showRestoreBox() {
-      hideAllAuthBoxes();
-      document.getElementById('restoreBox').classList.remove('hidden');
     }
 
     async function registerAccount() {
@@ -1935,13 +1717,12 @@
       const err = document.getElementById('regError');
       err.textContent = '';
 
-      if (!name || !username) { err.textContent = 'Please enter your Name and Username.'; return; }
-      if (!password || password.length < 4) { err.textContent = 'Account Password must be at least 4 characters.'; return; }
-      if (!/^\d{4}$/.test(pin)) { err.textContent = 'Quick PIN must be exactly 4 digits.'; return; }
+      if (!name || !username) { err.textContent = 'Enter Name and Username.'; return; }
+      if (!password || password.length < 4) { err.textContent = 'Password must be at least 4 characters.'; return; }
+      if (!/^\d{4}$/.test(pin)) { err.textContent = 'Quick PIN must be 4 digits.'; return; }
 
       const btn = document.getElementById('regSubmitBtn');
-      btn.textContent = 'Creating Account...';
-      btn.disabled = true;
+      btn.textContent = 'Creating Account...'; btn.disabled = true;
 
       try {
         const checkRes = await fetch(`${VAULT_SYNC_URL}?username=eq.${encodeURIComponent(username)}&select=username`, {
@@ -1950,29 +1731,19 @@
         if (checkRes.ok) {
           const existing = await checkRes.json();
           if (existing.length > 0) {
-            err.textContent = 'This username is already taken. Choose another or Sign In.';
-            btn.textContent = 'Create Account & Continue';
-            btn.disabled = false;
-            return;
+            err.textContent = 'Username already taken. Sign In or pick another.';
+            btn.textContent = 'Create Account & Continue'; btn.disabled = false; return;
           }
         }
       } catch (e) {}
 
       state.passHash = await hashPassword(password);
-      state.profile = {
-        name,
-        username,
-        contact: contact || 'Cloud Account',
-        avatar: '',
-        createdAt: new Date().toISOString()
-      };
+      state.profile = { name, username, contact: contact || 'Cloud Account', avatar: '', createdAt: new Date().toISOString() };
       state.pin = pin;
       state.activeMonth = getCurrentMonthKey();
       saveState();
       trackEvent('account_created', 'New Vault Created', { full_name: name, username, contact });
-
-      btn.textContent = 'Create Account & Continue';
-      btn.disabled = false;
+      btn.textContent = 'Create Account & Continue'; btn.disabled = false;
       unlockApp();
     }
 
@@ -1981,65 +1752,47 @@
       const password = document.getElementById('loginPassInput').value;
       const err = document.getElementById('cloudLoginError');
       err.textContent = '';
-
-      if (!username || !password) {
-        err.textContent = 'Enter both Username and Account Password.';
-        return;
-      }
+      if (!username || !password) { err.textContent = 'Enter Username and Password.'; return; }
 
       const btn = document.getElementById('cloudLoginBtn');
-      btn.textContent = 'Signing In...';
-      btn.disabled = true;
+      btn.textContent = 'Signing In...'; btn.disabled = true;
 
       try {
         const enteredHash = await hashPassword(password);
-        const res = await fetch(`${VAULT_SYNC_URL}?username=eq.${encodeURIComponent(username)}&select=pass_hash,vault_data`, {
+        const res = await fetch(`${VAULT_SYNC_URL}?username=eq.${encodeURIComponent(username)}&select=pass_hash,plan_tier,sub_status,vault_data`, {
           headers: { 'apikey': TELEMETRY_KEY, 'Authorization': 'Bearer ' + TELEMETRY_KEY }
         });
-        if (!res.ok) throw new Error('Network error');
         const rows = await res.json();
-
-        if (!rows || rows.length === 0) {
-          err.textContent = 'Account not found. Check username or create a new account.';
-        } else if (rows[0].pass_hash !== enteredHash) {
-          err.textContent = 'Incorrect password.';
-        } else {
+        if (!rows || rows.length === 0) err.textContent = 'Account not found.';
+        else if (rows[0].pass_hash !== enteredHash) err.textContent = 'Incorrect password.';
+        else {
           state = rows[0].vault_data;
           state.passHash = enteredHash;
+          state.planTier = rows[0].plan_tier || 'free';
+          state.subStatus = rows[0].sub_status || 'none';
           saveState();
-          trackEvent('app_open', 'Signed In via Username/Password');
           unlockApp();
         }
-      } catch (e) {
-        err.textContent = 'Unable to connect to cloud server. Check internet connection.';
-      } finally {
-        btn.textContent = 'Sign In & Sync Vault';
-        btn.disabled = false;
-      }
+      } catch (e) { err.textContent = 'Connection error.'; }
+      finally { btn.textContent = 'Sign In & Sync Vault'; btn.disabled = false; }
     }
 
     function handlePinInput(el) {
       document.getElementById('pinError').textContent = '';
       if (el.value.length === 4) {
-        if (el.value === state.pin) {
-          unlockApp();
-        } else {
-          document.getElementById('pinError').textContent = 'Incorrect PIN. Please try again.';
-          el.value = '';
-        }
+        if (el.value === state.pin) unlockApp();
+        else { document.getElementById('pinError').textContent = 'Incorrect PIN.'; el.value = ''; }
       }
     }
 
     function unlockWithPin() {
-      const val = document.getElementById('pinField').value.trim();
-      if (val === state.pin) unlockApp();
-      else document.getElementById('pinError').textContent = 'Incorrect PIN. Please try again.';
+      if (document.getElementById('pinField').value.trim() === state.pin) unlockApp();
+      else document.getElementById('pinError').textContent = 'Incorrect PIN.';
     }
 
     function unlockApp() {
       isUnlocked = true;
       document.getElementById('pinField').value = '';
-      document.getElementById('pinError').textContent = '';
       document.getElementById('authScreen').classList.add('hidden');
       document.getElementById('appShell').classList.remove('hidden');
       document.getElementById('currencySelect').value = state.currency || 'Rs. ';
@@ -2063,71 +1816,38 @@
       initAuthScreen(fromBackground);
     }
 
-    function restoreFromCode() {
-      const raw = document.getElementById('restoreCodeInput').value.trim();
-      if (!raw.startsWith('HV-BACKUP-')) return alert('Invalid Recovery Code.');
-      try {
-        const b64 = raw.replace('HV-BACKUP-', '');
-        const jsonStr = decodeURIComponent(escape(atob(b64)));
-        const parsed = JSON.parse(jsonStr);
-        if (parsed && parsed.profile && Array.isArray(parsed.pockets)) {
-          state = parsed;
-          saveState();
-          alert(`Welcome back, ${state.profile.name}. Your vault has been restored.`);
-          unlockApp();
-        } else {
-          alert('Corrupted recovery code.');
-        }
-      } catch (e) {
-        alert('Could not decode recovery code.');
-      }
-    }
-
     function openEditProfileModal() {
       document.getElementById('editProfName').value = state.profile.name;
       document.getElementById('editProfContact').value = state.profile.contact || '';
       openModal('editProfileModal');
     }
-
     function saveProfileEdits() {
       const name = document.getElementById('editProfName').value.trim();
-      const contact = document.getElementById('editProfContact').value.trim();
       if (!name) return alert('Name is required.');
       state.profile.name = name;
-      state.profile.contact = contact;
-      saveState();
-      closeModal('editProfileModal');
+      state.profile.contact = document.getElementById('editProfContact').value.trim();
+      saveState(); closeModal('editProfileModal');
     }
 
     async function updatePinAndPassword() {
       const val = document.getElementById('newPinInput').value.trim();
       const newPass = document.getElementById('newAccountPassInput').value;
       if (val) {
-        if (!/^\d{4}$/.test(val)) return alert('Quick PIN must be 4 digits.');
+        if (!/^\d{4}$/.test(val)) return alert('PIN must be 4 digits.');
         state.pin = val;
       }
       if (newPass) {
-        if (newPass.length < 4) return alert('Password must be at least 4 characters.');
+        if (newPass.length < 4) return alert('Password min 4 chars.');
         state.passHash = await hashPassword(newPass);
       }
-      saveState();
-      document.getElementById('newPinInput').value = '';
-      document.getElementById('newAccountPassInput').value = '';
-      closeModal('changePinModal');
-      alert('Security credentials updated & synced.');
+      saveState(); closeModal('changePinModal'); alert('Credentials updated.');
     }
 
     function switchTab(tab, pushHist = true) {
       currentTab = tab;
-      ['home', 'ledger', 'splits', 'settings'].forEach(t => {
-        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
-      });
-      document.querySelectorAll('.nav-item').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === tab);
-      });
-      if (pushHist && tab !== 'home') {
-        history.pushState({ hvTab: tab }, '');
-      }
+      ['home', 'ledger', 'splits', 'settings'].forEach(t => document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab));
+      document.querySelectorAll('.nav-item').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tab));
+      if (pushHist && tab !== 'home') history.pushState({ hvTab: tab }, '');
       renderAll();
     }
 
@@ -2136,28 +1856,19 @@
       document.getElementById(id).classList.add('open');
       history.pushState({ hvModal: id }, '');
     }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
-    }
-
-    function fmt(num) {
-      return (state.currency || 'Rs. ') + Number(num || 0).toLocaleString('en-US', { maximumFractionDigits: 2 });
-    }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function fmt(num) { return (state.currency || 'Rs. ') + Number(num || 0).toLocaleString('en-US', { maximumFractionDigits: 2 }); }
 
     function populatePocketSelects() {
-      const optionsHtml = state.pockets.map(p =>
-        `<option value="${p.id}">${p.name} (Cash: ${fmt(p.cash)} | Bank: ${fmt(p.bank)})</option>`
-      ).join('');
+      const optionsHtml = state.pockets.map(p => `<option value="${p.id}">${p.name} (Cash: ${fmt(p.cash)} | Bank: ${fmt(p.bank)})</option>`).join('');
       ['directTxPocket', 'fromPocketSelect', 'toPocketSelect', 'convertPocketSelect', 'gsPocketSelect', 'iouPocketSelect', 'editTxPocketSelect'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.innerHTML = optionsHtml;
+        const el = document.getElementById(id); if (el) el.innerHTML = optionsHtml;
       });
       if (state.pockets.length > 1) document.getElementById('toPocketSelect').selectedIndex = 1;
       const filterEl = document.getElementById('ledgerFilter');
-      const prevFilter = filterEl.value;
+      const prev = filterEl.value;
       filterEl.innerHTML = `<option value="ALL">All Pockets</option>` + state.pockets.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
-      filterEl.value = prevFilter || 'ALL';
+      filterEl.value = prev || 'ALL';
     }
 
     function setDistMode(mode) {
@@ -2165,7 +1876,6 @@
       document.getElementById('distModeCash').classList.toggle('active', mode === 'cash');
       document.getElementById('distModeBank').classList.toggle('active', mode === 'bank');
     }
-
     function setDirectMode(mode) {
       document.getElementById('directModeInput').value = mode;
       document.getElementById('directModeCash').classList.toggle('active', mode === 'cash');
@@ -2177,9 +1887,7 @@
       setDistMode('cash');
       document.getElementById('distTotalInput').value = '';
       document.getElementById('distNoteInput').value = '';
-
-      const listEl = document.getElementById('distPocketsList');
-      listEl.innerHTML = state.pockets.map(p => `
+      document.getElementById('distPocketsList').innerHTML = state.pockets.map(p => `
         <div class="dist-row">
           <div class="dist-pocket-info">
             <div class="dist-pocket-name">${p.name}</div>
@@ -2188,7 +1896,6 @@
           <input type="number" inputmode="decimal" placeholder="0" class="dist-input" data-pocket-id="${p.id}" oninput="updateDistributeRemaining()" />
         </div>
       `).join('');
-
       updateDistributeRemaining();
       openModal('distributeModal');
     }
@@ -2196,63 +1903,35 @@
     function updateDistributeRemaining() {
       const total = parseFloat(document.getElementById('distTotalInput').value) || 0;
       let assigned = 0;
-      document.querySelectorAll('.dist-input').forEach(inp => {
-        assigned += parseFloat(inp.value) || 0;
-      });
+      document.querySelectorAll('.dist-input').forEach(inp => assigned += parseFloat(inp.value) || 0);
       const rem = total - assigned;
       const remEl = document.getElementById('distRemainingText');
       remEl.textContent = fmt(rem);
-      if (rem < 0) remEl.style.color = 'var(--danger)';
-      else if (rem === 0 && total > 0) remEl.style.color = 'var(--sage)';
-      else remEl.style.color = 'var(--primary)';
+      remEl.style.color = rem < 0 ? 'var(--danger)' : (rem === 0 && total > 0 ? 'var(--sage)' : 'var(--accent)');
     }
 
     function executeCustomDistribute() {
       const mode = document.getElementById('distModeInput').value;
       const total = parseFloat(document.getElementById('distTotalInput').value) || 0;
       const note = document.getElementById('distNoteInput').value.trim() || 'Distributed Deposit';
-
-      let assigned = 0;
-      const allocations = [];
+      let assigned = 0; const allocations = [];
       document.querySelectorAll('.dist-input').forEach(inp => {
         const val = parseFloat(inp.value) || 0;
-        if (val > 0) {
-          assigned += val;
-          allocations.push({ pocketId: inp.dataset.pocketId, amount: val });
-        }
+        if (val > 0) { assigned += val; allocations.push({ pocketId: inp.dataset.pocketId, amount: val }); }
       });
-
-      if (allocations.length === 0) return alert('Enter an amount for at least one pocket.');
-      if (total > 0 && assigned > total) {
-        return alert(`You assigned ${fmt(assigned)}, which is more than total ${fmt(total)}.`);
-      }
+      if (!allocations.length) return alert('Enter an amount for at least one pocket.');
+      if (total > 0 && assigned > total) return alert('Assigned total exceeds received amount.');
 
       const dateStr = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
       const monthKey = getCurrentMonthKey();
-
       allocations.forEach((item, idx) => {
-        const pocket = state.pockets.find(p => p.id === item.pocketId);
-        if (pocket) {
-          if (mode === 'bank') pocket.bank += item.amount;
-          else pocket.cash += item.amount;
-
-          state.transactions.unshift({
-            id: 'tx_' + Date.now() + '_' + idx,
-            type: 'income',
-            mode,
-            pocketId: pocket.id,
-            pocketName: pocket.name,
-            amount: item.amount,
-            note,
-            date: dateStr,
-            monthKey
-          });
+        const p = state.pockets.find(x => x.id === item.pocketId);
+        if (p) {
+          if (mode === 'bank') p.bank += item.amount; else p.cash += item.amount;
+          state.transactions.unshift({ id: 'tx_' + Date.now() + '_' + idx, type: 'income', mode, pocketId: p.id, pocketName: p.name, amount: item.amount, note, date: dateStr, monthKey });
         }
       });
-
-      saveState();
-      closeModal('distributeModal');
-      trackEvent('feature_used', 'Distributed Funds');
+      saveState(); closeModal('distributeModal');
     }
 
     function openDirectAddModal(type) {
@@ -2271,139 +1950,61 @@
       const pocketId = document.getElementById('directTxPocket').value;
       const amt = parseFloat(document.getElementById('directTxAmount').value);
       const note = document.getElementById('directTxNote').value.trim() || (type === 'income' ? 'Direct Deposit' : 'Expense');
-
-      if (!amt || amt <= 0) return alert('Please enter a valid amount.');
+      if (!amt || amt <= 0) return alert('Enter a valid amount.');
       const pocket = state.pockets.find(p => p.id === pocketId);
       if (!pocket) return;
 
-      if (type === 'income') {
-        if (mode === 'bank') pocket.bank += amt;
-        else pocket.cash += amt;
+      const dateStr = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+      const monthKey = getCurrentMonthKey();
 
-        state.transactions.unshift({
-          id: 'tx_' + Date.now(),
-          type: 'income',
-          mode,
-          pocketId: pocket.id,
-          pocketName: pocket.name,
-          amount: amt,
-          note,
-          date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
-          monthKey: getCurrentMonthKey()
-        });
-        saveState();
-        closeModal('directTxModal');
-        return;
+      if (type === 'income') {
+        if (mode === 'bank') pocket.bank += amt; else pocket.cash += amt;
+        state.transactions.unshift({ id: 'tx_' + Date.now(), type: 'income', mode, pocketId: pocket.id, pocketName: pocket.name, amount: amt, note, date: dateStr, monthKey });
+        saveState(); closeModal('directTxModal'); return;
       }
 
       const available = mode === 'bank' ? Number(pocket.bank || 0) : Number(pocket.cash || 0);
       const modeLabel = mode === 'bank' ? 'Bank' : 'Cash';
 
       if (available >= amt) {
-        if (mode === 'bank') pocket.bank -= amt;
-        else pocket.cash -= amt;
-
-        state.transactions.unshift({
-          id: 'tx_' + Date.now(),
-          type: 'expense',
-          mode,
-          pocketId: pocket.id,
-          pocketName: pocket.name,
-          amount: amt,
-          note,
-          date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
-          monthKey: getCurrentMonthKey()
-        });
-
-        saveState();
-        closeModal('directTxModal');
+        if (mode === 'bank') pocket.bank -= amt; else pocket.cash -= amt;
+        state.transactions.unshift({ id: 'tx_' + Date.now(), type: 'expense', mode, pocketId: pocket.id, pocketName: pocket.name, amount: amt, note, date: dateStr, monthKey });
+        saveState(); closeModal('directTxModal');
       } else {
-        const otherPockets = state.pockets.filter(p => p.id !== pocket.id);
-        if (otherPockets.length === 0) {
-          return alert(`Insufficient ${modeLabel} balance in ${pocket.name} (Available: ${fmt(available)}). Add funds or create another pocket first.`);
+        if (!isPro()) {
+          closeModal('directTxModal');
+          alert(`Insufficient ${modeLabel} balance in ${pocket.name}. Upgrade to Pro to auto-cover shortfalls from another pocket!`);
+          openSubscribeModal();
+          return;
         }
-
+        const otherPockets = state.pockets.filter(p => p.id !== pocket.id);
+        if (!otherPockets.length) return alert(`Insufficient ${modeLabel} balance in ${pocket.name}.`);
         const shortfall = amt - Math.max(0, available);
-        pendingShortfallExpense = {
-          primaryPocketId: pocket.id,
-          mode,
-          totalAmt: amt,
-          primaryUsed: Math.max(0, available),
-          shortfall,
-          note
-        };
-
-        document.getElementById('shortfallSummaryBox').innerHTML = `
-          <strong>Insufficient ${modeLabel} Balance in ${pocket.name}</strong><br/>
-          • Total Expense: <strong>${fmt(amt)}</strong><br/>
-          • Available in ${pocket.name}: <strong>${fmt(Math.max(0, available))}</strong><br/>
-          • Remaining Shortfall: <strong style="color:var(--danger);">${fmt(shortfall)}</strong><br/><br/>
-          Select another pocket below to cover the remaining <strong>${fmt(shortfall)}</strong> (${modeLabel}):
-        `;
-
-        document.getElementById('shortfallCoverPocket').innerHTML = otherPockets.map(p => {
-          const bal = mode === 'bank' ? p.bank : p.cash;
-          return `<option value="${p.id}">${p.name} (Available ${modeLabel}: ${fmt(bal)})</option>`;
-        }).join('');
-
-        closeModal('directTxModal');
-        openModal('shortfallModal');
+        pendingShortfallExpense = { primaryPocketId: pocket.id, mode, primaryUsed: Math.max(0, available), shortfall, note };
+        document.getElementById('shortfallSummaryBox').innerHTML = `<strong>Insufficient ${modeLabel} in ${pocket.name}</strong><br/>Shortfall: <strong>${fmt(shortfall)}</strong>. Choose another pocket to cover the rest:`;
+        document.getElementById('shortfallCoverPocket').innerHTML = otherPockets.map(p => `<option value="${p.id}">${p.name} (${fmt(mode === 'bank' ? p.bank : p.cash)})</option>`).join('');
+        closeModal('directTxModal'); openModal('shortfallModal');
       }
     }
 
     function confirmShortfallSplitPayment() {
       if (!pendingShortfallExpense) return;
       const { primaryPocketId, mode, primaryUsed, shortfall, note } = pendingShortfallExpense;
-      const coverPocketId = document.getElementById('shortfallCoverPocket').value;
+      const coverPocket = state.pockets.find(p => p.id === document.getElementById('shortfallCoverPocket').value);
       const primaryPocket = state.pockets.find(p => p.id === primaryPocketId);
-      const coverPocket = state.pockets.find(p => p.id === coverPocketId);
-      if (!primaryPocket || !coverPocket) return;
-
-      const modeLabel = mode === 'bank' ? 'Bank' : 'Cash';
-      const coverAvail = mode === 'bank' ? Number(coverPocket.bank || 0) : Number(coverPocket.cash || 0);
-
-      if (coverAvail < shortfall) {
-        return alert(`${coverPocket.name} only has ${fmt(coverAvail)} in ${modeLabel}, which is less than the remaining ${fmt(shortfall)}.`);
-      }
+      const coverAvail = mode === 'bank' ? coverPocket.bank : coverPocket.cash;
+      if (coverAvail < shortfall) return alert('Selected pocket does not have enough balance.');
 
       const dateStr = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
       const monthKey = getCurrentMonthKey();
 
       if (primaryUsed > 0) {
-        if (mode === 'bank') primaryPocket.bank -= primaryUsed;
-        else primaryPocket.cash -= primaryUsed;
-
-        state.transactions.unshift({
-          id: 'tx_' + Date.now() + '_p1',
-          type: 'expense',
-          mode,
-          pocketId: primaryPocket.id,
-          pocketName: primaryPocket.name,
-          amount: primaryUsed,
-          note: `${note} (Remaining ${fmt(shortfall)} covered from ${coverPocket.name})`,
-          date: dateStr,
-          monthKey
-        });
+        if (mode === 'bank') primaryPocket.bank -= primaryUsed; else primaryPocket.cash -= primaryUsed;
+        state.transactions.unshift({ id: 'tx_' + Date.now() + '_p1', type: 'expense', mode, pocketId: primaryPocket.id, pocketName: primaryPocket.name, amount: primaryUsed, note: `${note} (Split w/ ${coverPocket.name})`, date: dateStr, monthKey });
       }
-
-      if (mode === 'bank') coverPocket.bank -= shortfall;
-      else coverPocket.cash -= shortfall;
-
-      state.transactions.unshift({
-        id: 'tx_' + (Date.now() + 1) + '_p2',
-        type: 'expense',
-        mode,
-        pocketId: coverPocket.id,
-        pocketName: coverPocket.name,
-        amount: shortfall,
-        note: `${note} (Covered shortfall for ${primaryPocket.name})`,
-        date: dateStr,
-        monthKey
-      });
-
-      pendingShortfallExpense = null;
-      saveState();
-      closeModal('shortfallModal');
+      if (mode === 'bank') coverPocket.bank -= shortfall; else coverPocket.cash -= shortfall;
+      state.transactions.unshift({ id: 'tx_' + (Date.now() + 1) + '_p2', type: 'expense', mode, pocketId: coverPocket.id, pocketName: coverPocket.name, amount: shortfall, note: `${note} (Shortfall for ${primaryPocket.name})`, date: dateStr, monthKey });
+      pendingShortfallExpense = null; saveState(); closeModal('shortfallModal');
     }
 
     function openEditTxModal(txId) {
@@ -2420,74 +2021,57 @@
     }
 
     function reverseTransactionBalance(tx) {
-      const oldPocket = state.pockets.find(p => p.id === tx.pocketId);
-      if (!oldPocket) return;
+      const p = state.pockets.find(x => x.id === tx.pocketId);
+      if (!p) return;
       const amt = Number(tx.amount || 0);
-      const isBank = tx.mode === 'bank';
-      if (tx.type === 'expense') {
-        if (isBank) oldPocket.bank += amt;
-        else oldPocket.cash += amt;
-      } else {
-        if (isBank) oldPocket.bank -= amt;
-        else oldPocket.cash -= amt;
-      }
+      if (tx.type === 'expense') { if (tx.mode === 'bank') p.bank += amt; else p.cash += amt; }
+      else { if (tx.mode === 'bank') p.bank -= amt; else p.cash -= amt; }
     }
 
     function saveEditedTransaction() {
-      const txId = document.getElementById('editTxId').value;
-      const tx = state.transactions.find(t => t.id === txId);
+      const tx = state.transactions.find(t => t.id === document.getElementById('editTxId').value);
       if (!tx) return;
-
       const newType = document.getElementById('editTxTypeSelect').value;
-      const newPocketId = document.getElementById('editTxPocketSelect').value;
+      const newPocket = state.pockets.find(p => p.id === document.getElementById('editTxPocketSelect').value);
       const newMode = document.getElementById('editTxModeSelect').value;
       const newAmt = parseFloat(document.getElementById('editTxAmountInput').value);
-      const newNote = document.getElementById('editTxNoteInput').value.trim() || (newType === 'income' ? 'Deposit' : 'Expense');
-
-      if (!newAmt || newAmt <= 0) return alert('Enter a valid amount.');
-      const newPocket = state.pockets.find(p => p.id === newPocketId);
-      if (!newPocket) return;
+      if (!newAmt || newAmt <= 0 || !newPocket) return alert('Enter valid details.');
 
       reverseTransactionBalance(tx);
+      if (newType === 'expense') { if (newMode === 'bank') newPocket.bank -= newAmt; else newPocket.cash -= newAmt; }
+      else { if (newMode === 'bank') newPocket.bank += newAmt; else newPocket.cash += newAmt; }
 
-      if (newType === 'expense') {
-        if (newMode === 'bank') newPocket.bank -= newAmt;
-        else newPocket.cash -= newAmt;
-      } else {
-        if (newMode === 'bank') newPocket.bank += newAmt;
-        else newPocket.cash += newAmt;
-      }
-
-      tx.type = newType;
-      tx.pocketId = newPocket.id;
-      tx.pocketName = newPocket.name;
-      tx.mode = newMode;
-      tx.amount = newAmt;
-      tx.note = newNote;
-
-      saveState();
-      closeModal('editTxModal');
+      tx.type = newType; tx.pocketId = newPocket.id; tx.pocketName = newPocket.name;
+      tx.mode = newMode; tx.amount = newAmt;
+      tx.note = document.getElementById('editTxNoteInput').value.trim() || 'Updated Entry';
+      saveState(); closeModal('editTxModal');
     }
 
     function deleteExistingTransaction() {
-      const txId = document.getElementById('editTxId').value;
-      const tx = state.transactions.find(t => t.id === txId);
-      if (!tx) return;
-      if (!confirm('Delete this transaction and restore the pocket balance?')) return;
-
+      const tx = state.transactions.find(t => t.id === document.getElementById('editTxId').value);
+      if (!tx || !confirm('Delete this transaction and reverse balance?')) return;
       reverseTransactionBalance(tx);
-      state.transactions = state.transactions.filter(t => t.id !== txId);
-      saveState();
-      closeModal('editTxModal');
+      state.transactions = state.transactions.filter(t => t.id !== tx.id);
+      saveState(); closeModal('editTxModal');
     }
 
+    // --- POCKET CREATION WITH TIER GATING (3 FREE / 6 PRO / UNLIMITED PRO+) ---
     function openNewPocketModal() {
+      const maxPockets = isProPlus() ? 999 : (isPro() ? 6 : 3);
+      if (state.pockets.length >= maxPockets) {
+        alert(isPro()
+          ? 'Pro plan allows up to 6 Pockets. Upgrade to Pro+ for Unlimited Pockets!'
+          : 'Free plan allows up to 3 Pockets. Upgrade to Pro (6 Pockets) or Pro+ (Unlimited)!');
+        openSubscribeModal();
+        return;
+      }
       document.getElementById('pocketModalTitle').textContent = 'Create New Pocket';
       document.getElementById('editPocketId').value = '';
       document.getElementById('pocketNameInput').value = '';
       document.getElementById('pocketCashInput').value = '0';
       document.getElementById('pocketBankInput').value = '0';
       document.getElementById('pocketLimitInput').value = '';
+      document.getElementById('pocketLimitFieldWrap').classList.toggle('hidden', !isPro());
       document.getElementById('pocketMonthStatsBox').classList.add('hidden');
       document.getElementById('deletePocketBtn').classList.add('hidden');
       openModal('pocketModal');
@@ -2502,17 +2086,12 @@
       document.getElementById('pocketCashInput').value = p.cash;
       document.getElementById('pocketBankInput').value = p.bank;
       document.getElementById('pocketLimitInput').value = p.monthlyLimit > 0 ? p.monthlyLimit : '';
+      document.getElementById('pocketLimitFieldWrap').classList.toggle('hidden', !isPro());
 
       const spent = getPocketMonthlySpent(p.id);
-      const remLimit = p.monthlyLimit > 0 ? (p.monthlyLimit - spent) : 0;
       const statsBox = document.getElementById('pocketMonthStatsBox');
       statsBox.classList.remove('hidden');
-      statsBox.innerHTML = `
-        <div><strong>${getMonthLabel()} Spent:</strong> ${fmt(spent)}</div>
-        ${p.monthlyLimit > 0 ? `<div><strong>Remaining Monthly Limit:</strong> ${remLimit >= 0 ? fmt(remLimit) + ' left of ' + fmt(p.monthlyLimit) : 'Exceeded by ' + fmt(Math.abs(remLimit))}</div>` : ''}
-        <div><strong>Previous Month Carryover:</strong> ${fmt(p.carryover || 0)}</div>
-      `;
-
+      statsBox.innerHTML = `<div><strong>${getMonthLabel()} Spent:</strong> ${fmt(spent)}</div>`;
       document.getElementById('deletePocketBtn').classList.toggle('hidden', state.pockets.length <= 1);
       openModal('pocketModal');
     }
@@ -2522,7 +2101,7 @@
       const name = document.getElementById('pocketNameInput').value.trim();
       const newCash = parseFloat(document.getElementById('pocketCashInput').value) || 0;
       const newBank = parseFloat(document.getElementById('pocketBankInput').value) || 0;
-      const newLimit = Math.max(0, parseFloat(document.getElementById('pocketLimitInput').value) || 0);
+      const newLimit = isPro() ? Math.max(0, parseFloat(document.getElementById('pocketLimitInput').value) || 0) : 0;
       if (!name) return alert('Enter a pocket name.');
 
       const dateStr = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
@@ -2530,84 +2109,21 @@
 
       if (id) {
         const p = state.pockets.find(x => x.id === id);
-        if (p) {
-          const diffCash = newCash - p.cash;
-          const diffBank = newBank - p.bank;
-          p.name = name;
-          p.cash = newCash;
-          p.bank = newBank;
-          p.monthlyLimit = newLimit;
-
-          if (diffCash !== 0) {
-            state.transactions.unshift({
-              id: 'tx_' + Date.now() + '_c',
-              type: diffCash > 0 ? 'income' : 'expense',
-              mode: 'cash',
-              pocketId: p.id,
-              pocketName: p.name,
-              amount: Math.abs(diffCash),
-              note: 'Manual Cash Adjustment',
-              date: dateStr,
-              monthKey,
-              isInternalMove: true
-            });
-          }
-          if (diffBank !== 0) {
-            state.transactions.unshift({
-              id: 'tx_' + Date.now() + '_b',
-              type: diffBank > 0 ? 'income' : 'expense',
-              mode: 'bank',
-              pocketId: p.id,
-              pocketName: p.name,
-              amount: Math.abs(diffBank),
-              note: 'Manual Bank Adjustment',
-              date: dateStr,
-              monthKey,
-              isInternalMove: true
-            });
-          }
-        }
+        if (p) { p.name = name; p.cash = newCash; p.bank = newBank; p.monthlyLimit = newLimit; }
       } else {
         const newId = 'p_' + Date.now();
         state.pockets.push({ id: newId, name, cash: newCash, bank: newBank, monthlyLimit: newLimit, carryover: 0 });
-        if (newCash > 0) {
-          state.transactions.unshift({
-            id: 'tx_' + Date.now() + '_c',
-            type: 'income',
-            mode: 'cash',
-            pocketId: newId,
-            pocketName: name,
-            amount: newCash,
-            note: 'Opening Cash Balance',
-            date: dateStr,
-            monthKey
-          });
-        }
-        if (newBank > 0) {
-          state.transactions.unshift({
-            id: 'tx_' + Date.now() + '_b',
-            type: 'income',
-            mode: 'bank',
-            pocketId: newId,
-            pocketName: name,
-            amount: newBank,
-            note: 'Opening Bank Balance',
-            date: dateStr,
-            monthKey
-          });
-        }
+        if (newCash > 0) state.transactions.unshift({ id: 'tx_' + Date.now() + '_c', type: 'income', mode: 'cash', pocketId: newId, pocketName: name, amount: newCash, note: 'Opening Cash Balance', date: dateStr, monthKey });
+        if (newBank > 0) state.transactions.unshift({ id: 'tx_' + Date.now() + '_b', type: 'income', mode: 'bank', pocketId: newId, pocketName: name, amount: newBank, note: 'Opening Bank Balance', date: dateStr, monthKey });
       }
-      saveState();
-      closeModal('pocketModal');
+      saveState(); closeModal('pocketModal');
     }
 
     function deletePocket() {
       const id = document.getElementById('editPocketId').value;
-      if (state.pockets.length <= 1) return alert('At least one pocket is required.');
-      if (!confirm('Delete this pocket?')) return;
+      if (state.pockets.length <= 1 || !confirm('Delete this pocket?')) return;
       state.pockets = state.pockets.filter(p => p.id !== id);
-      saveState();
-      closeModal('pocketModal');
+      saveState(); closeModal('pocketModal');
     }
 
     function openTransferModal() {
@@ -2616,9 +2132,7 @@
       document.getElementById('transferAmountInput').value = '';
       openModal('transferModal');
     }
-
     function setTransferTab(tab) {
-      document.getElementById('transferTabInput').value = tab;
       document.getElementById('trTabConvert').classList.toggle('active', tab === 'convert');
       document.getElementById('trTabPocket').classList.toggle('active', tab === 'pocket');
       document.getElementById('convertSection').classList.toggle('hidden', tab !== 'convert');
@@ -2627,466 +2141,306 @@
 
     function executeCashBankConvert() {
       const dir = document.getElementById('convertDirSelect').value;
-      const pocketId = document.getElementById('convertPocketSelect').value;
+      const p = state.pockets.find(x => x.id === document.getElementById('convertPocketSelect').value);
       const amt = parseFloat(document.getElementById('convertAmountInput').value);
-      if (!amt || amt <= 0) return alert('Enter a valid amount.');
-
-      const pocket = state.pockets.find(p => p.id === pocketId);
-      if (!pocket) return;
-
+      if (!p || !amt || amt <= 0) return alert('Enter a valid amount.');
       const dateStr = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
       const monthKey = getCurrentMonthKey();
 
       if (dir === 'bank_to_cash') {
-        if (pocket.bank < amt) return alert(`Not enough Bank balance in ${pocket.name} (Available: ${fmt(pocket.bank)}).`);
-        pocket.bank -= amt;
-        pocket.cash += amt;
-        state.transactions.unshift({
-          id: 'tx_' + Date.now(),
-          type: 'income',
-          mode: 'cash',
-          pocketId: pocket.id,
-          pocketName: pocket.name,
-          amount: amt,
-          note: 'Converted Bank → Cash (ATM)',
-          date: dateStr,
-          monthKey,
-          isInternalMove: true
-        });
+        if (p.bank < amt) return alert('Not enough Bank balance.');
+        p.bank -= amt; p.cash += amt;
+        state.transactions.unshift({ id: 'tx_' + Date.now(), type: 'income', mode: 'cash', pocketId: p.id, pocketName: p.name, amount: amt, note: 'Converted Bank → Cash', date: dateStr, monthKey, isInternalMove: true });
       } else {
-        if (pocket.cash < amt) return alert(`Not enough Cash balance in ${pocket.name} (Available: ${fmt(pocket.cash)}).`);
-        pocket.cash -= amt;
-        pocket.bank += amt;
-        state.transactions.unshift({
-          id: 'tx_' + Date.now(),
-          type: 'income',
-          mode: 'bank',
-          pocketId: pocket.id,
-          pocketName: pocket.name,
-          amount: amt,
-          note: 'Converted Cash → Bank (Deposit)',
-          date: dateStr,
-          monthKey,
-          isInternalMove: true
-        });
+        if (p.cash < amt) return alert('Not enough Cash balance.');
+        p.cash -= amt; p.bank += amt;
+        state.transactions.unshift({ id: 'tx_' + Date.now(), type: 'income', mode: 'bank', pocketId: p.id, pocketName: p.name, amount: amt, note: 'Converted Cash → Bank', date: dateStr, monthKey, isInternalMove: true });
       }
-
-      document.getElementById('convertAmountInput').value = '';
-      saveState();
-      closeModal('transferModal');
+      saveState(); closeModal('transferModal');
     }
 
     function executeTransfer() {
       const mode = document.getElementById('moveModeSelect').value;
-      const fromId = document.getElementById('fromPocketSelect').value;
-      const toId = document.getElementById('toPocketSelect').value;
+      const fromP = state.pockets.find(p => p.id === document.getElementById('fromPocketSelect').value);
+      const toP = state.pockets.find(p => p.id === document.getElementById('toPocketSelect').value);
       const amt = parseFloat(document.getElementById('transferAmountInput').value);
-      if (fromId === toId) return alert('Select two different pockets.');
-      if (!amt || amt <= 0) return alert('Enter a valid amount.');
-
-      const fromP = state.pockets.find(p => p.id === fromId);
-      const toP = state.pockets.find(p => p.id === toId);
-
-      if (mode === 'bank') {
-        if (fromP.bank < amt) return alert(`Not enough Bank balance in ${fromP.name}.`);
-        fromP.bank -= amt;
-        toP.bank += amt;
-      } else {
-        if (fromP.cash < amt) return alert(`Not enough Cash balance in ${fromP.name}.`);
-        fromP.cash -= amt;
-        toP.cash += amt;
-      }
-
+      if (!fromP || !toP || fromP.id === toP.id || !amt || amt <= 0) return alert('Check pockets and amount.');
+      if ((mode === 'bank' ? fromP.bank : fromP.cash) < amt) return alert('Insufficient balance.');
+      if (mode === 'bank') { fromP.bank -= amt; toP.bank += amt; } else { fromP.cash -= amt; toP.cash += amt; }
       const dateStr = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
       const monthKey = getCurrentMonthKey();
-
-      state.transactions.unshift({
-        id: 'tx_' + Date.now(),
-        type: 'expense',
-        mode,
-        pocketId: fromP.id,
-        pocketName: fromP.name,
-        amount: amt,
-        note: `Transferred to ${toP.name}`,
-        date: dateStr,
-        monthKey,
-        isInternalMove: true
-      });
-      state.transactions.unshift({
-        id: 'tx_' + (Date.now() + 1),
-        type: 'income',
-        mode,
-        pocketId: toP.id,
-        pocketName: toP.name,
-        amount: amt,
-        note: `Received from ${fromP.name}`,
-        date: dateStr,
-        monthKey,
-        isInternalMove: true
-      });
-
-      document.getElementById('transferAmountInput').value = '';
-      saveState();
-      closeModal('transferModal');
+      state.transactions.unshift({ id: 'tx_' + Date.now(), type: 'expense', mode, pocketId: fromP.id, pocketName: fromP.name, amount: amt, note: `Transferred to ${toP.name}`, date: dateStr, monthKey, isInternalMove: true });
+      state.transactions.unshift({ id: 'tx_' + (Date.now() + 1), type: 'income', mode, pocketId: toP.id, pocketName: toP.name, amount: amt, note: `Received from ${fromP.name}`, date: dateStr, monthKey, isInternalMove: true });
+      saveState(); closeModal('transferModal');
     }
 
+    // --- GROUP SPLIT BILLS (PRO FEATURE) ---
     function openGroupSplitModal() {
-      if (!state.pockets.length) return alert('Create at least one pocket first.');
+      if (!isPro()) {
+        alert('Group Split Bills is a Pro feature. Upgrade to unlock!');
+        openSubscribeModal();
+        return;
+      }
       document.getElementById('gsTitleInput').value = '';
       document.getElementById('gsTotalInput').value = '';
       const container = document.getElementById('gsPeopleContainer');
       container.innerHTML = '';
-      addGroupSplitPersonRow();
-      addGroupSplitPersonRow();
+      addGroupSplitPersonRow(); addGroupSplitPersonRow();
       updateGroupSplitRemaining();
       openModal('groupSplitModal');
     }
 
     function addGroupSplitPersonRow() {
-      const container = document.getElementById('gsPeopleContainer');
       const row = document.createElement('div');
       row.className = 'dist-row gs-person-row';
       row.style.gap = '6px';
       row.innerHTML = `
-        <input type="text" placeholder="Person name (e.g. Ali)" class="input gs-name" style="flex:1; padding:9px 10px; font-size:13.5px;" />
+        <input type="text" placeholder="Person name" class="input gs-name" style="flex:1; padding:9px 10px; font-size:13.5px;" />
         <input type="number" inputmode="decimal" placeholder="Share" class="input gs-amt" style="width:105px; padding:9px 10px; font-size:13.5px; text-align:right;" oninput="updateGroupSplitRemaining()" />
-        <button type="button" class="close-btn" style="flex-shrink:0;" onclick="this.parentElement.remove(); updateGroupSplitRemaining();">✕</button>
+        <button type="button" class="close-btn" onclick="this.parentElement.remove(); updateGroupSplitRemaining();">✕</button>
       `;
-      container.appendChild(row);
+      document.getElementById('gsPeopleContainer').appendChild(row);
     }
 
     function updateGroupSplitRemaining() {
       const total = parseFloat(document.getElementById('gsTotalInput').value) || 0;
-      let othersTotal = 0;
-      document.querySelectorAll('.gs-amt').forEach(inp => {
-        othersTotal += parseFloat(inp.value) || 0;
-      });
-      const myShare = total - othersTotal;
-      const el = document.getElementById('gsMyShareText');
-      el.textContent = fmt(myShare);
-      el.style.color = myShare < 0 ? 'var(--danger)' : 'var(--primary)';
+      let others = 0;
+      document.querySelectorAll('.gs-amt').forEach(inp => others += parseFloat(inp.value) || 0);
+      document.getElementById('gsMyShareText').textContent = fmt(total - others);
     }
 
     function saveGroupSplit() {
       const title = document.getElementById('gsTitleInput').value.trim() || 'Split Bill';
-      const pocketId = document.getElementById('gsPocketSelect').value;
+      const pocket = state.pockets.find(p => p.id === document.getElementById('gsPocketSelect').value);
       const mode = document.getElementById('gsModeSelect').value;
       const totalPaid = parseFloat(document.getElementById('gsTotalInput').value);
+      if (!pocket || !totalPaid || totalPaid <= 0) return alert('Enter valid total bill.');
 
-      if (!totalPaid || totalPaid <= 0) return alert('Enter total bill amount paid.');
-
-      const participants = [];
-      let othersTotal = 0;
+      const participants = []; let othersTotal = 0;
       document.querySelectorAll('.gs-person-row').forEach((row, idx) => {
         const name = row.querySelector('.gs-name').value.trim();
         const amt = parseFloat(row.querySelector('.gs-amt').value) || 0;
-        if (name && amt > 0) {
-          othersTotal += amt;
-          participants.push({
-            id: 'mem_' + Date.now() + '_' + idx,
-            name,
-            amount: amt,
-            paid: false
-          });
-        }
+        if (name && amt > 0) { othersTotal += amt; participants.push({ id: 'mem_' + Date.now() + '_' + idx, name, amount: amt, paid: false }); }
       });
+      if (!participants.length || othersTotal > totalPaid) return alert('Check participants and shares.');
 
-      if (participants.length === 0) return alert('Add at least one person and their share.');
-      if (othersTotal > totalPaid) return alert('Others’ shares cannot exceed total bill paid.');
-
-      const pocket = state.pockets.find(p => p.id === pocketId);
-      if (!pocket) return;
-
-      if (mode === 'bank') pocket.bank -= totalPaid;
-      else pocket.cash -= totalPaid;
-
+      if (mode === 'bank') pocket.bank -= totalPaid; else pocket.cash -= totalPaid;
       const dateStr = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
       const monthKey = getCurrentMonthKey();
 
-      state.transactions.unshift({
-        id: 'tx_' + Date.now(),
-        type: 'expense',
-        mode,
-        pocketId: pocket.id,
-        pocketName: pocket.name,
-        amount: totalPaid,
-        note: `Split Bill Paid: ${title}`,
-        date: dateStr,
-        monthKey
-      });
-
-      state.groupSplits.unshift({
-        id: 'gs_' + Date.now(),
-        title,
-        pocketId: pocket.id,
-        pocketName: pocket.name,
-        mode,
-        totalPaid,
-        myShare: totalPaid - othersTotal,
-        date: dateStr,
-        participants
-      });
-
-      saveState();
-      closeModal('groupSplitModal');
-      trackEvent('feature_used', 'Bill Split Created');
+      state.transactions.unshift({ id: 'tx_' + Date.now(), type: 'expense', mode, pocketId: pocket.id, pocketName: pocket.name, amount: totalPaid, note: `Split Bill: ${title}`, date: dateStr, monthKey });
+      state.groupSplits.unshift({ id: 'gs_' + Date.now(), title, pocketId: pocket.id, pocketName: pocket.name, mode, totalPaid, myShare: totalPaid - othersTotal, date: dateStr, participants });
+      saveState(); closeModal('groupSplitModal');
     }
 
     function toggleGroupSplitMemberPaid(splitId, memberId) {
       const split = state.groupSplits.find(s => s.id === splitId);
-      if (!split) return;
-      const member = split.participants.find(m => m.id === memberId);
+      const member = split?.participants.find(m => m.id === memberId);
       if (!member) return;
-
       const pocket = state.pockets.find(p => p.id === split.pocketId) || state.pockets[0];
-      const dateStr = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
-      const monthKey = getCurrentMonthKey();
-
-      if (!member.paid) {
-        member.paid = true;
-        if (pocket) {
-          if (split.mode === 'bank') pocket.bank += member.amount;
-          else pocket.cash += member.amount;
-
-          state.transactions.unshift({
-            id: 'tx_' + Date.now(),
-            type: 'income',
-            mode: split.mode,
-            pocketId: pocket.id,
-            pocketName: pocket.name,
-            amount: member.amount,
-            note: `Split Settled by ${member.name} (${split.title})`,
-            date: dateStr,
-            monthKey,
-            isInternalMove: true
-          });
-        }
-      } else {
-        member.paid = false;
-        if (pocket) {
-          if (split.mode === 'bank') pocket.bank -= member.amount;
-          else pocket.cash -= member.amount;
-        }
+      member.paid = !member.paid;
+      if (pocket) {
+        if (member.paid) { if (split.mode === 'bank') pocket.bank += member.amount; else pocket.cash += member.amount; }
+        else { if (split.mode === 'bank') pocket.bank -= member.amount; else pocket.cash -= member.amount; }
       }
-
       saveState();
     }
 
-    function deleteGroupSplit(splitId) {
-      if (!confirm('Remove this split bill record?')) return;
-      state.groupSplits = state.groupSplits.filter(s => s.id !== splitId);
-      saveState();
+    function deleteGroupSplit(id) {
+      if (confirm('Remove this split record?')) { state.groupSplits = state.groupSplits.filter(s => s.id !== id); saveState(); }
     }
 
     function saveIou() {
       const type = document.getElementById('iouTypeSelect').value;
-      const pocketId = document.getElementById('iouPocketSelect').value;
+      const pocket = state.pockets.find(p => p.id === document.getElementById('iouPocketSelect').value);
       const mode = document.getElementById('iouModeSelect').value;
       const person = document.getElementById('iouPersonInput').value.trim();
       const amount = parseFloat(document.getElementById('iouAmountInput').value);
       const reason = document.getElementById('iouReasonInput').value.trim() || 'Shared Expense';
       const adjustNow = document.getElementById('iouAdjustNowCheck').checked;
+      if (!person || !amount || amount <= 0) return alert('Enter person and amount.');
 
-      if (!person || !amount || amount <= 0) return alert('Enter person name and valid amount.');
-      const pocket = state.pockets.find(p => p.id === pocketId);
       const dateStr = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
       const monthKey = getCurrentMonthKey();
-
       if (adjustNow && pocket) {
-        if (type === 'owed_to_me') {
-          if (mode === 'bank') pocket.bank -= amount;
-          else pocket.cash -= amount;
-          state.transactions.unshift({
-            id: 'tx_' + Date.now(),
-            type: 'expense',
-            mode,
-            pocketId: pocket.id,
-            pocketName: pocket.name,
-            amount,
-            note: `Lent to ${person}: ${reason}`,
-            date: dateStr,
-            monthKey
-          });
-        } else {
-          if (mode === 'bank') pocket.bank += amount;
-          else pocket.cash += amount;
-          state.transactions.unshift({
-            id: 'tx_' + Date.now(),
-            type: 'income',
-            mode,
-            pocketId: pocket.id,
-            pocketName: pocket.name,
-            amount,
-            note: `Borrowed from ${person}: ${reason}`,
-            date: dateStr,
-            monthKey
-          });
-        }
+        if (type === 'owed_to_me') { if (mode === 'bank') pocket.bank -= amount; else pocket.cash -= amount; }
+        else { if (mode === 'bank') pocket.bank += amount; else pocket.cash += amount; }
+        state.transactions.unshift({ id: 'tx_' + Date.now(), type: type === 'owed_to_me' ? 'expense' : 'income', mode, pocketId: pocket.id, pocketName: pocket.name, amount, note: `${type === 'owed_to_me' ? 'Lent to' : 'Borrowed from'} ${person}`, date: dateStr, monthKey });
       }
-
-      state.ious.unshift({
-        id: 'iou_' + Date.now(),
-        type,
-        pocketId: pocket ? pocket.id : '',
-        pocketName: pocket ? pocket.name : '',
-        mode,
-        adjustPocket: adjustNow,
-        person,
-        amount,
-        reason,
-        settled: false
-      });
-
-      document.getElementById('iouPersonInput').value = '';
-      document.getElementById('iouAmountInput').value = '';
-      document.getElementById('iouReasonInput').value = '';
-      saveState();
-      closeModal('iouModal');
+      state.ious.unshift({ id: 'iou_' + Date.now(), type, pocketId: pocket?.id || '', pocketName: pocket?.name || '', mode, adjustPocket: adjustNow, person, amount, reason, settled: false });
+      saveState(); closeModal('iouModal');
     }
 
     function toggleSettleIou(id) {
       const item = state.ious.find(x => x.id === id);
       if (!item) return;
-
       const pocket = state.pockets.find(p => p.id === item.pocketId) || state.pockets[0];
-      const dateStr = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
-      const monthKey = getCurrentMonthKey();
-
-      if (!item.settled) {
-        item.settled = true;
-        if (item.adjustPocket && pocket) {
-          if (item.type === 'owed_to_me') {
-            if (item.mode === 'bank') pocket.bank += item.amount;
-            else pocket.cash += item.amount;
-            state.transactions.unshift({
-              id: 'tx_' + Date.now(),
-              type: 'income',
-              mode: item.mode || 'cash',
-              pocketId: pocket.id,
-              pocketName: pocket.name,
-              amount: item.amount,
-              note: `Udhaar Returned by ${item.person}`,
-              date: dateStr,
-              monthKey,
-              isInternalMove: true
-            });
-          } else {
-            if (item.mode === 'bank') pocket.bank -= item.amount;
-            else pocket.cash -= item.amount;
-            state.transactions.unshift({
-              id: 'tx_' + Date.now(),
-              type: 'expense',
-              mode: item.mode || 'cash',
-              pocketId: pocket.id,
-              pocketName: pocket.name,
-              amount: item.amount,
-              note: `Udhaar Paid to ${item.person}`,
-              date: dateStr,
-              monthKey
-            });
-          }
-        }
-      } else {
-        item.settled = false;
-        if (item.adjustPocket && pocket) {
-          if (item.type === 'owed_to_me') {
-            if (item.mode === 'bank') pocket.bank -= item.amount;
-            else pocket.cash -= item.amount;
-          } else {
-            if (item.mode === 'bank') pocket.bank += item.amount;
-            else pocket.cash += item.amount;
-          }
-        }
+      item.settled = !item.settled;
+      if (item.adjustPocket && pocket) {
+        const add = (item.type === 'owed_to_me' && item.settled) || (item.type === 'i_owe' && !item.settled);
+        if (item.mode === 'bank') pocket.bank += add ? item.amount : -item.amount;
+        else pocket.cash += add ? item.amount : -item.amount;
       }
       saveState();
     }
 
-    function changeCurrency(val) { state.currency = val; saveState(); }
+    // --- PRO+ EXPORTS (MONTHLY PDF REPORT & CSV STATEMENT) ---
+    function exportMonthlyPdfReport() {
+      if (!isProPlus()) {
+        alert('Monthly Branded PDF Statements are exclusive to HisabVault Pro+!');
+        openSubscribeModal();
+        return;
+      }
+      const win = window.open('', '_blank');
+      if (!win) return alert('Allow popups to generate your PDF statement.');
+      const totalCash = state.pockets.reduce((s, p) => s + Number(p.cash || 0), 0);
+      const totalBank = state.pockets.reduce((s, p) => s + Number(p.bank || 0), 0);
+      const monthlySpent = getOverallMonthlySpent();
 
-    function exportBackup() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const rowsHtml = state.transactions.map(t => `
+        <tr>
+          <td>${t.date}</td>
+          <td>${t.note}</td>
+          <td>${t.pocketName}</td>
+          <td style="text-transform:uppercase;">${t.mode}</td>
+          <td style="text-align:right; color:${t.type === 'income' ? '#2D6A4F' : '#B84A39'}; font-weight:700;">
+            ${t.type === 'income' ? '+' : '-'}${fmt(t.amount)}
+          </td>
+        </tr>
+      `).join('');
+
+      win.document.write(`
+        <html><head><title>HisabVault Statement - ${getMonthLabel()}</title>
+        <style>
+          body { font-family: Arial, sans-serif; padding: 30px; color: #18201E; }
+          .head { display:flex; justify-content:space-between; border-bottom:2px solid #1E352F; padding-bottom:14px; margin-bottom:20px; }
+          .kpi-row { display:flex; gap:15px; margin-bottom:22px; }
+          .kpi { flex:1; background:#F6F5F1; padding:12px; border-radius:10px; }
+          table { width:100%; border-collapse:collapse; font-size:12.5px; }
+          th, td { padding:9px 8px; border-bottom:1px solid #E4E0D8; text-align:left; }
+          th { background:#1E352F; color:#fff; }
+        </style></head><body>
+          <div class="head">
+            <div><h2 style="margin:0; color:#1E352F;">HisabVault Monthly Statement</h2><div>${state.profile?.name} (@${state.profile?.username})</div></div>
+            <div style="text-align:right;"><strong>${getMonthLabel()}</strong><div>PRO+ Verified Report</div></div>
+          </div>
+          <div class="kpi-row">
+            <div class="kpi"><div>Net Balance</div><strong>${fmt(totalCash + totalBank)}</strong></div>
+            <div class="kpi"><div>Cash / Bank</div><strong>${fmt(totalCash)} / ${fmt(totalBank)}</strong></div>
+            <div class="kpi"><div>Monthly Spent</div><strong>${fmt(monthlySpent)}</strong></div>
+          </div>
+          <table>
+            <thead><tr><th>Date</th><th>Description</th><th>Pocket</th><th>Mode</th><th style="text-align:right;">Amount</th></tr></thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+          <script>window.onload = function() { window.print(); }<\/script>
+        </body></html>
+      `);
+      win.document.close();
+    }
+
+    function exportCsvStatement() {
+      if (!isProPlus()) {
+        alert('CSV / Excel Export is exclusive to HisabVault Pro+!');
+        openSubscribeModal();
+        return;
+      }
+      const lines = ['Date,Type,Pocket,Mode,Amount,Note'];
+      state.transactions.forEach(t => {
+        lines.push(`"${t.date}","${t.type}","${t.pocketName}","${t.mode}",${t.amount},"${(t.note || '').replace(/"/g, '""')}"`);
+      });
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `HisabVault_${state.profile?.username || 'Backup'}.json`;
+      a.download = `HisabVault_${getCurrentMonthKey()}.csv`;
       a.click();
     }
 
-    function importBackup(e, fromAuth = false) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        try {
-          const parsed = JSON.parse(ev.target.result);
-          if (parsed && Array.isArray(parsed.pockets)) {
-            state = parsed;
-            saveState();
-            alert('Backup restored successfully.');
-            if (fromAuth) unlockApp();
-          }
-        } catch (err) { alert('Invalid backup file.'); }
-      };
-      reader.readAsText(file);
+    function handleMonthlySpentClick() {
+      if (!isPro()) {
+        alert('Detailed Monthly Expense Analytics is a Pro feature!');
+        openSubscribeModal();
+      }
     }
 
+    function changeCurrency(val) { state.currency = val; saveState(); }
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+      a.download = `HisabVault_${state.profile?.username || 'Backup'}.json`; a.click();
+    }
     function resetAllData() {
-      if (!confirm('Log out and clear local device data? (You can log back in anytime with your Username & Password)')) return;
-      localStorage.removeItem(STORAGE_KEY);
-      location.reload();
+      if (!confirm('Log out and clear local device data?')) return;
+      localStorage.removeItem(STORAGE_KEY); location.reload();
     }
 
     function renderAll() {
       normalizeStateAndMonth();
+      applyThemeAndTierClasses();
       renderAvatars();
-      document.getElementById('pocketsMonthHeading').textContent = `Your Pockets (${getMonthLabel()})`;
+
+      const plan = getPlan();
+      const planLabel = plan === 'pro_plus' ? 'PRO+' : (plan === 'pro' ? 'PRO' : 'FREE');
+
+      ['headerTierBadge', 'profileTierBadge'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.textContent = planLabel;
+          el.className = 'tier-tag ' + plan;
+        }
+      });
+
+      // Upgrade banner & Monthly Spent visibility based on tier
+      const promoBanner = document.getElementById('homeUpgradeBanner');
+      if (plan === 'pro_plus') {
+        promoBanner.classList.add('hidden');
+      } else {
+        promoBanner.classList.remove('hidden');
+        if (state.subStatus === 'pending') {
+          document.getElementById('promoBannerTitle').textContent = 'Subscription Verification in Progress';
+          document.getElementById('promoBannerSub').textContent = 'Your account will be upgraded within 24 hours.';
+        } else if (plan === 'pro') {
+          document.getElementById('promoBannerTitle').textContent = 'Upgrade to HisabVault Pro+';
+          document.getElementById('promoBannerSub').textContent = 'Unlock Unlimited Pockets, Monthly PDF Statements & Gold Prestige Theme';
+        }
+      }
+
+      const spentPill = document.getElementById('monthlySpentPillBox');
+      if (isPro()) {
+        spentPill.classList.remove('hidden');
+        document.getElementById('overallMonthlySpentDisplay').textContent = `Total Spent (${getMonthLabel()}): ${fmt(getOverallMonthlySpent())}`;
+      } else {
+        spentPill.classList.add('hidden');
+      }
+
+      document.getElementById('pocketsMonthHeading').textContent = `Your Pockets (${state.pockets.length}${isProPlus() ? '' : (isPro() ? '/6' : '/3')})`;
 
       if (state.profile) {
         document.getElementById('headerGreeting').textContent = `Assalam-o-Alaikum, ${state.profile.name}`;
         document.getElementById('profileDisplayName').textContent = state.profile.name;
         document.getElementById('profileDisplayMeta').textContent = `@${state.profile.username} • ${state.profile.contact}`;
-        const setupBioBtn = document.getElementById('setupBioBtn');
-        if (setupBioBtn) {
-          setupBioBtn.textContent = state.biometricCredId
-            ? 'Fingerprint / Face Unlock Active (Re-register)'
-            : 'Enable Fingerprint / Face Unlock';
-        }
       }
 
       const totalCash = state.pockets.reduce((sum, p) => sum + Number(p.cash || 0), 0);
       const totalBank = state.pockets.reduce((sum, p) => sum + Number(p.bank || 0), 0);
-      const total = totalCash + totalBank;
-      const overallSpent = getOverallMonthlySpent();
-
-      document.getElementById('totalBalanceDisplay').textContent = fmt(total);
-      document.getElementById('overallMonthlySpentDisplay').textContent = `Total Spent (${getMonthLabel()}): ${fmt(overallSpent)}`;
+      document.getElementById('totalBalanceDisplay').textContent = fmt(totalCash + totalBank);
       document.getElementById('totalCashDisplay').textContent = fmt(totalCash);
       document.getElementById('totalBankDisplay').textContent = fmt(totalBank);
 
       document.getElementById('pocketsContainer').innerHTML = state.pockets.map(p => {
         const spent = getPocketMonthlySpent(p.id);
-        const limitVal = Number(p.monthlyLimit || 0);
+        const limitVal = isPro() ? Number(p.monthlyLimit || 0) : 0;
         const hasLimit = limitVal > 0;
         const limitLeft = limitVal - spent;
         const pct = hasLimit ? Math.min(100, Math.round((spent / limitVal) * 100)) : 0;
         const barClass = !hasLimit ? '' : (limitLeft < 0 ? 'over' : (pct >= 80 ? 'warn' : ''));
-        const carryoverHtml = Number(p.carryover || 0) > 0
-          ? `<div class="pocket-carry">Prev. Month Saved: ${fmt(p.carryover)}</div>`
-          : '';
 
         const monthlyHtml = hasLimit
-          ? `
-            <div class="pocket-limit-wrap">
-              <div class="limit-left-tag ${limitLeft < 0 ? 'over' : ''}">
-                ${limitLeft >= 0 ? `Limit Left: ${fmt(limitLeft)}` : `Limit Exceeded: ${fmt(Math.abs(limitLeft))}`}
-              </div>
-              <div class="pocket-limit-text">
-                <span>Spent: ${fmt(spent)}</span>
-                <span>Limit: ${fmt(limitVal)}</span>
-              </div>
+          ? `<div class="pocket-limit-wrap">
+              <div class="limit-left-tag ${limitLeft < 0 ? 'over' : ''}">${limitLeft >= 0 ? `Limit Left: ${fmt(limitLeft)}` : `Exceeded: ${fmt(Math.abs(limitLeft))}`}</div>
               <div class="progress-track"><div class="progress-fill ${barClass}" style="width:${pct}%"></div></div>
-            </div>
-          `
-          : `<div class="pocket-limit-text" style="margin:3px 0 5px;"><span>Spent this month: ${fmt(spent)}</span></div>`;
+            </div>`
+          : (isPro() ? `<div class="pocket-limit-text" style="margin:3px 0 5px;"><span>Spent: ${fmt(spent)}</span></div>` : '');
 
         return `
           <div class="pocket-card" onclick="openEditPocketModal('${p.id}')">
@@ -3096,7 +2450,6 @@
                 <span class="pocket-edit-hint">Edit</span>
               </div>
               <div class="pocket-bal">${fmt(p.balance)}</div>
-              ${carryoverHtml}
               ${monthlyHtml}
             </div>
             <div class="pocket-sub">
@@ -3110,7 +2463,7 @@
       const recent = state.transactions.slice(0, 5);
       document.getElementById('recentTxList').innerHTML = recent.length
         ? recent.map(renderTxRow).join('')
-        : `<div style="color:var(--muted); font-size:13px; text-align:center; padding:8px 0;">No transactions yet. Tap "+ Distribute" to add & divide money across pockets.</div>`;
+        : `<div style="color:var(--muted); font-size:13px; text-align:center; padding:8px 0;">No transactions yet. Tap "+ Distribute" to begin.</div>`;
 
       renderLedger();
       renderSplits();
@@ -3119,19 +2472,14 @@
     function renderTxRow(tx) {
       const sign = tx.type === 'income' ? '+' : '−';
       const cls = tx.type === 'income' ? 'amt-in' : 'amt-out';
-      const modeTag = tx.mode === 'bank'
-        ? `<span class="mode-badge mode-bank">Bank</span>`
-        : `<span class="mode-badge mode-cash">Cash</span>`;
+      const modeTag = tx.mode === 'bank' ? `<span class="mode-badge mode-bank">Bank</span>` : `<span class="mode-badge mode-cash">Cash</span>`;
       return `
         <div class="tx-row" onclick="openEditTxModal('${tx.id}')">
           <div>
             <div class="tx-title">${tx.note} ${modeTag}</div>
             <div class="tx-meta">${tx.pocketName} • ${tx.date}</div>
           </div>
-          <div class="tx-amt ${cls}">
-            ${sign}${fmt(tx.amount)}
-            <span class="tx-edit-pill">Edit</span>
-          </div>
+          <div class="tx-amt ${cls}">${sign}${fmt(tx.amount)}<span class="tx-edit-pill">Edit</span></div>
         </div>
       `;
     }
@@ -3139,24 +2487,13 @@
     function renderLedger() {
       const filter = document.getElementById('ledgerFilter').value || 'ALL';
       const list = filter === 'ALL' ? state.transactions : state.transactions.filter(t => t.pocketId === filter);
-      document.getElementById('fullLedgerList').innerHTML = list.length
-        ? list.map(renderTxRow).join('')
-        : `<div style="color:var(--muted); font-size:13px; text-align:center;">No records found.</div>`;
+      document.getElementById('fullLedgerList').innerHTML = list.length ? list.map(renderTxRow).join('') : `<div style="color:var(--muted); font-size:13px; text-align:center;">No records found.</div>`;
     }
 
     function renderSplits() {
       let toReceive = 0, toPay = 0;
-
-      state.groupSplits.forEach(s => {
-        s.participants.forEach(m => {
-          if (!m.paid) toReceive += Number(m.amount || 0);
-        });
-      });
-
-      state.ious.filter(i => !i.settled).forEach(i => {
-        if (i.type === 'owed_to_me') toReceive += Number(i.amount || 0);
-        else toPay += Number(i.amount || 0);
-      });
+      state.groupSplits.forEach(s => s.participants.forEach(m => { if (!m.paid) toReceive += Number(m.amount || 0); }));
+      state.ious.filter(i => !i.settled).forEach(i => { if (i.type === 'owed_to_me') toReceive += Number(i.amount || 0); else toPay += Number(i.amount || 0); });
 
       document.getElementById('iouSummaryCard').innerHTML = `
         <div><div class="tx-meta">To Receive</div><div class="tx-amt amt-in" style="font-size:17px;">${fmt(toReceive)}</div></div>
@@ -3164,58 +2501,42 @@
         <div><div class="tx-meta">To Pay</div><div class="tx-amt amt-out" style="font-size:17px;">${fmt(toPay)}</div></div>
       `;
 
-      document.getElementById('groupSplitList').innerHTML = state.groupSplits.map(s => {
-        const modeLabel = s.mode === 'bank' ? 'Bank' : 'Cash';
-        const rowsHtml = s.participants.map(m => `
-          <div class="split-member-row ${m.paid ? 'paid' : ''}" onclick="toggleGroupSplitMemberPaid('${s.id}', '${m.id}')">
-            <div style="display:flex; align-items:center; gap:9px;">
-              <span class="check-circle ${m.paid ? 'checked' : ''}">${m.paid ? '✓' : ''}</span>
-              <div>
-                <div style="font-size:13.5px; font-weight:700;">${m.name}</div>
-                <div style="font-size:11px; color:var(--muted);">${m.paid ? 'Settled & Credited to Pocket' : 'Tap checkbox when paid'}</div>
-              </div>
-            </div>
-            <div style="font-size:14px; font-weight:800; color:${m.paid ? 'var(--sage)' : 'var(--text)'};">${fmt(m.amount)}</div>
-          </div>
-        `).join('');
-
-        return `
-          <div class="card">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px;">
-              <div>
-                <span class="badge-pill badge-green">Split Bill</span>
-                <div class="tx-title" style="margin-top:5px;">${s.title} — Total ${fmt(s.totalPaid)}</div>
-                <div class="tx-meta">Paid via ${s.pocketName} (${modeLabel}) • Your Share: ${fmt(s.myShare)}</div>
-              </div>
-              <button class="close-btn" style="width:26px; height:26px; font-size:11px;" onclick="deleteGroupSplit('${s.id}')">✕</button>
-            </div>
-            ${rowsHtml}
-          </div>
-        `;
-      }).join('');
-
-      document.getElementById('iouList').innerHTML = state.ious.length
-        ? state.ious.map(i => `
-          <div class="card" style="display:flex; justify-content:space-between; align-items:center; opacity:${i.settled ? '0.55' : '1'};">
+      document.getElementById('groupSplitList').innerHTML = state.groupSplits.map(s => `
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px;">
             <div>
-              <span class="badge-pill ${i.type === 'owed_to_me' ? 'badge-green' : 'badge-red'}">
-                ${i.type === 'owed_to_me' ? 'To Receive' : 'To Pay'}
-              </span>
-              <div class="tx-title" style="margin-top:6px;">${i.person} — ${fmt(i.amount)}</div>
-              <div class="tx-meta">${i.reason}${i.pocketName ? ` • ${i.pocketName}` : ''}</div>
+              <span class="badge-pill badge-green">Split Bill</span>
+              <div class="tx-title" style="margin-top:5px;">${s.title} — Total ${fmt(s.totalPaid)}</div>
+              <div class="tx-meta">Paid via ${s.pocketName} • Your Share: ${fmt(s.myShare)}</div>
             </div>
-            <button class="btn btn-soft" style="width:auto; padding:8px 12px; font-size:12px;" onclick="toggleSettleIou('${i.id}')">
-              ${i.settled ? 'Settled' : 'Mark Paid'}
-            </button>
+            <button class="close-btn" style="width:26px; height:26px; font-size:11px;" onclick="deleteGroupSplit('${s.id}')">✕</button>
           </div>
-        `).join('')
-        : (!state.groupSplits.length ? `<div class="card" style="color:var(--muted); font-size:13px; text-align:center;">No active splits or udhaar records.</div>` : '');
+          ${s.participants.map(m => `
+            <div class="split-member-row ${m.paid ? 'paid' : ''}" onclick="toggleGroupSplitMemberPaid('${s.id}', '${m.id}')">
+              <div style="display:flex; align-items:center; gap:9px;">
+                <span class="check-circle ${m.paid ? 'checked' : ''}">${m.paid ? '✓' : ''}</span>
+                <div><div style="font-size:13.5px; font-weight:700;">${m.name}</div></div>
+              </div>
+              <div style="font-size:14px; font-weight:800;">${fmt(m.amount)}</div>
+            </div>
+          `).join('')}
+        </div>
+      `).join('');
+
+      document.getElementById('iouList').innerHTML = state.ious.map(i => `
+        <div class="card" style="display:flex; justify-content:space-between; align-items:center; opacity:${i.settled ? '0.55' : '1'};">
+          <div>
+            <span class="badge-pill ${i.type === 'owed_to_me' ? 'badge-green' : 'badge-red'}">${i.type === 'owed_to_me' ? 'To Receive' : 'To Pay'}</span>
+            <div class="tx-title" style="margin-top:6px;">${i.person} — ${fmt(i.amount)}</div>
+            <div class="tx-meta">${i.reason}</div>
+          </div>
+          <button class="btn btn-soft" style="width:auto; padding:8px 12px; font-size:12px;" onclick="toggleSettleIou('${i.id}')">${i.settled ? 'Settled' : 'Mark Paid'}</button>
+        </div>
+      `).join('');
     }
 
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(reg => {
-        reg.update();
-      }).catch(() => {});
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(reg => reg.update()).catch(() => {});
     }
 
     loadState();
