@@ -41,7 +41,6 @@
       --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
     }
 
-    /* Exclusive Pro+ Gold/Emerald Prestige Theme */
     body.tier-pro_plus .topbar {
       background: linear-gradient(145deg, #172B25 0%, #0E1B17 65%, #2A2416 100%);
       border-bottom: 1px solid rgba(214, 163, 71, 0.35);
@@ -185,7 +184,7 @@
     }
     .ayah-en { font-size: 12.5px; opacity: 0.9; line-height: 1.45; }
 
-    .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 11px; }
+    .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 11px; gap: 8px; }
     .section-title { font-size: 15px; font-weight: 700; color: var(--text); }
     .link-btn { background: none; border: none; color: var(--accent); font-weight: 700; font-size: 13px; cursor: pointer; }
     body:not(.dark-theme) .link-btn { color: var(--primary); }
@@ -207,7 +206,6 @@
     .pocket-name { font-size: 13px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .pocket-bal { font-size: 18px; font-weight: 800; color: var(--accent); margin-bottom: 4px; }
     body:not(.dark-theme) .pocket-bal { color: var(--primary); }
-    .pocket-carry { font-size: 10.5px; color: var(--sage); font-weight: 600; margin-bottom: 5px; }
     .pocket-limit-wrap { margin: 4px 0 6px; }
     .pocket-limit-text { font-size: 10.5px; color: var(--muted); display: flex; justify-content: space-between; margin-bottom: 3px; font-weight: 600; }
     .limit-left-tag { font-size: 11px; font-weight: 700; color: var(--sage); margin-bottom: 3px; }
@@ -241,20 +239,27 @@
     .mode-cash { background: rgba(75,116,88,0.16); color: var(--sage); }
     .mode-bank { background: rgba(65,120,185,0.16); color: #5395DC; }
 
-    .split-member-row {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 9px 10px; background: var(--bg);
-      border-radius: 11px; margin-top: 7px; border: 1px solid var(--border);
+    /* Unified Person Udhaar / Split Ledger Styles */
+    .person-ledger-entry {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      padding: 8px 10px; background: var(--bg);
+      border-radius: 10px; margin-top: 6px; border: 1px solid var(--border);
+      font-size: 12.5px; gap: 8px;
     }
-    .split-member-row.paid { opacity: 0.6; text-decoration: line-through; }
-    .check-circle {
-      width: 22px; height: 22px; border-radius: 6px;
-      border: 2px solid var(--accent);
-      display: inline-flex; align-items: center; justify-content: center;
-      font-size: 13px; font-weight: 800; cursor: pointer;
-      background: var(--surface); color: #fff; flex-shrink: 0;
+    .person-ledger-entry.payment-item {
+      border-left: 3px solid var(--sage);
+      background: rgba(75,116,88,0.06);
     }
-    .check-circle.checked { background: var(--sage); border-color: var(--sage); }
+    .wa-btn {
+      background: #1F8E4D; color: #fff;
+      border: none; border-radius: 10px;
+      padding: 8px 12px; font-size: 12px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .ledger-action-bar {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px;
+      padding-top: 10px; border-top: 1px dashed var(--border);
+    }
 
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0;
@@ -299,7 +304,7 @@
       border: 1px solid var(--border); border-radius: 12px;
       font-size: 14.5px; background: var(--bg); color: var(--text); outline: none;
     }
-    .input:focus, .select:focus { border-color: var(--accent); }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--accent); }
     .btn {
       width: 100%; padding: 13px; border: none; border-radius: 13px;
       font-size: 14.5px; font-weight: 700; cursor: pointer; margin-top: 4px;
@@ -541,7 +546,6 @@
       <div class="balance-label">Total Net Balance</div>
       <div class="balance-amount" id="totalBalanceDisplay">Rs. 0</div>
 
-      <!-- Monthly Spent Pill (Pro / Pro+ Feature) -->
       <div id="monthlySpentPillBox" class="monthly-spent-pill" onclick="handleMonthlySpentClick()">
         <svg class="ico" viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
         <span id="overallMonthlySpentDisplay">Total Spent (This Month): Rs. 0</span>
@@ -574,7 +578,6 @@
     <main class="container">
       <!-- TAB 1: HOME -->
       <section id="tab-home">
-        <!-- Upgrade Banner for Free Users / Pending Status -->
         <div id="homeUpgradeBanner" class="upgrade-promo-bar" onclick="openSubscribeModal()">
           <div>
             <div style="font-size:13px; font-weight:800; color:#F6DF9F;" id="promoBannerTitle">Upgrade to HisabVault Pro / Pro+</div>
@@ -614,7 +617,6 @@
           </select>
         </div>
 
-        <!-- Pro+ Export Bar -->
         <div style="display:flex; gap:8px; margin-bottom:12px;">
           <button class="btn btn-primary" style="flex:1; padding:10px; font-size:12.5px; margin:0;" onclick="exportMonthlyPdfReport()">Download Monthly PDF (Pro+)</button>
           <button class="btn btn-soft" style="flex:1; padding:10px; font-size:12.5px; margin:0;" onclick="exportCsvStatement()">Export CSV (Pro+)</button>
@@ -624,18 +626,17 @@
         <div class="card" id="fullLedgerList"></div>
       </section>
 
-      <!-- TAB 3: SPLITS / BILL SPLIT / UDHAAR -->
+      <!-- TAB 3: PERSON-WISE SPLITS & UDHAAR LEDGER -->
       <section id="tab-splits" class="hidden">
         <div class="section-head">
-          <span class="section-title">Split Bills & Udhaar</span>
-          <div style="display:flex; gap:8px;">
-            <button class="link-btn" style="background:var(--accent); color:#18201E; padding:5px 10px; border-radius:9px; font-size:12px;" onclick="openGroupSplitModal()">+ Split Bill (Pro)</button>
-            <button class="link-btn" onclick="openModal('iouModal')">+ Single Udhaar</button>
+          <span class="section-title">Friends Khata & Bill Splits</span>
+          <div style="display:flex; gap:6px;">
+            <button class="link-btn" style="background:var(--accent); color:#18201E; padding:5px 10px; border-radius:9px; font-size:12px;" onclick="openGroupSplitModal()">+ Split Bill</button>
+            <button class="link-btn" style="background:var(--surface-soft); padding:5px 10px; border-radius:9px; font-size:12px;" onclick="openAddUdhaarModal()">+ Add Udhaar</button>
           </div>
         </div>
         <div id="iouSummaryCard" class="card" style="display:flex; justify-content:space-around; text-align:center;"></div>
-        <div id="groupSplitList"></div>
-        <div id="iouList"></div>
+        <div id="personLedgersList"></div>
       </section>
 
       <!-- TAB 4: PROFILE -->
@@ -679,7 +680,7 @@
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid var(--border);">
             <div>
               <div style="font-size:14px; font-weight:700;">App Version</div>
-              <div id="currentVersionLabel" style="font-size:12px; color:var(--muted);">v3.0.0</div>
+              <div id="currentVersionLabel" style="font-size:12px; color:var(--muted);">v3.1.0</div>
             </div>
             <button class="btn btn-soft" style="width:auto; padding:8px 14px; font-size:12.5px; margin:0;" onclick="checkForUpdates(true)">Check Update</button>
           </div>
@@ -716,7 +717,6 @@
         <button class="close-btn" onclick="closeModal('subscribeModal')">✕</button>
       </div>
 
-      <!-- STEP A: CHOOSE PLAN -->
       <div id="subPlanStep">
         <div id="subPendingNotice" class="alert-box hidden"></div>
 
@@ -762,7 +762,6 @@
         </div>
       </div>
 
-      <!-- STEP B: PAYMENT METHOD & DETAILS -->
       <div id="subCheckoutStep" class="hidden">
         <div class="dist-status">
           <span>Selected Plan:</span>
@@ -997,16 +996,16 @@
     </div>
   </div>
 
-  <!-- MODAL 5A: GROUP SPLIT -->
+  <!-- MODAL 5A: GROUP SPLIT (AUTO-MERGES INTO PERSON LEDGER) -->
   <div id="groupSplitModal" class="modal-backdrop">
     <div class="modal-sheet">
       <div class="modal-head">
-        <span class="modal-title">Split a Bill</span>
+        <span class="modal-title">Split a Bill with Friends</span>
         <button class="close-btn" onclick="closeModal('groupSplitModal')">✕</button>
       </div>
       <div class="field">
-        <label class="label">Bill Title / Reason</label>
-        <input id="gsTitleInput" type="text" placeholder="e.g. Dinner, Trip Fuel" class="input" />
+        <label class="label">Bill Title / Place / Reason *</label>
+        <input id="gsTitleInput" type="text" placeholder="e.g. Dinner at Kolachi, Trip Fuel" class="input" />
       </div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
         <div class="field">
@@ -1022,7 +1021,7 @@
         </div>
       </div>
       <div class="field">
-        <label class="label">Total Bill Paid by You</label>
+        <label class="label">Total Bill Paid by You *</label>
         <input id="gsTotalInput" type="number" inputmode="decimal" placeholder="e.g. 4000" class="input" oninput="updateGroupSplitRemaining()" />
       </div>
       <div class="dist-status">
@@ -1030,27 +1029,32 @@
         <span id="gsMyShareText" style="color:var(--accent);">Rs. 0</span>
       </div>
       <div class="section-head" style="margin-bottom:6px;">
-        <span class="label" style="margin:0;">People Who Owe You</span>
-        <button type="button" class="link-btn" style="font-size:12px;" onclick="addGroupSplitPersonRow()">+ Add Person</button>
+        <span class="label" style="margin:0;">Friends & Their Share (Merges into their Ledger)</span>
+        <button type="button" class="link-btn" style="font-size:12px;" onclick="addGroupSplitPersonRow()">+ Add Friend</button>
       </div>
+      <datalist id="existingFriendsDatalist"></datalist>
       <div id="gsPeopleContainer" style="margin-bottom:12px;"></div>
-      <button class="btn btn-primary" onclick="saveGroupSplit()">Save Split & Deduct from Pocket</button>
+      <button class="btn btn-primary" onclick="saveGroupSplit()">Save Bill Split & Update Ledgers</button>
     </div>
   </div>
 
-  <!-- MODAL 5B: SINGLE UDHAAR -->
+  <!-- MODAL 5B: ADD UDHAAR / LOAN TO PERSON LEDGER -->
   <div id="iouModal" class="modal-backdrop">
     <div class="modal-sheet">
       <div class="modal-head">
-        <span class="modal-title">Single Udhaar Record</span>
+        <span class="modal-title">Add Udhaar / Personal Entry</span>
         <button class="close-btn" onclick="closeModal('iouModal')">✕</button>
       </div>
       <div class="field">
-        <label class="label">Type</label>
+        <label class="label">Direction</label>
         <select id="iouTypeSelect" class="select">
-          <option value="owed_to_me">They Owe Me (To Receive)</option>
-          <option value="i_owe">I Owe Them (To Pay)</option>
+          <option value="owed_to_me">They Owe Me (I Lent / Paid for Them)</option>
+          <option value="i_owe">I Owe Them (I Borrowed)</option>
         </select>
+      </div>
+      <div class="field">
+        <label class="label">Person Name * (Auto-merges if person exists)</label>
+        <input id="iouPersonInput" type="text" list="existingFriendsDatalist" placeholder="e.g. Hamza, Ali" class="input" />
       </div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
         <div class="field">
@@ -1066,22 +1070,67 @@
         </div>
       </div>
       <div class="field">
-        <label class="label">Person Name</label>
-        <input id="iouPersonInput" type="text" placeholder="e.g. Hamza, Ali" class="input" />
-      </div>
-      <div class="field">
-        <label class="label">Amount</label>
+        <label class="label">Amount *</label>
         <input id="iouAmountInput" type="number" inputmode="decimal" placeholder="e.g. 1500" class="input" />
       </div>
       <div class="field">
-        <label class="label">Reason</label>
-        <input id="iouReasonInput" type="text" placeholder="e.g. Loan, Bike repair" class="input" />
+        <label class="label">Detailed Reason / Description *</label>
+        <input id="iouReasonInput" type="text" placeholder="e.g. Cash Loan, Restaurant Dinner, Bike Petrol" class="input" />
       </div>
       <div class="field" style="display:flex; align-items:center; gap:8px;">
         <input id="iouAdjustNowCheck" type="checkbox" checked style="width:18px; height:18px;" />
-        <label for="iouAdjustNowCheck" style="font-size:12.5px; font-weight:600;">Adjust pocket balance now & auto-update when settled</label>
+        <label for="iouAdjustNowCheck" style="font-size:12.5px; font-weight:600;">Adjust selected pocket balance now</label>
       </div>
-      <button class="btn btn-primary" onclick="saveIou()">Save Record</button>
+      <button class="btn btn-primary" onclick="saveUdhaarEntry()">Save to Person's Ledger</button>
+    </div>
+  </div>
+
+  <!-- MODAL 5C: RECORD PARTIAL OR FULL PAYMENT -->
+  <div id="partialPayModal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <span class="modal-title" id="partialPayTitle">Record Payment</span>
+        <button class="close-btn" onclick="closeModal('partialPayModal')">✕</button>
+      </div>
+      <input type="hidden" id="partialPayPersonId" />
+      <div id="partialPaySummaryBox" class="dist-status"></div>
+
+      <label class="label">Payment Received / Paid Via</label>
+      <div class="seg-group">
+        <button type="button" id="ppModeCash" class="seg-btn active" onclick="setPartialPayMode('cash')">Cash</button>
+        <button type="button" id="ppModeBank" class="seg-btn" onclick="setPartialPayMode('bank')">Bank / Online</button>
+      </div>
+      <input type="hidden" id="partialPayModeInput" value="cash" />
+
+      <div class="field">
+        <label class="label">Pocket to Credit / Debit</label>
+        <select id="partialPayPocketSelect" class="select"></select>
+      </div>
+      <div class="field">
+        <label class="label">Amount Paid Now (Enter partial or full amount) *</label>
+        <input id="partialPayAmountInput" type="number" inputmode="decimal" placeholder="e.g. 500" class="input" />
+      </div>
+      <div class="field">
+        <label class="label">Payment Note (Optional)</label>
+        <input id="partialPayNoteInput" type="text" placeholder="e.g. Partial transfer via SadaPay" class="input" />
+      </div>
+      <button class="btn btn-primary" onclick="executePartialSettlement()">Confirm Payment & Update Balance</button>
+    </div>
+  </div>
+
+  <!-- MODAL 5D: WHATSAPP REMINDER PREVIEW & SEND -->
+  <div id="waReminderModal" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <span class="modal-title" id="waModalTitle">WhatsApp Reminder</span>
+        <button class="close-btn" onclick="closeModal('waReminderModal')">✕</button>
+      </div>
+      <div class="field">
+        <label class="label">Generated English Reminder Message (Editable)</label>
+        <textarea id="waMessagePreview" rows="11" class="textarea" style="font-size:13px; line-height:1.5;"></textarea>
+      </div>
+      <button class="btn" style="background:#1F8E4D; color:#fff;" onclick="sendViaWhatsApp()">Open WhatsApp & Send</button>
+      <button class="btn btn-soft" style="margin-top:8px;" onclick="copyWaMessage()">Copy Message to Clipboard</button>
     </div>
   </div>
 
@@ -1111,7 +1160,7 @@
   </div>
 
   <script>
-    const APP_VERSION = '3.0.0';
+    const APP_VERSION = '3.1.0';
     const SUPABASE_BASE_URL = 'https://crhpokdjpypuojpyatge.supabase.co';
     const TELEMETRY_URL = SUPABASE_BASE_URL + '/rest/v1/app_events';
     const VAULT_SYNC_URL = SUPABASE_BASE_URL + '/rest/v1/user_vaults';
@@ -1119,11 +1168,11 @@
 
     // REPLACE THESE WITH YOUR ACTUAL SADAPAY / NAYAPAY / BANK ACCOUNT DETAILS:
     const YOUR_PAYMENT_ACCOUNTS = {
-      walletTitle: ' Hafiz Usman Siddiqui',
-      walletProvider: 'EasyPaisa',
-      walletNumber: '03331259133',
-      bankName: 'Meezan Bank',
-      bankIban: 'PK37MEZN0001840113763973'
+      walletTitle: 'Usman Siddiqui',
+      walletProvider: 'SadaPay / NayaPay / EasyPaisa',
+      walletNumber: '0300-0000000',
+      bankName: 'Meezan Bank / SadaPay IBAN',
+      bankIban: 'PK00MEZN0000000000000000'
     };
 
     let currentTab = 'home';
@@ -1135,7 +1184,7 @@
     const TOUR_STEPS = [
       { title: "Welcome to HisabVault", desc: "Organize your money into dedicated Pockets. Each pocket tracks Cash and Bank balances separately." },
       { title: "Distribute & Track Expenses", desc: "Use '+ Distribute' when receiving income to split across pockets, and '− Expense' to log daily spending." },
-      { title: "Tap Any Entry to Edit", desc: "Entered a wrong amount or pocket? Tap any transaction to edit or delete it—balances recalculate automatically." },
+      { title: "Person-Wise Khata & Split Bills", desc: "Add loans or restaurant bill splits under a friend's name—record partial Cash/Bank payments and send itemized WhatsApp reminders!" },
       { title: "Dark Mode & Pro Upgrades", desc: "Toggle Dark Mode anytime from the top bar, or tap Subscribe to unlock Unlimited Pockets, Split Bills & PDF Statements." }
     ];
 
@@ -1163,16 +1212,9 @@
       saveState();
     }
 
-    function getPlan() {
-      return state.planTier || 'free';
-    }
-    function isPro() {
-      const p = getPlan();
-      return p === 'pro' || p === 'pro_plus';
-    }
-    function isProPlus() {
-      return getPlan() === 'pro_plus';
-    }
+    function getPlan() { return state.planTier || 'free'; }
+    function isPro() { const p = getPlan(); return p === 'pro' || p === 'pro_plus'; }
+    function isProPlus() { return getPlan() === 'pro_plus'; }
 
     function applyThemeAndTierClasses() {
       document.body.classList.toggle('dark-theme', !!state.darkMode);
@@ -1275,10 +1317,7 @@
             'Authorization': 'Bearer ' + TELEMETRY_KEY,
             'Prefer': 'return=minimal'
           },
-          body: JSON.stringify({
-            sub_status: 'pending',
-            sub_request: reqPayload
-          })
+          body: JSON.stringify({ sub_status: 'pending', sub_request: reqPayload })
         });
 
         if (res.ok) {
@@ -1346,7 +1385,6 @@
 
       const uname = state.profile.username.toLowerCase();
       try {
-        // 1. Check live plan_tier & sub_status approved from Dev Console
         const planRes = await fetch(`${VAULT_SYNC_URL}?username=eq.${encodeURIComponent(uname)}&select=plan_tier,sub_status`, {
           headers: { 'apikey': TELEMETRY_KEY, 'Authorization': 'Bearer ' + TELEMETRY_KEY }
         });
@@ -1362,7 +1400,6 @@
           }
         }
 
-        // 2. Sync vault_data without overwriting plan_tier
         const cleanVault = { ...state, profile: { ...state.profile, avatar: '' } };
         const res = await fetch(VAULT_SYNC_URL + '?on_conflict=username', {
           method: 'POST',
@@ -1425,6 +1462,7 @@
         { id: 'p3', name: 'Bills & Fixed', cash: 0, bank: 0, monthlyLimit: 0, carryover: 0 }
       ],
       transactions: [],
+      personLedgers: [], // Unified person-wise khata: { id, person, direction, items: [{id, date, kind, reason, amount, mode}], payments: [{id, date, amount, mode, note}] }
       ious: [],
       groupSplits: []
     };
@@ -1438,11 +1476,53 @@
       return new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
     }
 
+    function getTodayDateLabel() {
+      return new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+
+    // Automatically migrate any old ious / groupSplits into unified personLedgers
     function normalizeStateAndMonth() {
       if (!Array.isArray(state.pockets)) state.pockets = [];
       if (!Array.isArray(state.transactions)) state.transactions = [];
+      if (!Array.isArray(state.personLedgers)) state.personLedgers = [];
       if (!Array.isArray(state.ious)) state.ious = [];
       if (!Array.isArray(state.groupSplits)) state.groupSplits = [];
+
+      // Migrate legacy IOUs into personLedgers once
+      if (state.ious.length > 0) {
+        state.ious.forEach(old => {
+          upsertPersonEntry({
+            person: old.person,
+            direction: old.type || 'owed_to_me',
+            kind: 'loan',
+            reason: old.reason || 'Personal Loan',
+            amount: Number(old.amount || 0),
+            mode: old.mode === 'online' ? 'bank' : (old.mode || 'cash'),
+            date: getTodayDateLabel(),
+            alreadySettled: !!old.settled
+          });
+        });
+        state.ious = [];
+      }
+
+      // Migrate legacy groupSplits into personLedgers once
+      if (state.groupSplits.length > 0) {
+        state.groupSplits.forEach(gs => {
+          (gs.participants || []).forEach(m => {
+            upsertPersonEntry({
+              person: m.name,
+              direction: 'owed_to_me',
+              kind: 'split',
+              reason: `Bill Split: ${gs.title}`,
+              amount: Number(m.amount || 0),
+              mode: gs.mode === 'online' ? 'bank' : (gs.mode || 'cash'),
+              date: gs.date || getTodayDateLabel(),
+              alreadySettled: !!m.paid
+            });
+          });
+        });
+        state.groupSplits = [];
+      }
 
       const curMonth = getCurrentMonthKey();
       state.pockets.forEach(p => {
@@ -1453,14 +1533,55 @@
         p.balance = Number(p.cash || 0) + Number(p.bank || 0);
       });
       state.transactions.forEach(t => { if (t.mode === 'online') t.mode = 'bank'; });
-      state.ious.forEach(i => { if (i.mode === 'online') i.mode = 'bank'; });
-      state.groupSplits.forEach(s => { if (s.mode === 'online') s.mode = 'bank'; });
 
       if (!state.activeMonth) state.activeMonth = curMonth;
       else if (state.activeMonth !== curMonth) {
         state.pockets.forEach(p => { p.carryover = Number(p.cash || 0) + Number(p.bank || 0); });
         state.activeMonth = curMonth;
       }
+    }
+
+    // Helper: Add or Merge an entry under a specific Person + Direction
+    function upsertPersonEntry({ person, direction, kind, reason, amount, mode, date, alreadySettled = false }) {
+      const cleanName = person.trim();
+      if (!cleanName || amount <= 0) return;
+      let ledger = state.personLedgers.find(
+        l => l.person.toLowerCase() === cleanName.toLowerCase() && l.direction === direction
+      );
+      if (!ledger) {
+        ledger = {
+          id: 'pl_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          person: cleanName,
+          direction, // 'owed_to_me' or 'i_owe'
+          items: [],
+          payments: []
+        };
+        state.personLedgers.unshift(ledger);
+      }
+      ledger.items.push({
+        id: 'pli_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        date: date || getTodayDateLabel(),
+        kind, // 'loan' or 'split'
+        reason: reason || (kind === 'split' ? 'Shared Bill' : 'Personal Loan'),
+        amount: Number(amount),
+        mode: mode || 'cash'
+      });
+      if (alreadySettled) {
+        ledger.payments.push({
+          id: 'plp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          date: date || getTodayDateLabel(),
+          amount: Number(amount),
+          mode: mode || 'cash',
+          note: 'Settled'
+        });
+      }
+    }
+
+    function getLedgerTotals(ledger) {
+      const totalAdded = (ledger.items || []).reduce((s, x) => s + Number(x.amount || 0), 0);
+      const totalPaid = (ledger.payments || []).reduce((s, x) => s + Number(x.amount || 0), 0);
+      const remaining = Math.max(0, totalAdded - totalPaid);
+      return { totalAdded, totalPaid, remaining };
     }
 
     function getPocketMonthlySpent(pocketId) {
@@ -1490,19 +1611,13 @@
       document.getElementById('ayahEnglish').textContent = `"${v.en}"`;
     }
 
-    // Mobile-compatible ServiceWorker notification trigger
     async function sendSystemNotification(title, body) {
       if (!('Notification' in window) || Notification.permission !== 'granted') return;
       try {
         if ('serviceWorker' in navigator) {
           const reg = await navigator.serviceWorker.ready;
           if (reg && reg.showNotification) {
-            await reg.showNotification(title, {
-              body,
-              icon: './icon-192.png',
-              badge: './icon-192.png',
-              vibrate: [200, 100, 200]
-            });
+            await reg.showNotification(title, { body, icon: './icon-192.png', badge: './icon-192.png', vibrate: [200, 100, 200] });
             return;
           }
         }
@@ -1538,7 +1653,7 @@
           sendSystemNotification(`HisabVault Alerts Active (${v.ref})`, `"${v.en}"`);
           alert('Mobile notifications enabled & test alert sent!');
         } else {
-          alert('Please allow notifications for HisabVault in your phone Settings → Apps → Chrome/HisabVault.');
+          alert('Please allow notifications for HisabVault in your phone Settings.');
         }
       });
     }
@@ -1861,7 +1976,7 @@
 
     function populatePocketSelects() {
       const optionsHtml = state.pockets.map(p => `<option value="${p.id}">${p.name} (Cash: ${fmt(p.cash)} | Bank: ${fmt(p.bank)})</option>`).join('');
-      ['directTxPocket', 'fromPocketSelect', 'toPocketSelect', 'convertPocketSelect', 'gsPocketSelect', 'iouPocketSelect', 'editTxPocketSelect'].forEach(id => {
+      ['directTxPocket', 'fromPocketSelect', 'toPocketSelect', 'convertPocketSelect', 'gsPocketSelect', 'iouPocketSelect', 'partialPayPocketSelect', 'editTxPocketSelect'].forEach(id => {
         const el = document.getElementById(id); if (el) el.innerHTML = optionsHtml;
       });
       if (state.pockets.length > 1) document.getElementById('toPocketSelect').selectedIndex = 1;
@@ -1869,6 +1984,13 @@
       const prev = filterEl.value;
       filterEl.innerHTML = `<option value="ALL">All Pockets</option>` + state.pockets.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
       filterEl.value = prev || 'ALL';
+
+      // Populate existing friend names datalist for easy auto-merging
+      const friendsDatalist = document.getElementById('existingFriendsDatalist');
+      if (friendsDatalist) {
+        const uniqueNames = [...new Set(state.personLedgers.map(l => l.person))];
+        friendsDatalist.innerHTML = uniqueNames.map(n => `<option value="${n}">`).join('');
+      }
     }
 
     function setDistMode(mode) {
@@ -1922,7 +2044,7 @@
       if (!allocations.length) return alert('Enter an amount for at least one pocket.');
       if (total > 0 && assigned > total) return alert('Assigned total exceeds received amount.');
 
-      const dateStr = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+      const dateStr = getTodayDateLabel();
       const monthKey = getCurrentMonthKey();
       allocations.forEach((item, idx) => {
         const p = state.pockets.find(x => x.id === item.pocketId);
@@ -1954,7 +2076,7 @@
       const pocket = state.pockets.find(p => p.id === pocketId);
       if (!pocket) return;
 
-      const dateStr = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+      const dateStr = getTodayDateLabel();
       const monthKey = getCurrentMonthKey();
 
       if (type === 'income') {
@@ -1995,7 +2117,7 @@
       const coverAvail = mode === 'bank' ? coverPocket.bank : coverPocket.cash;
       if (coverAvail < shortfall) return alert('Selected pocket does not have enough balance.');
 
-      const dateStr = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+      const dateStr = getTodayDateLabel();
       const monthKey = getCurrentMonthKey();
 
       if (primaryUsed > 0) {
@@ -2055,7 +2177,6 @@
       saveState(); closeModal('editTxModal');
     }
 
-    // --- POCKET CREATION WITH TIER GATING (3 FREE / 6 PRO / UNLIMITED PRO+) ---
     function openNewPocketModal() {
       const maxPockets = isProPlus() ? 999 : (isPro() ? 6 : 3);
       if (state.pockets.length >= maxPockets) {
@@ -2104,7 +2225,7 @@
       const newLimit = isPro() ? Math.max(0, parseFloat(document.getElementById('pocketLimitInput').value) || 0) : 0;
       if (!name) return alert('Enter a pocket name.');
 
-      const dateStr = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+      const dateStr = getTodayDateLabel();
       const monthKey = getCurrentMonthKey();
 
       if (id) {
@@ -2144,7 +2265,7 @@
       const p = state.pockets.find(x => x.id === document.getElementById('convertPocketSelect').value);
       const amt = parseFloat(document.getElementById('convertAmountInput').value);
       if (!p || !amt || amt <= 0) return alert('Enter a valid amount.');
-      const dateStr = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+      const dateStr = getTodayDateLabel();
       const monthKey = getCurrentMonthKey();
 
       if (dir === 'bank_to_cash') {
@@ -2167,14 +2288,14 @@
       if (!fromP || !toP || fromP.id === toP.id || !amt || amt <= 0) return alert('Check pockets and amount.');
       if ((mode === 'bank' ? fromP.bank : fromP.cash) < amt) return alert('Insufficient balance.');
       if (mode === 'bank') { fromP.bank -= amt; toP.bank += amt; } else { fromP.cash -= amt; toP.cash += amt; }
-      const dateStr = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+      const dateStr = getTodayDateLabel();
       const monthKey = getCurrentMonthKey();
       state.transactions.unshift({ id: 'tx_' + Date.now(), type: 'expense', mode, pocketId: fromP.id, pocketName: fromP.name, amount: amt, note: `Transferred to ${toP.name}`, date: dateStr, monthKey, isInternalMove: true });
       state.transactions.unshift({ id: 'tx_' + (Date.now() + 1), type: 'income', mode, pocketId: toP.id, pocketName: toP.name, amount: amt, note: `Received from ${fromP.name}`, date: dateStr, monthKey, isInternalMove: true });
       saveState(); closeModal('transferModal');
     }
 
-    // --- GROUP SPLIT BILLS (PRO FEATURE) ---
+    // --- PERSON-WISE UNIFIED SPLITS, UDHAAR, PARTIAL PAYMENTS & WHATSAPP REMINDERS ---
     function openGroupSplitModal() {
       if (!isPro()) {
         alert('Group Split Bills is a Pro feature. Upgrade to unlock!');
@@ -2195,7 +2316,7 @@
       row.className = 'dist-row gs-person-row';
       row.style.gap = '6px';
       row.innerHTML = `
-        <input type="text" placeholder="Person name" class="input gs-name" style="flex:1; padding:9px 10px; font-size:13.5px;" />
+        <input type="text" list="existingFriendsDatalist" placeholder="Friend name" class="input gs-name" style="flex:1; padding:9px 10px; font-size:13.5px;" />
         <input type="number" inputmode="decimal" placeholder="Share" class="input gs-amt" style="width:105px; padding:9px 10px; font-size:13.5px; text-align:right;" oninput="updateGroupSplitRemaining()" />
         <button type="button" class="close-btn" onclick="this.parentElement.remove(); updateGroupSplitRemaining();">✕</button>
       `;
@@ -2210,81 +2331,224 @@
     }
 
     function saveGroupSplit() {
-      const title = document.getElementById('gsTitleInput').value.trim() || 'Split Bill';
+      const title = document.getElementById('gsTitleInput').value.trim();
       const pocket = state.pockets.find(p => p.id === document.getElementById('gsPocketSelect').value);
       const mode = document.getElementById('gsModeSelect').value;
       const totalPaid = parseFloat(document.getElementById('gsTotalInput').value);
+      if (!title) return alert('Enter bill title / restaurant / reason.');
       if (!pocket || !totalPaid || totalPaid <= 0) return alert('Enter valid total bill.');
 
       const participants = []; let othersTotal = 0;
-      document.querySelectorAll('.gs-person-row').forEach((row, idx) => {
+      document.querySelectorAll('.gs-person-row').forEach(row => {
         const name = row.querySelector('.gs-name').value.trim();
         const amt = parseFloat(row.querySelector('.gs-amt').value) || 0;
-        if (name && amt > 0) { othersTotal += amt; participants.push({ id: 'mem_' + Date.now() + '_' + idx, name, amount: amt, paid: false }); }
+        if (name && amt > 0) { othersTotal += amt; participants.push({ name, amount: amt }); }
       });
-      if (!participants.length || othersTotal > totalPaid) return alert('Check participants and shares.');
+      if (!participants.length || othersTotal > totalPaid) return alert('Check friends and share amounts.');
 
       if (mode === 'bank') pocket.bank -= totalPaid; else pocket.cash -= totalPaid;
-      const dateStr = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+      const dateStr = getTodayDateLabel();
       const monthKey = getCurrentMonthKey();
 
-      state.transactions.unshift({ id: 'tx_' + Date.now(), type: 'expense', mode, pocketId: pocket.id, pocketName: pocket.name, amount: totalPaid, note: `Split Bill: ${title}`, date: dateStr, monthKey });
-      state.groupSplits.unshift({ id: 'gs_' + Date.now(), title, pocketId: pocket.id, pocketName: pocket.name, mode, totalPaid, myShare: totalPaid - othersTotal, date: dateStr, participants });
+      state.transactions.unshift({
+        id: 'tx_' + Date.now(), type: 'expense', mode,
+        pocketId: pocket.id, pocketName: pocket.name,
+        amount: totalPaid, note: `Split Bill: ${title}`,
+        date: dateStr, monthKey
+      });
+
+      // Auto-merge each friend's share into their unified personLedger
+      participants.forEach(p => {
+        upsertPersonEntry({
+          person: p.name,
+          direction: 'owed_to_me',
+          kind: 'split',
+          reason: `Bill Split (${title})`,
+          amount: p.amount,
+          mode,
+          date: dateStr
+        });
+      });
+
       saveState(); closeModal('groupSplitModal');
     }
 
-    function toggleGroupSplitMemberPaid(splitId, memberId) {
-      const split = state.groupSplits.find(s => s.id === splitId);
-      const member = split?.participants.find(m => m.id === memberId);
-      if (!member) return;
-      const pocket = state.pockets.find(p => p.id === split.pocketId) || state.pockets[0];
-      member.paid = !member.paid;
-      if (pocket) {
-        if (member.paid) { if (split.mode === 'bank') pocket.bank += member.amount; else pocket.cash += member.amount; }
-        else { if (split.mode === 'bank') pocket.bank -= member.amount; else pocket.cash -= member.amount; }
-      }
-      saveState();
+    function openAddUdhaarModal(prefillName = '', prefillDirection = 'owed_to_me') {
+      document.getElementById('iouTypeSelect').value = prefillDirection;
+      document.getElementById('iouPersonInput').value = prefillName;
+      document.getElementById('iouAmountInput').value = '';
+      document.getElementById('iouReasonInput').value = '';
+      openModal('iouModal');
     }
 
-    function deleteGroupSplit(id) {
-      if (confirm('Remove this split record?')) { state.groupSplits = state.groupSplits.filter(s => s.id !== id); saveState(); }
-    }
-
-    function saveIou() {
-      const type = document.getElementById('iouTypeSelect').value;
+    function saveUdhaarEntry() {
+      const direction = document.getElementById('iouTypeSelect').value;
       const pocket = state.pockets.find(p => p.id === document.getElementById('iouPocketSelect').value);
       const mode = document.getElementById('iouModeSelect').value;
       const person = document.getElementById('iouPersonInput').value.trim();
       const amount = parseFloat(document.getElementById('iouAmountInput').value);
-      const reason = document.getElementById('iouReasonInput').value.trim() || 'Shared Expense';
+      const reason = document.getElementById('iouReasonInput').value.trim();
       const adjustNow = document.getElementById('iouAdjustNowCheck').checked;
-      if (!person || !amount || amount <= 0) return alert('Enter person and amount.');
 
-      const dateStr = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+      if (!person || !amount || amount <= 0) return alert('Enter person name and amount.');
+      if (!reason) return alert('Enter reason (e.g., Cash Loan, Restaurant Dinner) so it appears clearly in reminders.');
+
+      const dateStr = getTodayDateLabel();
       const monthKey = getCurrentMonthKey();
+
       if (adjustNow && pocket) {
-        if (type === 'owed_to_me') { if (mode === 'bank') pocket.bank -= amount; else pocket.cash -= amount; }
-        else { if (mode === 'bank') pocket.bank += amount; else pocket.cash += amount; }
-        state.transactions.unshift({ id: 'tx_' + Date.now(), type: type === 'owed_to_me' ? 'expense' : 'income', mode, pocketId: pocket.id, pocketName: pocket.name, amount, note: `${type === 'owed_to_me' ? 'Lent to' : 'Borrowed from'} ${person}`, date: dateStr, monthKey });
+        if (direction === 'owed_to_me') {
+          if (mode === 'bank') pocket.bank -= amount; else pocket.cash -= amount;
+        } else {
+          if (mode === 'bank') pocket.bank += amount; else pocket.cash += amount;
+        }
+        state.transactions.unshift({
+          id: 'tx_' + Date.now(),
+          type: direction === 'owed_to_me' ? 'expense' : 'income',
+          mode, pocketId: pocket.id, pocketName: pocket.name,
+          amount, note: `${direction === 'owed_to_me' ? 'Lent to' : 'Borrowed from'} ${person} (${reason})`,
+          date: dateStr, monthKey
+        });
       }
-      state.ious.unshift({ id: 'iou_' + Date.now(), type, pocketId: pocket?.id || '', pocketName: pocket?.name || '', mode, adjustPocket: adjustNow, person, amount, reason, settled: false });
+
+      upsertPersonEntry({
+        person,
+        direction,
+        kind: 'loan',
+        reason,
+        amount,
+        mode,
+        date: dateStr
+      });
+
       saveState(); closeModal('iouModal');
     }
 
-    function toggleSettleIou(id) {
-      const item = state.ious.find(x => x.id === id);
-      if (!item) return;
-      const pocket = state.pockets.find(p => p.id === item.pocketId) || state.pockets[0];
-      item.settled = !item.settled;
-      if (item.adjustPocket && pocket) {
-        const add = (item.type === 'owed_to_me' && item.settled) || (item.type === 'i_owe' && !item.settled);
-        if (item.mode === 'bank') pocket.bank += add ? item.amount : -item.amount;
-        else pocket.cash += add ? item.amount : -item.amount;
+    // Partial or Full Cash/Bank Payment Modal
+    function openPartialPaymentModal(ledgerId) {
+      const ledger = state.personLedgers.find(l => l.id === ledgerId);
+      if (!ledger) return;
+      const { totalAdded, totalPaid, remaining } = getLedgerTotals(ledger);
+
+      document.getElementById('partialPayPersonId').value = ledger.id;
+      document.getElementById('partialPayTitle').textContent = ledger.direction === 'owed_to_me'
+        ? `Receive Payment from ${ledger.person}`
+        : `Pay Back ${ledger.person}`;
+      document.getElementById('partialPaySummaryBox').innerHTML = `
+        <span>Remaining Balance:</span>
+        <strong style="color:var(--accent);">${fmt(remaining)}</strong>
+      `;
+      document.getElementById('partialPayAmountInput').value = remaining > 0 ? remaining : '';
+      document.getElementById('partialPayNoteInput').value = '';
+      setPartialPayMode('cash');
+      openModal('partialPayModal');
+    }
+
+    function setPartialPayMode(mode) {
+      document.getElementById('partialPayModeInput').value = mode;
+      document.getElementById('ppModeCash').classList.toggle('active', mode === 'cash');
+      document.getElementById('ppModeBank').classList.toggle('active', mode === 'bank');
+    }
+
+    function executePartialSettlement() {
+      const ledger = state.personLedgers.find(l => l.id === document.getElementById('partialPayPersonId').value);
+      if (!ledger) return;
+      const mode = document.getElementById('partialPayModeInput').value;
+      const pocket = state.pockets.find(p => p.id === document.getElementById('partialPayPocketSelect').value);
+      const payAmt = parseFloat(document.getElementById('partialPayAmountInput').value);
+      const note = document.getElementById('partialPayNoteInput').value.trim();
+
+      if (!payAmt || payAmt <= 0) return alert('Enter a valid payment amount.');
+
+      const dateStr = getTodayDateLabel();
+      const monthKey = getCurrentMonthKey();
+
+      ledger.payments.push({
+        id: 'plp_' + Date.now(),
+        date: dateStr,
+        amount: payAmt,
+        mode,
+        note: note || (mode === 'bank' ? 'Online/Bank Transfer' : 'Cash Payment')
+      });
+
+      if (pocket) {
+        if (ledger.direction === 'owed_to_me') {
+          if (mode === 'bank') pocket.bank += payAmt; else pocket.cash += payAmt;
+          state.transactions.unshift({
+            id: 'tx_' + Date.now(), type: 'income', mode,
+            pocketId: pocket.id, pocketName: pocket.name,
+            amount: payAmt, note: `Received from ${ledger.person}${note ? ' (' + note + ')' : ''}`,
+            date: dateStr, monthKey
+          });
+        } else {
+          if (mode === 'bank') pocket.bank -= payAmt; else pocket.cash -= payAmt;
+          state.transactions.unshift({
+            id: 'tx_' + Date.now(), type: 'expense', mode,
+            pocketId: pocket.id, pocketName: pocket.name,
+            amount: payAmt, note: `Paid back ${ledger.person}${note ? ' (' + note + ')' : ''}`,
+            date: dateStr, monthKey
+          });
+        }
       }
+
+      saveState(); closeModal('partialPayModal');
+    }
+
+    function deletePersonLedger(ledgerId) {
+      if (!confirm('Remove this entire person ledger record?')) return;
+      state.personLedgers = state.personLedgers.filter(l => l.id !== ledgerId);
       saveState();
     }
 
-    // --- PRO+ EXPORTS (MONTHLY PDF REPORT & CSV STATEMENT) ---
+    // Generate Polite English Itemized WhatsApp Reminder + HisabVault Watermark
+    function openWhatsAppReminderModal(ledgerId) {
+      const ledger = state.personLedgers.find(l => l.id === ledgerId);
+      if (!ledger) return;
+      const { totalAdded, totalPaid, remaining } = getLedgerTotals(ledger);
+      const founderName = state.profile?.name || 'Usman Siddiqui';
+
+      const itemsLines = ledger.items.map(it => {
+        const tag = it.kind === 'split' ? 'Contribution' : 'Loan';
+        return `• ${it.date} — ${tag} (${it.reason}): ${fmt(it.amount)}`;
+      }).join('\n');
+
+      const paidLines = ledger.payments.length > 0
+        ? `\n*Payments Received (${fmt(totalPaid)}):*\n` + ledger.payments.map(p => `• ${p.date} (${p.mode === 'bank' ? 'Online/Bank' : 'Cash'}): ${fmt(p.amount)}`).join('\n')
+        : '';
+
+      const msg = [
+        `Assalam-o-Alaikum *${ledger.person}*,`,
+        ``,
+        `Hope you are doing well! Here is a quick breakdown of your pending balance:`,
+        ``,
+        itemsLines,
+        paidLines,
+        ``,
+        `*Total Remaining Payable: ${fmt(remaining)}*`,
+        ``,
+        `Please pay this whenever convenient. JazakAllah!`,
+        ``,
+        `— _Sent via HisabVault • Made by ${founderName}_`
+      ].filter((line, idx, arr) => !(line === '' && arr[idx - 1] === '')).join('\n');
+
+      document.getElementById('waModalTitle').textContent = `Remind ${ledger.person} on WhatsApp`;
+      document.getElementById('waMessagePreview').value = msg;
+      openModal('waReminderModal');
+    }
+
+    function sendViaWhatsApp() {
+      const text = document.getElementById('waMessagePreview').value.trim();
+      if (!text) return;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    function copyWaMessage() {
+      const text = document.getElementById('waMessagePreview').value;
+      navigator.clipboard?.writeText(text);
+      alert('Reminder message copied! You can paste it directly into WhatsApp.');
+    }
+
+    // --- PRO+ EXPORTS ---
     function exportMonthlyPdfReport() {
       if (!isProPlus()) {
         alert('Monthly Branded PDF Statements are exclusive to HisabVault Pro+!');
@@ -2390,7 +2654,6 @@
         }
       });
 
-      // Upgrade banner & Monthly Spent visibility based on tier
       const promoBanner = document.getElementById('homeUpgradeBanner');
       if (plan === 'pro_plus') {
         promoBanner.classList.add('hidden');
@@ -2492,47 +2755,81 @@
 
     function renderSplits() {
       let toReceive = 0, toPay = 0;
-      state.groupSplits.forEach(s => s.participants.forEach(m => { if (!m.paid) toReceive += Number(m.amount || 0); }));
-      state.ious.filter(i => !i.settled).forEach(i => { if (i.type === 'owed_to_me') toReceive += Number(i.amount || 0); else toPay += Number(i.amount || 0); });
+      state.personLedgers.forEach(l => {
+        const { remaining } = getLedgerTotals(l);
+        if (l.direction === 'owed_to_me') toReceive += remaining;
+        else toPay += remaining;
+      });
 
       document.getElementById('iouSummaryCard').innerHTML = `
-        <div><div class="tx-meta">To Receive</div><div class="tx-amt amt-in" style="font-size:17px;">${fmt(toReceive)}</div></div>
+        <div><div class="tx-meta">Total To Receive</div><div class="tx-amt amt-in" style="font-size:17px;">${fmt(toReceive)}</div></div>
         <div style="width:1px; background:var(--border);"></div>
-        <div><div class="tx-meta">To Pay</div><div class="tx-amt amt-out" style="font-size:17px;">${fmt(toPay)}</div></div>
+        <div><div class="tx-meta">Total To Pay</div><div class="tx-amt amt-out" style="font-size:17px;">${fmt(toPay)}</div></div>
       `;
 
-      document.getElementById('groupSplitList').innerHTML = state.groupSplits.map(s => `
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px;">
-            <div>
-              <span class="badge-pill badge-green">Split Bill</span>
-              <div class="tx-title" style="margin-top:5px;">${s.title} — Total ${fmt(s.totalPaid)}</div>
-              <div class="tx-meta">Paid via ${s.pocketName} • Your Share: ${fmt(s.myShare)}</div>
-            </div>
-            <button class="close-btn" style="width:26px; height:26px; font-size:11px;" onclick="deleteGroupSplit('${s.id}')">✕</button>
-          </div>
-          ${s.participants.map(m => `
-            <div class="split-member-row ${m.paid ? 'paid' : ''}" onclick="toggleGroupSplitMemberPaid('${s.id}', '${m.id}')">
-              <div style="display:flex; align-items:center; gap:9px;">
-                <span class="check-circle ${m.paid ? 'checked' : ''}">${m.paid ? '✓' : ''}</span>
-                <div><div style="font-size:13.5px; font-weight:700;">${m.name}</div></div>
-              </div>
-              <div style="font-size:14px; font-weight:800;">${fmt(m.amount)}</div>
-            </div>
-          `).join('')}
-        </div>
-      `).join('');
+      const listEl = document.getElementById('personLedgersList');
+      if (!state.personLedgers.length) {
+        listEl.innerHTML = `<div class="card" style="text-align:center; color:var(--muted); font-size:13px;">No friend splits or udhaar records yet. Tap "+ Split Bill" or "+ Add Udhaar" to start tracking.</div>`;
+        return;
+      }
 
-      document.getElementById('iouList').innerHTML = state.ious.map(i => `
-        <div class="card" style="display:flex; justify-content:space-between; align-items:center; opacity:${i.settled ? '0.55' : '1'};">
-          <div>
-            <span class="badge-pill ${i.type === 'owed_to_me' ? 'badge-green' : 'badge-red'}">${i.type === 'owed_to_me' ? 'To Receive' : 'To Pay'}</span>
-            <div class="tx-title" style="margin-top:6px;">${i.person} — ${fmt(i.amount)}</div>
-            <div class="tx-meta">${i.reason}</div>
+      listEl.innerHTML = state.personLedgers.map(l => {
+        const { totalAdded, totalPaid, remaining } = getLedgerTotals(l);
+        const isSettled = remaining <= 0;
+        const dirBadge = l.direction === 'owed_to_me'
+          ? `<span class="badge-pill badge-green">${isSettled ? 'Settled' : 'Owes You'}</span>`
+          : `<span class="badge-pill badge-red">${isSettled ? 'Settled' : 'You Owe'}</span>`;
+
+        const itemsHtml = (l.items || []).map(it => `
+          <div class="person-ledger-entry">
+            <div>
+              <strong style="font-size:12.5px;">${it.reason}</strong>
+              <div style="font-size:11px; color:var(--muted);">${it.date} • ${it.kind === 'split' ? 'Bill Split' : 'Loan'} (${it.mode === 'bank' ? 'Bank' : 'Cash'})</div>
+            </div>
+            <strong style="white-space:nowrap;">${fmt(it.amount)}</strong>
           </div>
-          <button class="btn btn-soft" style="width:auto; padding:8px 12px; font-size:12px;" onclick="toggleSettleIou('${i.id}')">${i.settled ? 'Settled' : 'Mark Paid'}</button>
-        </div>
-      `).join('');
+        `).join('');
+
+        const paymentsHtml = (l.payments || []).map(p => `
+          <div class="person-ledger-entry payment-item">
+            <div>
+              <strong style="font-size:12.5px; color:var(--sage);">✓ Paid (${p.mode === 'bank' ? 'Online/Bank' : 'Cash'})</strong>
+              <div style="font-size:11px; color:var(--muted);">${p.date}${p.note ? ' • ' + p.note : ''}</div>
+            </div>
+            <strong style="color:var(--sage); white-space:nowrap;">−${fmt(p.amount)}</strong>
+          </div>
+        `).join('');
+
+        return `
+          <div class="card" style="opacity:${isSettled ? '0.68' : '1'};">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
+              <div>
+                <div style="display:flex; align-items:center; gap:7px;">
+                  <span style="font-size:16px; font-weight:800;">${l.person}</span>
+                  ${dirBadge}
+                </div>
+                <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">
+                  Total: ${fmt(totalAdded)} • Paid: ${fmt(totalPaid)}
+                </div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:10.5px; color:var(--muted); text-transform:uppercase; font-weight:700;">Remaining</div>
+                <div style="font-size:17px; font-weight:800; color:${l.direction === 'owed_to_me' ? 'var(--sage)' : 'var(--danger)'};">${fmt(remaining)}</div>
+              </div>
+            </div>
+
+            ${itemsHtml}
+            ${paymentsHtml}
+
+            <div class="ledger-action-bar">
+              ${!isSettled ? `<button class="btn btn-primary" style="width:auto; padding:8px 12px; font-size:12px; margin:0;" onclick="openPartialPaymentModal('${l.id}')">Record Payment</button>` : ''}
+              <button class="btn btn-soft" style="width:auto; padding:8px 11px; font-size:12px; margin:0;" onclick="openAddUdhaarModal('${l.person.replace(/'/g, "\\'")}', '${l.direction}')">+ Add More</button>
+              ${!isSettled && l.direction === 'owed_to_me' ? `<button class="wa-btn" onclick="openWhatsAppReminderModal('${l.id}')">WhatsApp Reminder</button>` : ''}
+              <button class="close-btn" style="margin-left:auto; width:28px; height:28px; font-size:11px;" onclick="deletePersonLedger('${l.id}')" title="Delete Ledger">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
